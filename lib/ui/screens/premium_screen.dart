@@ -47,7 +47,8 @@ const _bg = Color(0xFF041227);
 const _muted = Color(0xFF8FA0B5);
 const _accent = Color(0xFF1CB1F5);
 const _accentDepth = Color(0xFF1B84B5);
-const _green = Color(0xFF93D334);
+// Bilet altını: ödülün rengi (deneme etiketi).
+const _gold = Color(0xFFFFC93A);
 // Bulutların açık zemini: Satürn ligi açığından (`BFB3FF`) türedi.
 const _ground = Color(0xFFF3F1FF);
 // Satürn ligi moru: başlık vurgusu ve Premium onayı.
@@ -264,10 +265,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
                                       style: _title(s, Colors.white),
                                     ),
                                     if (offer.trialDays > 0)
-                                      Text(
-                                        context.l10n.premiumTrialDaysFree(
+                                      _TrialReward(
+                                        scale: s,
+                                        text: context.l10n.premiumTrialDaysFree(
                                             offer.trialDays),
-                                        style: _title(s, _green),
                                       ),
                                     SizedBox(height: 10 * s),
                                     CustomPaint(
@@ -805,6 +806,57 @@ class _ComparisonTable extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Deneme teklifin ödülü, sayfanın vaadi değil: başlığın altında lacivert
+/// bir etiket, içinde premium bileti ve altın yazı (ödül haplarının dili:
+/// bilet + ne kazandığın; altın bizde ödülün rengi, yeşil doğru cevabın).
+/// Önce başlığın 1,5 katı düz yazı denendi; sayfa denemeyi satıyormuş gibi
+/// durdu (4 Ara 2026, kullanıcı).
+class _TrialReward extends StatelessWidget {
+  const _TrialReward({required this.scale, required this.text});
+
+  final double scale;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = scale;
+    return Padding(
+      padding: EdgeInsets.only(top: 20 * s),
+      child: Container(
+        padding: EdgeInsets.only(bottom: 8 * s),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0B2143),
+          borderRadius: BorderRadius.circular(24 * s),
+        ),
+        child: Container(
+          padding: EdgeInsets.fromLTRB(20 * s, 14 * s, 30 * s, 14 * s),
+          decoration: BoxDecoration(
+            color: const Color(0xFF163258),
+            borderRadius: BorderRadius.circular(24 * s),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              PremiumTicketMark(width: 66 * s),
+              SizedBox(width: 16 * s),
+              Text(
+                text,
+                style: TextStyle(
+                  color: _gold,
+                  fontFamily: AppTypography.family,
+                  fontSize: 40 * s,
+                  fontWeight: AppTypography.number,
+                  height: 1.1,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
