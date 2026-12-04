@@ -2765,7 +2765,7 @@ class _NodeLabel extends StatelessWidget {
 /// Düğüme dokununca açılan pencere. Bitmiş destede kelimeler ve bugünkü
 /// ustalıkları; şu anki destede tanışılanlar ve DEVAM; sıradaki destede
 /// kelimeler silüet.
-class KartyStepSheet extends StatelessWidget {
+class KartyStepSheet extends StatefulWidget {
   const KartyStepSheet({
     super.key,
     required this.unit,
@@ -2781,9 +2781,60 @@ class KartyStepSheet extends StatelessWidget {
 
   static const _visibleRows = 4;
 
+  // Kelime satırının boyu ve satırlar arası (tasarım birimi).
+  static const _rowHeight = 150.0;
+  static const _rowGap = 18.0;
+
+  // "+N kelime daha" bağlantısının kutusu: üstteki satır aralığı dahil, ki
+  // dokunma alanı ~40 pt olsun.
+  static const _moreHeight = 74.0;
+
+  @override
+  State<KartyStepSheet> createState() => _KartyStepSheetState();
+}
+
+class _KartyStepSheetState extends State<KartyStepSheet> {
+  /// "+N kelime daha"ya basıldı: bütün kelimeler aynı yükseklikte,
+  /// kaydırılabilir listede; pencere uzamaz (4 Ara 2026, kullanıcı).
+  bool _allWords = false;
+  final _wordScroll = ScrollController();
+
+  KartyStep get step => widget.step;
+
+  @override
+  void dispose() {
+    _wordScroll.dispose();
+    super.dispose();
+  }
+
+  /// Listeyi açar ve gizli kalan kelimeleri gösterecek kadar kaydırır:
+  /// ilk gizli kelime tepeye gelir (liste kısaysa sonuna kadar).
+  void _showAllWords() {
+    setState(() => _allWords = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_wordScroll.hasClients) return;
+      final position = _wordScroll.position;
+      final target = math.min(
+        KartyStepSheet._visibleRows *
+            (KartyStepSheet._rowHeight + KartyStepSheet._rowGap) *
+            widget.scale,
+        position.maxScrollExtent,
+      );
+      if (MediaQuery.of(context).disableAnimations) {
+        _wordScroll.jumpTo(target);
+      } else {
+        _wordScroll.animateTo(
+          target,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeOutCubic,
+        );
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final s = scale;
+    final s = widget.scale;
     final radius = Radius.circular(56 * s);
 
     return Material(
@@ -2829,43 +2880,99 @@ class KartyStepSheet extends StatelessWidget {
   }
 
   List<Widget> _words(double s, AppLocalizations l10n) {
-    final rows = step.words.take(_visibleRows).toList();
-    final rest = step.words.length - rows.length;
+    final words = step.words;
+    final rest = words.length - KartyStepSheet._visibleRows;
     final current = step.state == KartyStepState.current;
+
+    List<Widget> rowsOf(Iterable<KartyWord> list) => [
+          for (final (i, word) in list.indexed) ...[
+            if (i > 0) SizedBox(height: KartyStepSheet._rowGap * s),
+            _WordRow(word: word, scale: s),
+          ],
+        ];
+
+    // Dört kelimeye kadar liste olduğu gibi; fazlası "+N kelime daha"nın
+    // ardında. Açılınca liste kapalı hâlin yüksekliğinde kayar.
+    final Widget? list;
+    if (rest <= 0) {
+      list = null;
+    } else {
+      final height = (KartyStepSheet._visibleRows * KartyStepSheet._rowHeight +
+              (KartyStepSheet._visibleRows - 1) * KartyStepSheet._rowGap +
+              KartyStepSheet._moreHeight) *
+          s;
+      list = SizedBox(
+        key: const ValueKey('step-sheet-word-list'),
+        height: height,
+        child: _allWords
+            ? SingleChildScrollView(
+                controller: _wordScroll,
+                physics: const BouncingScrollPhysics(),
+                // Son satırın alt kalınlığı kırpılmasın.
+                padding: EdgeInsets.only(bottom: 8 * s),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: rowsOf(words),
+                ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ...rowsOf(words.take(KartyStepSheet._visibleRows)),
+                  Semantics(
+                    button: true,
+                    child: GestureDetector(
+                      key: const ValueKey('step-sheet-more-words'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _showAllWords,
+                      child: SizedBox(
+                        height: KartyStepSheet._moreHeight * s,
+                        child: Padding(
+                          padding:
+                              EdgeInsets.only(top: KartyStepSheet._rowGap * s),
+                          child: Center(
+                            child: Text(
+                              l10n.pathMoreWords(rest),
+                              style: TextStyle(
+                                color: _C.accent,
+                                fontSize: 27 * s,
+                                fontWeight: AppTypography.action,
+                                fontFamily: AppTypography.family,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+      );
+    }
+
     return [
-      if (current && rows.isEmpty) ...[
+      if (current && words.isEmpty) ...[
         _Explainer(
           text: step.newGoal > 0
               ? l10n.pathSheetDeckWaiting(step.newGoal)
-              : l10n.pathSheetUnitDone((unit.unlockGoal * 100).round()),
+              : l10n.pathSheetUnitDone((widget.unit.unlockGoal * 100).round()),
           scale: s,
         ),
         SizedBox(height: 28 * s),
       ],
-      for (final word in rows) ...[
-        _WordRow(word: word, scale: s),
-        SizedBox(height: 18 * s),
-      ],
-      if (rest > 0)
-        Padding(
-          padding: EdgeInsets.only(top: 8 * s),
-          child: Text(
-            l10n.pathMoreWords(rest),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: _C.accent,
-              fontSize: 27 * s,
-              fontWeight: AppTypography.action,
-              fontFamily: AppTypography.family,
-            ),
-          ),
-        ),
-      if (current && onContinue != null) ...[
+      if (list != null)
+        list
+      else
+        for (final word in words) ...[
+          _WordRow(word: word, scale: s),
+          SizedBox(height: KartyStepSheet._rowGap * s),
+        ],
+      if (current && widget.onContinue != null) ...[
         SizedBox(height: 26 * s),
         _SheetContinueButton(
           scale: s,
           action: _actionOf(step, l10n),
-          onPressed: onContinue!,
+          onPressed: widget.onContinue!,
         ),
       ],
     ];
