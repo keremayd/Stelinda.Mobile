@@ -3,12 +3,12 @@ import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/app_shape_style.dart';
 import 'package:stelinda/ui/widgets/karty_card_material.dart';
 import 'package:stelinda/ui/widgets/surface_gloss.dart';
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:stelinda/models/Karty.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/hourglass_mark.dart';
 import 'package:stelinda/ui/widgets/karty_play_surface.dart';
@@ -470,8 +470,9 @@ class _SwipableCardState extends State<SwipableCard>
                                             ],
                                           ],
                                         )
-                                      : Image.file(
-                                          File(widget.karty.kartyUrl),
+                                      : Image(
+                                          image: localImage(
+                                              widget.karty.kartyUrl),
                                           // Anahtar **sabit**: bu
                                           // switcher'ın işi kart↔kart
                                           // değil, görsel ↔ "süre

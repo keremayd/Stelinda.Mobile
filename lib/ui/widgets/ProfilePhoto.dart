@@ -5,6 +5,7 @@ import 'package:stelinda/ui/app_typography.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stelinda/Utils/AppNotifier.dart';
 import 'package:stelinda/services/FileService.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:provider/provider.dart';
 
@@ -119,8 +120,8 @@ class _ProfilePhotoWidgetState extends State<ProfilePhotoWidget> {
                   width: photoWidth,
                   height: photoHeight,
                 )
-              : Image.file(
-                  File(photoPath),
+              : Image(
+                  image: localImage(photoPath),
                   width: photoWidth,
                   height: photoHeight,
                   fit: BoxFit.cover,

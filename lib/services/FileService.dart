@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:stelinda/services/cached_signed_image.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -12,12 +14,14 @@ import '../providers/UserProvider.dart';
 class LocalFileService {
   /// Önbellekteki profil fotoğrafının yolu; henüz inmemişse `null`.
   Future<String?> cachedProfilePhotoPath(String userId) async {
+    if (kIsWeb) return null;
     final directory = await getApplicationDocumentsDirectory();
     final filePath = '${directory.path}/$userId-profile.jpg';
     return await File(filePath).exists() ? filePath : null;
   }
 
   Future<String> cacheProfilePhoto(String imageUrl, String userId) async {
+    if (kIsWeb) return webMediaUrl(imageUrl);
     final directory = await getApplicationDocumentsDirectory();
     final filePath = '${directory.path}/$userId-profile.jpg';
     final file = File(filePath);
@@ -38,6 +42,7 @@ class LocalFileService {
   Future<void> updateCachedProfilePhoto(
       String imageUrl, String userId, BuildContext context) async {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
+    if (kIsWeb) return userProvider.setProfilePhoto(webMediaUrl(imageUrl));
     final directory = await getApplicationDocumentsDirectory();
     final filePath = '${directory.path}/$userId-profile.jpg';
     final cacheFile = File(filePath);
@@ -67,6 +72,7 @@ class LocalFileService {
   /// kullanır ([SignedImageCache]); sunucuda değişen görsel sonraki açılışta
   /// yenilenir.
   Future<String> cacheKartyImage(String imageUrl) async {
+    if (kIsWeb) return webMediaUrl(imageUrl);
     unawaited(_removeLegacyKartyImages());
     return (await SignedImageCache.fileFor(imageUrl)).path;
   }

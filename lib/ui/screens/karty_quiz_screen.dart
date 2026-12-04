@@ -1,7 +1,6 @@
 import 'package:stelinda/l10n/l10n.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:stelinda/dev_tools.dart';
@@ -20,6 +19,7 @@ import 'package:stelinda/ui/screens/karty_session_summary_screen.dart';
 import 'package:stelinda/ui/widgets/league_badge_mark.dart';
 import 'package:stelinda/services/KartyService.dart';
 import 'package:stelinda/services/cached_signed_image.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/services/GameFeedbackService.dart';
 import 'package:stelinda/services/PronunciationService.dart';
 import 'package:stelinda/ui/widgets/SwipableCard.dart';
@@ -385,9 +385,9 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
   /// eliyor, bu yüzden her `build`'de çağrılması güvenli.
   void _precacheUpcomingCards(KartyProvider cardProvider) {
     for (final (index, card) in cardProvider.cards.indexed) {
-      if (index > 0) precacheImage(FileImage(File(card.kartyUrl)), context);
+      if (index > 0) precacheImage(localImage(card.kartyUrl), context);
       for (final option in card.options) {
-        precacheImage(FileImage(File(option.imagePath)), context);
+        precacheImage(localImage(option.imagePath), context);
       }
     }
   }
@@ -683,7 +683,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
     _sessionWords[karty.kartyId] = KartyWord(
       word: karty.correctText,
       article: karty.article,
-      image: FileImage(File(karty.kartyUrl)),
+      image: localImage(karty.kartyUrl),
       box: 1,
     );
   }
@@ -1272,7 +1272,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
                 for (final option in card.options)
                   KartyImageOption(
                     kartyId: option.kartyId,
-                    image: FileImage(File(option.imagePath)),
+                    image: localImage(option.imagePath),
                   ),
               ],
               onPick: (optionId) => _pickOption(card, optionId),

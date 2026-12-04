@@ -105,7 +105,7 @@ Future<bool> spendTicketForGame(
     regenMinutes: scoreProvider.scoreWithLives?.ticketRegenMinutes ?? 0,
     onGoToReview: onGoToReview,
     onGoToQuests: onGoToQuests,
-    onGoPremium: PremiumStore.supported
+    onGoPremium: PremiumStore.entriesShown
         ? () {
             if (context.mounted) PremiumScreen.open(context);
           }
@@ -162,7 +162,7 @@ Future<void> showTicketStatus(
     },
     onGoToReview: onGoToReview,
     onGoToQuests: onGoToQuests,
-    onGoPremium: PremiumStore.supported
+    onGoPremium: PremiumStore.entriesShown
         ? () {
             if (context.mounted) PremiumScreen.open(context);
           }

@@ -1,11 +1,11 @@
 import 'learning_card_frame.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/app_shape_style.dart';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:stelinda/models/ArticlePractice.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/ui/widgets/article_word_surface.dart';
 
 class ArticlePracticeCard extends StatelessWidget {
@@ -255,10 +255,11 @@ class _TaskImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (task.localImagePath.isNotEmpty) {
-      return Image.file(File(task.localImagePath), fit: BoxFit.contain);
+      return Image(
+          image: localImage(task.localImagePath), fit: BoxFit.contain);
     }
     if (task.kartyUrl.isNotEmpty) {
-      return Image.network(task.kartyUrl, fit: BoxFit.contain);
+      return Image.network(webMediaUrl(task.kartyUrl), fit: BoxFit.contain);
     }
     return const Icon(Icons.image_rounded, color: Colors.white, size: 90);
   }

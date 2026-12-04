@@ -70,7 +70,7 @@ class AppBottomNavBar extends StatelessWidget {
                     context.l10n.navQuests, scale),
                 // Bilet kare değil (en/boy 1,56): kare ikonlarla aynı ağırlıkta
                 // dursun diye biraz geniş.
-                if (PremiumStore.supported)
+                if (PremiumStore.entriesShown)
                   _item((size) => PremiumTicketMark(width: size * 1.2), 4,
                       context.l10n.navPremium, scale),
                 _item((size) => NavMark(kind: NavMarkKind.profile, size: size),

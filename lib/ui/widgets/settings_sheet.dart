@@ -183,7 +183,7 @@ class SettingsSheetPanel extends StatelessWidget {
                   row(context.l10n.legalPrivacy, SettingsAction.privacy,
                       opens: true),
                   SizedBox(height: 40 * s),
-                  if (PremiumStore.supported) ...[
+                  if (PremiumStore.entriesShown) ...[
                     row(context.l10n.settingsManageSubscription,
                         SettingsAction.manageSubscription,
                         opens: true),

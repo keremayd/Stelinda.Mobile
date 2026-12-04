@@ -7,6 +7,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:stelinda/services/web_media.dart';
 
 /// İmzalı S3 görsellerinin disk önbelleği; patika, oyun ve Artikel aynı
 /// dosyayı kullanır. Anahtar adresin imzasız hâli, yani S3 nesnesi: imza her
@@ -158,8 +159,14 @@ class CachedSignedImage extends ImageProvider<CachedSignedImage> {
       );
 
   Future<ui.Codec> _load(ImageDecoderCallback decode) async {
-    final file = await SignedImageCache.fileFor(url);
-    final bytes = await file.readAsBytes();
+    // Web'de dosya sistemi yok: görsel bellekte önbelleklenir, diske yazılmaz.
+    final bytes = kIsWeb
+        ? Uint8List.fromList((await SignedImageCache.http.get<List<int>>(
+            webMediaUrl(url),
+            options: Options(responseType: ResponseType.bytes),
+          ))
+              .data!)
+        : await (await SignedImageCache.fileFor(url)).readAsBytes();
     return decode(await ui.ImmutableBuffer.fromUint8List(bytes));
   }
 

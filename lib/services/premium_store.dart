@@ -5,7 +5,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 import 'package:intl/intl.dart';
 import 'package:stelinda/ui/screens/premium_screen.dart'
-    show PremiumOffer, PremiumPlan;
+    show PremiumOffer, PremiumPlan, PremiumScreen;
 
 enum PremiumPurchaseResult { success, failed, canceled, pending }
 
@@ -38,6 +38,12 @@ class PremiumStore {
       debugSupportedOverride ??
       (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS);
 
+  /// Premium girişleri (alt menü, bilet penceresi, ayarlar) görünür mü.
+  /// Web yalnız geliştirmede iPhone'un yerine açılıyor (Windows'ta iOS
+  /// simülatörü yok, 4 Ara 2026): girişler iPhone'daki gibi görünür, ekran
+  /// yer tutucu fiyatlarla açılır, satın alma çalışmaz.
+  static bool get entriesShown => supported || kIsWeb;
+
   /// Testler Android gibi çalışır; önizlemeler iOS'taki görünüşü (premium
   /// girişleri açık) çizsin diye `test/flutter_test_config.dart` bunu açar.
   @visibleForTesting
@@ -65,7 +71,7 @@ class PremiumStore {
 
   /// Mağazadaki iki planın gerçek fiyatları; mağazaya ulaşılamazsa null.
   Future<PremiumOffer?> loadOffer() async {
-    if (!supported) return null;
+    if (!supported) return kIsWeb ? PremiumScreen.placeholderOffer : null;
     try {
       if (!await _iap.isAvailable()) return null;
       final response = await _iap.queryProductDetails({yearlyId, monthlyId});
@@ -147,7 +153,9 @@ class PremiumStore {
     );
   }
 
-  Future<void> restore() => _iap.restorePurchases();
+  Future<void> restore() async {
+    if (supported) await _iap.restorePurchases();
+  }
 
   @visibleForTesting
   Future<void> handlePurchases(List<PurchaseDetails> purchases) async {

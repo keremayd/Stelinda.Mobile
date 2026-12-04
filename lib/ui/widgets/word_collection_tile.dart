@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:stelinda/models/responses/word_collection_response.dart';
 import 'package:stelinda/services/PronunciationService.dart';
+import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/karty_sound_button.dart';
 import 'package:stelinda/ui/widgets/loading_skeleton.dart';
@@ -57,7 +58,7 @@ class WordCollectionTile extends StatelessWidget {
             scale,
             item.kartyUrl.isEmpty
                 ? const SizedBox.expand()
-                : Image.network(item.kartyUrl,
+                : Image.network(webMediaUrl(item.kartyUrl),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => const SizedBox.expand()),
           ),

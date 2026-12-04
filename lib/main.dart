@@ -7,7 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
-    show LicenseRegistry, LicenseEntryWithLineBreaks, kReleaseMode;
+    show LicenseRegistry, LicenseEntryWithLineBreaks, kIsWeb, kReleaseMode;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle, rootBundle;
 import 'package:stelinda/providers/BadgeProvider.dart';
 import 'package:stelinda/providers/ArticlePracticeProvider.dart';
@@ -65,7 +65,7 @@ String get apiBaseUrl {
   if (kReleaseMode && productionApiBaseUrl.isNotEmpty) {
     return productionApiBaseUrl;
   }
-  if (Platform.isAndroid) {
+  if (!kIsWeb && Platform.isAndroid) {
     // Emülatörde 10.0.2.2 bilgisayarın localhost'u; port, API'nin `dotnet run`
     // ile açılan http profiliyle aynı (launchSettings.json, 5214).
     return 'http://10.0.2.2:5214/api/';
