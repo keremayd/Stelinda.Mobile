@@ -182,6 +182,7 @@ class _OptionTileState extends State<_OptionTile>
         duration: const Duration(milliseconds: 180),
         opacity: widget.dim ? .42 : 1,
         child: GestureDetector(
+          // Basış titreşimi yok: cevabın titreşimi parmak kalkınca geliyor.
           onTapDown: widget.enabled
               ? (_) => setState(() => _pressed = true)
               : null,
@@ -350,6 +351,8 @@ class KartyArticleChoices extends StatelessWidget {
                   shadowColor: base,
                   fontSize: 44 * scale,
                   enabled: answered || enabled,
+                  // Cevap karosu: titreşimi cevap veriyor.
+                  haptic: false,
                   onPressed: () => onPick(article),
                   child: Text(
                     article,
@@ -547,6 +550,8 @@ class KartyLetterTiles extends StatelessWidget {
             shadowColor: _tile.$2,
             fontSize: tile * .52,
             enabled: enabled,
+            // Son harf kelimeyi değerlendirir; titreşimi cevap veriyor.
+            haptic: used.length < count - 1,
             onPressed: () => onTap(index),
             child: SizedBox.expand(
               child: Stack(alignment: Alignment.center, children: [

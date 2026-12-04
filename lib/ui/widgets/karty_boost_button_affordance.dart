@@ -1,6 +1,7 @@
 import 'package:stelinda/l10n/l10n.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
 
 /// Boost göstergesinin yalnız etkileşim davranışı.
 ///
@@ -104,7 +105,12 @@ class _KartyBoostButtonAffordanceState extends State<KartyBoostButtonAffordance>
           : context.l10n.kartyBoostEnergySpoken,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: enabled ? (_) => _setPressed(true) : null,
+        onTapDown: enabled
+            ? (_) {
+                _setPressed(true);
+                pressHaptic(context);
+              }
+            : null,
         onTapUp: enabled ? (_) => _setPressed(false) : null,
         onTapCancel: enabled ? () => _setPressed(false) : null,
         onTap: enabled ? widget.onTap : null,

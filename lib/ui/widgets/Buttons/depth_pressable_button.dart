@@ -1,5 +1,6 @@
 import 'package:stelinda/ui/app_typography.dart';
 import 'app_button_style.dart';
+import 'press_haptic.dart';
 import 'package:flutter/material.dart';
 
 class DepthPressableButton extends StatefulWidget {
@@ -18,6 +19,7 @@ class DepthPressableButton extends StatefulWidget {
     required this.onPressed,
     this.fontWeight = AppTypography.action,
     this.enabled = true,
+    this.haptic = true,
   }) : assert(
           (text == null) != (child == null),
           'Provide exactly one of text or child.',
@@ -38,6 +40,11 @@ class DepthPressableButton extends StatefulWidget {
   final FontWeight fontWeight;
   final VoidCallback onPressed;
   final bool enabled;
+
+  /// Çökerken hafif titreşim (`pressHaptic`). Cevap karolarında kapalı:
+  /// parmak kalkınca cevabın kendi titreşimi geliyor, ikisi elde çift vuruş
+  /// gibi hissediliyordu (4 Ara 2026, kullanıcı).
+  final bool haptic;
 
   @override
   State<DepthPressableButton> createState() => _DepthPressableButtonState();
@@ -70,8 +77,12 @@ class _DepthPressableButtonState extends State<DepthPressableButton> {
         duration: const Duration(milliseconds: 180),
         opacity: widget.enabled ? 1 : 0.45,
         child: GestureDetector(
-          onTapDown:
-              widget.enabled ? (_) => setState(() => _isPressed = true) : null,
+          onTapDown: widget.enabled
+              ? (_) {
+                  setState(() => _isPressed = true);
+                  if (widget.haptic) pressHaptic(context);
+                }
+              : null,
           onTapCancel:
               widget.enabled ? () => setState(() => _isPressed = false) : null,
           onTapUp: widget.enabled

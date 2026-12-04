@@ -17,4 +17,7 @@ class SilentGameFeedback extends Fake implements GameFeedbackService {
 
   @override
   void docked() {}
+
+  @override
+  void pressed() {}
 }

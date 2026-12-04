@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:stelinda/l10n/l10n.dart';
 import 'package:stelinda/ui/widgets/premium_ticket_mark.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
 import 'package:flutter/material.dart';
 import 'package:stelinda/ui/app_typography.dart';
 
@@ -83,6 +84,7 @@ class _TicketBalanceState extends State<TicketBalance> {
     _release?.cancel();
     _pressedAt = DateTime.now();
     setState(() => _pressed = true);
+    pressHaptic(context);
   }
 
   void _unpress() {

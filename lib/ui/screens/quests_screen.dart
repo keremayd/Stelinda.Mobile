@@ -14,6 +14,7 @@ import 'package:stelinda/providers/ScoreWithLivesProvider.dart';
 import 'package:stelinda/services/UserService.dart';
 import 'package:stelinda/ui/flows/ticketed_game_flow.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
 import 'package:stelinda/ui/widgets/clock_mark.dart';
 import 'package:stelinda/ui/widgets/hop_motion.dart';
 import 'package:stelinda/ui/widgets/loading_skeleton.dart';
@@ -1950,6 +1951,7 @@ class _ClaimButtonState extends State<_ClaimButton>
   void _handleDown() {
     _pressStartedAt = DateTime.now();
     setState(() => _isPressed = true);
+    pressHaptic(context);
   }
 
   Future<void> _releasePress() async {

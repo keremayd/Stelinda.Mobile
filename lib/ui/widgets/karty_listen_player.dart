@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stelinda/services/PronunciationService.dart';
 import 'package:stelinda/ui/widgets/Buttons/app_button_style.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
 import 'package:stelinda/ui/widgets/karty_control_glyphs.dart';
 import 'package:stelinda/ui/widgets/speaker_mark.dart';
 import 'package:provider/provider.dart';
@@ -110,7 +111,10 @@ class _KartyListenPlayerState extends State<KartyListenPlayer>
           child: GestureDetector(
             key: const ValueKey('karty-listen'),
             behavior: HitTestBehavior.opaque,
-            onTapDown: (_) => _setPressed(true),
+            onTapDown: (_) {
+              _setPressed(true);
+              pressHaptic(context);
+            },
             onTapUp: (_) => _setPressed(false),
             onTapCancel: () => _setPressed(false),
             onTap: widget.onListen,

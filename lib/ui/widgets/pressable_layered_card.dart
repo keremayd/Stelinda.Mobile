@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
 
 /// Basılabilir kartların ortak derinlik ve etkinlik davranışı.
 ///
@@ -100,8 +101,12 @@ class _PressableLayeredCardState extends State<PressableLayeredCard>
           return Opacity(
             opacity: opacity,
             child: GestureDetector(
-              onTapDown:
-                  _isEnabled ? (_) => setState(() => _isPressed = true) : null,
+              onTapDown: _isEnabled
+                  ? (_) {
+                      setState(() => _isPressed = true);
+                      pressHaptic(context);
+                    }
+                  : null,
               onTapCancel:
                   _isEnabled ? () => setState(() => _isPressed = false) : null,
               onTapUp: _isEnabled

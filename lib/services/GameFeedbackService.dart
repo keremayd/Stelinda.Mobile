@@ -122,6 +122,10 @@ class GameFeedbackService {
   /// Patikada ünite başlığı mıknatısla yerine oturdu: hafif titreşim, ses yok.
   void docked() => _vibrate(HapticFeedback.lightImpact);
 
+  /// Basılabilir bir yüzey çöktü: ünite başlığının oturmasıyla aynı hafif
+  /// titreşim, ses yok (`pressHaptic`).
+  void pressed() => _vibrate(HapticFeedback.lightImpact);
+
   Future<void> dispose() async {
     vibrationEnabled.dispose();
     final players = await Future.wait(_players.values);
