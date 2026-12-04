@@ -1,4 +1,4 @@
-Përditësimi i fundit: 21 nëntor 2026
+Përditësimi i fundit: 4 dhjetor 2026
 
 Ky tekst shpjegon cilat të dhëna personale përpunohen në aplikacionin Stelinda dhe në stelinda.com, pse përpunohen dhe cilat të drejta kanë përdoruesit. Është njoftimi për privatësinë sipas Ligjit nr. 6698 të Turqisë për Mbrojtjen e të Dhënave Personale (KVKK).
 
@@ -9,9 +9,9 @@ Email: destek@stelinda.com
 
 ## Të dhënat që përpunohen
 
-- Të dhënat e llogarisë: emri, mbiemri, adresa e email-it, emri i përdoruesit dhe fjalëkalimi. Fjalëkalimi ruhet në një formë që nuk mund të kthehet mbrapsht; askush nuk mund ta shohë.
+- Të dhënat e llogarisë: emri që shfaqet (emër ose pseudonim i zgjedhur nga përdoruesi), adresa e email-it, emri i përdoruesit dhe fjalëkalimi. Fjalëkalimi ruhet në një formë që nuk mund të kthehet mbrapsht; askush nuk mund ta shohë.
 - Fotoja e profilit: figura e gatshme që caktohet gjatë regjistrimit; me hyrjen me Google, fotoja e llogarisë Google.
-- Me hyrjen me Google ose Apple: identifikuesi i asaj llogarie, adresa e email-it dhe emri. Nëse email-i fshihet te Apple, adresa ridrejtuese që jep Apple.
+- Me hyrjen me Google ose Apple: identifikuesi i asaj llogarie dhe adresa e email-it; nga emri i asaj llogarie ruhet vetëm emri i parë si emri që shfaqet, mbiemri nuk ruhet. Nëse email-i fshihet te Apple, adresa ridrejtuese që jep Apple.
 - Të dhënat e të mësuarit: përgjigjet e dhëna, përparimi në fjalë, pikët, pikët dhe renditja në ligë, seria, aktiviteti ditor, detyrat dhe biletat.
 - Të dhënat e abonimit: regjistrimi i blerjes në App Store (identifikuesi i transaksionit, lloji i abonimit, data e përfundimit). Pagesën e merr Apple; nuk ka qasje në të dhënat e kartës dhe të pagesës.
 - Regjistrimet e raportimit dhe bllokimit: fakti që një përdorues u raportua ose u bllokua, arsyeja e raportimit dhe data.
@@ -32,7 +32,7 @@ Të dhënat përpunohen në masën e nevojshme për lidhjen dhe zbatimin e kusht
 
 ## Palët me të cilat ndahen të dhënat
 
-- Përdoruesit e tjerë në të njëjtën ligë shohin në renditje emrin, mbiemrin, foton e profilit dhe pikët e ligës. Përdoruesit që bllokojnë njëri-tjetrin nuk e shohin njëri-tjetrin në renditje.
+- Përdoruesit e tjerë në të njëjtën ligë shohin në renditje emrin që shfaqet, foton e profilit, pikët e ligës dhe serinë aktuale (sa ditë rresht është luajtur). Përdoruesit që bllokojnë njëri-tjetrin nuk e shohin njëri-tjetrin në renditje.
 - Të dhënat përpunohen në serverë jashtë Turqisë nga ofruesit që ndihmojnë në ofrimin e shërbimit: Neon për bazën e të dhënave (Gjermani); Amazon Web Services për fotot e profilit, figurat e kartave dhe tingujt (Suedi); Google Cloud për serverin e aplikacionit (Belgjikë); Cloudflare për faqen e internetit dhe ridrejtimin e email-eve të mbështetjes.
 - Me hyrjen me Google ose Apple, shkëmbehet informacion me atë kompani për të verifikuar hyrjen.
 - Kur blihet një abonim, pagesën e merr Apple; Apple i njofton serverit të Stelinda blerjen dhe rinovimet.

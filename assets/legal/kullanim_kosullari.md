@@ -1,4 +1,4 @@
-Son güncelleme: 21 Kasım 2026
+Son güncelleme: 4 Aralık 2026
 
 Bu koşullar Stelinda uygulamasının kullanımını düzenler. Hesap açılarak ya da uygulama kullanılarak bu koşullar kabul edilmiş olur. Stelinda, Kerem Aydın tarafından geliştirilir ve sunulur.
 
@@ -10,7 +10,7 @@ Stelinda, Almanca kelime ve artikel öğrenmek için oyunlaştırılmış bir uy
 
 - Kayıtta doğru bilgi verilmelidir.
 - Hesabın ve şifrenin güvenliğinden hesap sahibi sorumludur.
-- Ad, soyad ve profil görseli lig sıralamasında diğer kullanıcılara görünür.
+- Görünen ad, profil görseli ve süren seri lig sıralamasında diğer kullanıcılara görünür.
 
 ## Topluluk kuralları
 

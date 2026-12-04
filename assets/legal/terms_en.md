@@ -1,4 +1,4 @@
-Last updated: 21 November 2026
+Last updated: 4 December 2026
 
 These terms govern the use of the Stelinda app. By creating an account or using the app, you accept these terms. Stelinda is developed and provided by Kerem Aydın.
 
@@ -10,7 +10,7 @@ Stelinda is a gamified app for learning German words and articles. Content, feat
 
 - You must give accurate information when you sign up.
 - You are responsible for keeping your account and password secure.
-- Your first name, last name and profile picture are visible to other users in league rankings.
+- Your display name, profile picture and current streak are visible to other users in league rankings.
 
 ## Community rules
 

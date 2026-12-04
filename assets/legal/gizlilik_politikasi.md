@@ -1,4 +1,4 @@
-Son güncelleme: 21 Kasım 2026
+Son güncelleme: 4 Aralık 2026
 
 Bu metin, Stelinda uygulamasında ve stelinda.com'da hangi kişisel verilerin işlendiğini, neden işlendiğini ve kullanıcıların hangi haklara sahip olduğunu açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma metnidir.
 
@@ -9,9 +9,9 @@ E-posta: destek@stelinda.com
 
 ## İşlenen veriler
 
-- Hesap bilgileri: ad, soyad, e-posta adresi, kullanıcı adı ve şifre. Şifre geri çevrilemeyecek biçimde saklanır; kimse göremez.
+- Hesap bilgileri: görünen ad (kullanıcının seçtiği ad ya da takma ad), e-posta adresi, kullanıcı adı ve şifre. Şifre geri çevrilemeyecek biçimde saklanır; kimse göremez.
 - Profil görseli: kayıtta atanan hazır görsel; Google ile girişte Google hesabındaki fotoğraf.
-- Google ya da Apple ile girişte: o hesabın kimliği, e-posta adresi ve ad. Apple'da e-posta gizlenirse Apple'ın verdiği yönlendirme adresi.
+- Google ya da Apple ile girişte: o hesabın kimliği ve e-posta adresi; o hesaptaki addan yalnız ilk ad görünen ad olarak saklanır, soyad saklanmaz. Apple'da e-posta gizlenirse Apple'ın verdiği yönlendirme adresi.
 - Öğrenme verileri: verilen cevaplar, kelimelerdeki ilerleme, puan, lig puanı ve sırası, seri, günlük etkinlik, görevler ve biletler.
 - Abonelik bilgileri: App Store satın alma kaydı (işlem kimliği, abonelik türü, bitiş tarihi). Ödemeyi Apple alır; kart ve ödeme bilgilerine erişilmez.
 - Bildirim ve engelleme kayıtları: bir kullanıcının bildirildiği ya da engellendiği bilgisi, bildirimin sebebi ve tarihi.
@@ -32,7 +32,7 @@ Veriler, kullanım sözleşmesinin kurulması ve ifası için gerekli olduğu ö
 
 ## Verilerin paylaşıldığı taraflar
 
-- Aynı ligdeki diğer kullanıcılar sıralamada ad, soyad, profil görseli ve lig puanını görür. Birbirini engelleyen kullanıcılar sıralamada birbirini görmez.
+- Aynı ligdeki diğer kullanıcılar sıralamada görünen adı, profil görselini, lig puanını ve süren seriyi (kaç gündür aralıksız oynandığını) görür. Birbirini engelleyen kullanıcılar sıralamada birbirini görmez.
 - Veriler, hizmetin sunulmasına yardım eden sağlayıcıların Türkiye dışındaki sunucularında işlenir: veritabanı için Neon (Almanya), profil görselleri, kart görselleri ve sesleri için Amazon Web Services (İsveç), uygulamanın sunucusu için Google Cloud (Belçika), web sitesi ve destek e-postalarının yönlendirilmesi için Cloudflare.
 - Google ya da Apple ile girişte, girişin doğrulanması için o şirketle bilgi alışverişi yapılır.
 - Abonelik satın alındığında ödemeyi Apple alır; Apple, satın alma ve yenileme bilgisini Stelinda'nın sunucusuna bildirir.
