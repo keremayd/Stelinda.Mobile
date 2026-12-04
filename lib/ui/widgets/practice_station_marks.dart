@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:stelinda/ui/widgets/clock_mark.dart';
 import 'package:stelinda/ui/widgets/learning_card_gradient.dart';
 import 'package:stelinda/ui/widgets/quest_icons.dart';
 
-/// Karty Yolu'nun yan duraklarının simgeleri: Artikel Pusulası ve Rövanş.
+/// Karty Yolu'nun yan duraklarının simgeleri: Artikel Pusulası, Rövanş ve
+/// Günün tekrarı.
 /// Görev ikonlarının reçetesiyle çizilir (§2.5): tombul gövde, altında koyu
 /// kalınlık bandı, net iki tonlu yüzey, sol üstte ince parlama.
 
@@ -334,4 +336,121 @@ class _RevengeCardPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _RevengeCardPainter oldDelegate) => false;
+}
+
+/// Günün tekrarı: iki kelime kartı ve saat (vakti gelen kelimeler); o günün
+/// tekrarları bitince saatin yerinde onay. Kartlar Artikel simgesindeki
+/// kartın malzemesi (beyaz çerçeve, lacivert yüz); §2.5 reçetesi. Onaylı
+/// çizim: `stelinda-onizleme/gunun-tekrari/2-simge.png` (4 Ara 2026).
+class DailyReviewMark extends StatelessWidget {
+  const DailyReviewMark({super.key, required this.size, this.done = false});
+
+  final double size;
+
+  /// Bugünün tekrarları bitti: saatin yerinde onay.
+  final bool done;
+
+  @override
+  Widget build(BuildContext context) {
+    final badge = size * 0.46;
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        children: [
+          const Positioned.fill(
+            child: CustomPaint(painter: _DailyCardsPainter()),
+          ),
+          Positioned(
+            right: 0,
+            bottom: size * 0.02,
+            child:
+                done ? QuestCheckMark(size: badge) : ClockMark(size: badge),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DailyCardsPainter extends CustomPainter {
+  const _DailyCardsPainter();
+
+  static void _card(
+    Canvas canvas,
+    double u, {
+    required Offset center,
+    required double width,
+    required double height,
+    required double angle,
+    bool back = false,
+  }) {
+    final rim = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+          center: Offset.zero, width: width * u, height: height * u),
+      Radius.circular(9 * u),
+    );
+    // Kalınlık bandı önce, sonra çerçevenin yüzü.
+    for (final (dy, color) in [
+      (4.5, back ? const Color(0xFF9DA5AF) : const Color(0xFFBCAB9E)),
+      (0.0, back ? const Color(0xFFD8DCE4) : const Color(0xFFF6EDE4)),
+    ]) {
+      canvas.save();
+      canvas.translate(center.dx * u, (center.dy + dy) * u);
+      canvas.rotate(angle);
+      canvas.drawRRect(rim, Paint()..color = color);
+      canvas.restore();
+    }
+    canvas.save();
+    canvas.translate(center.dx * u, center.dy * u);
+    canvas.rotate(angle);
+    if (!back) {
+      // Çerçevenin üst kenarı ışıkta.
+      canvas.save();
+      canvas.clipRRect(rim);
+      canvas.drawRect(
+        Rect.fromLTWH(-width * u, -height * u / 2, width * u * 2, 5 * u),
+        Paint()..color = Colors.white,
+      );
+      canvas.restore();
+    }
+    canvas.drawRRect(
+      rim.deflate(4.5 * u),
+      Paint()
+        ..color = back ? const Color(0xFF0B2143) : const Color(0xFF17345E),
+    );
+    if (!back) {
+      // Kelimenin yeri.
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(0, height * u * 0.22),
+            width: width * u * 0.58,
+            height: 6.5 * u,
+          ),
+          Radius.circular(3.25 * u),
+        ),
+        Paint()..color = const Color(0xFFF6EDE4),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final u = size.width / 100;
+    _card(canvas, u,
+        center: const Offset(34, 46),
+        width: 44,
+        height: 58,
+        angle: -0.2,
+        back: true);
+    _card(canvas, u,
+        center: const Offset(50, 42),
+        width: 46,
+        height: 60,
+        angle: math.pi * 0.03);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DailyCardsPainter oldDelegate) => false;
 }

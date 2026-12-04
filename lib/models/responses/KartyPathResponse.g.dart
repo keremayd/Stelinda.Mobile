@@ -14,6 +14,8 @@ KartyPathResponse _$KartyPathResponseFromJson(Map<String, dynamic> json) =>
           [],
       deckSize: (json['deckSize'] as num).toInt(),
       pendingUnlockSequence: (json['pendingUnlockSequence'] as num?)?.toInt(),
+      dueReviewCount: (json['dueReviewCount'] as num?)?.toInt() ?? 0,
+      reviewedToday: json['reviewedToday'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$KartyPathResponseToJson(KartyPathResponse instance) =>
@@ -21,6 +23,8 @@ Map<String, dynamic> _$KartyPathResponseToJson(KartyPathResponse instance) =>
       'units': instance.units,
       'deckSize': instance.deckSize,
       'pendingUnlockSequence': instance.pendingUnlockSequence,
+      'dueReviewCount': instance.dueReviewCount,
+      'reviewedToday': instance.reviewedToday,
     };
 
 KartyPathUnitDto _$KartyPathUnitDtoFromJson(Map<String, dynamic> json) =>

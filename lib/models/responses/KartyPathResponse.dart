@@ -15,10 +15,22 @@ class KartyPathResponse {
   /// Açılıp kutlaması henüz gösterilmemiş ünitenin sırası; yoksa null.
   final int? pendingUnlockSequence;
 
+  /// Şu an vadesi gelmiş tekrar sayısı, bütün ünitelerden: Günün tekrarı
+  /// durağı bundan açılır. Eski sunucu göndermez, 0 okunur.
+  @JsonKey(defaultValue: 0)
+  final int dueReviewCount;
+
+  /// Bugün vadesinde doğru bilinen tekrar var mı: vadesi gelen kalmadıysa
+  /// durak "Bugünkü bitti" der, yoksa "Bugün tekrar yok".
+  @JsonKey(defaultValue: false)
+  final bool reviewedToday;
+
   KartyPathResponse({
     required this.units,
     required this.deckSize,
     this.pendingUnlockSequence,
+    this.dueReviewCount = 0,
+    this.reviewedToday = false,
   });
 
   factory KartyPathResponse.fromJson(Map<String, dynamic> json) =>

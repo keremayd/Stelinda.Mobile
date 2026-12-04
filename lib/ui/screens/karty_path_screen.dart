@@ -92,20 +92,21 @@ class KartyPathScreen extends StatefulWidget {
 /// Artikel Pusulası ve Rövanş aynı anda yapılabilecek yan işler olduğu için
 /// şu anki destenin iki yanında, yolun taşlarıyla ona bağlı durur.
 class KartyPathStations {
-  const KartyPathStations({this.article, required this.review});
+  const KartyPathStations({this.daily, required this.review});
 
-  /// Artikel durağı. Artikel patikada kendi düğümüne taşınınca (24 Kas 2026)
-  /// null: yalnız Rövanş kalır.
-  final KartyPathStation? article;
+  /// Günün tekrarı (4 Ara 2026, `docs/TEKRAR_ARASTIRMA.md`): Artikel kendi
+  /// düğümüne taşınınca (24 Kas 2026) boşalan sol yuvada. Null ise yalnız
+  /// Rövanş kalır.
+  final KartyPathStation? daily;
   final KartyPathStation review;
 
   /// Yerleşimi etkileyen kısım: hangi durak var, hangisi açık (yan yol
   /// taşlarının rengi).
-  (bool?, bool) get _layoutKey => (article?.enabled, review.enabled);
+  (bool?, bool) get _layoutKey => (daily?.enabled, review.enabled);
 
   /// Yan duraklar ve bulundukları taraf (-1 sol, 1 sağ).
   List<(KartyPathStation, int)> get _sides => [
-        if (article case final article?) (article, -1),
+        if (daily case final daily?) (daily, -1),
         (review, 1),
       ];
 }
@@ -118,6 +119,7 @@ class KartyPathStation {
     required this.detail,
     this.onTap,
     this.tileKey,
+    this.hop = false,
   });
 
   /// Karonun altındaki ad ve ekran okuyucunun söylediği tam ad.
@@ -135,6 +137,11 @@ class KartyPathStation {
 
   /// Harcanan bilet bu karoya iner. Bedelsiz durakta gerekmez.
   final GlobalKey<TicketTargetState>? tileKey;
+
+  /// Şu anki düğümün "buraya dokun" zıplaması bu durakta: günün ilk
+  /// açılışında vakti gelen tekrar varsa Günün tekrarı zıplar, düğüm durur.
+  /// Yalnız açık durakta geçerli.
+  final bool hop;
 
   bool get enabled => onTap != null;
 }
@@ -1001,7 +1008,7 @@ class _KartyPathBody extends StatelessWidget {
       ? _NodeGeometry.ringGap + _NodeGeometry.ringStroke / 2
       : 0;
 
-  /// Yan durak: şu anki düğümün solunda (Artikel) ya da sağında (Rövanş),
+  /// Yan durak: şu anki düğümün solunda (Günün tekrarı) ya da sağında (Rövanş),
   /// yüzü düğümün yüzüyle aynı hizada; adı ve durumu altında, düğümün
   /// etiketiyle aynı satırda.
   List<Widget> _station(
@@ -1016,18 +1023,21 @@ class _KartyPathBody extends StatelessWidget {
     final cx = node.center.dx + side * _PathLayout.stationOffset;
     final left = cx - _PathLayout.stationWidth / 2;
     final top = node.center.dy - geo.faceHeight / 2;
+    final tile = _StationTile(
+      station: station,
+      scale: s,
+      label: station.spokenName,
+      icon: station.icon(_PathLayout.stationWidth * s),
+    );
     return [
       Positioned(
         left: left * s,
         top: top * s,
         child: _fade(
           settle,
-          _StationTile(
-            station: station,
-            scale: s,
-            label: station.spokenName,
-            icon: station.icon(_PathLayout.stationWidth * s),
-          ),
+          station.hop && station.enabled
+              ? _NodeHop(scale: s, child: tile)
+              : tile,
         ),
       ),
       Positioned(

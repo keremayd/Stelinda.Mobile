@@ -9,12 +9,20 @@ class KartyPathData {
   const KartyPathData({
     required this.units,
     this.pendingUnlock,
+    this.dueReviews = 0,
+    this.reviewedToday = false,
   });
 
   final List<KartyUnit> units;
 
   /// Açılıp kutlaması henüz gösterilmemiş ünite; yoksa null.
   final KartyUnitUnlock? pendingUnlock;
+
+  /// Şu an vadesi gelmiş tekrar sayısı, bütün ünitelerden (Günün tekrarı).
+  final int dueReviews;
+
+  /// Bugün vadesinde doğru bilinen tekrar var mı (Günün tekrarı "bitti").
+  final bool reviewedToday;
 
   /// [number] sıralı ünitenin açılışı: ünite ve kilidini açan önceki ünite.
   /// İlk ünite hep açık olduğu için onun açılışı yok.
@@ -111,12 +119,12 @@ class KartyPathData {
     }
     final data = KartyPathData(units: units);
     final pending = response.pendingUnlockSequence;
-    return pending == null
-        ? data
-        : KartyPathData(
-            units: units,
-            pendingUnlock: data.unlockFor(pending),
-          );
+    return KartyPathData(
+      units: units,
+      pendingUnlock: pending == null ? null : data.unlockFor(pending),
+      dueReviews: response.dueReviewCount,
+      reviewedToday: response.reviewedToday,
+    );
   }
 
   /// Sayının Türkçe ilgi hâli eki: 1'in, 2'nin, 3'ün, 6'nın, 10'un. Yalnız

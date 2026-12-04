@@ -17,8 +17,9 @@ import 'package:stelinda/ui/widgets/no_top_border_painter.dart';
 import 'package:stelinda/ui/widgets/points_star_icon.dart';
 import 'package:stelinda/ui/widgets/quest_icons.dart';
 
-/// Özetten çıkış: patikaya dönmek ya da aynı oturumda pratiğe devam etmek.
-enum KartySummaryChoice { path, practice }
+/// Özetten çıkış: patikaya dönmek, aynı oturumda pratiğe devam etmek ya da
+/// (Günün tekrarı) yeni bir tekrar turu açmak.
+enum KartySummaryChoice { path, practice, nextReviews }
 
 /// Bir oyun (bir deste) bittiğinde Karty'nin "tamam" anı.
 ///
@@ -84,7 +85,9 @@ class _KartySessionSummaryScreenState extends State<KartySessionSummaryScreen>
               summary: widget.summary,
               progress: _entrance.value,
               onContinue: () => _close(KartySummaryChoice.path),
-              onPractice: () => _close(KartySummaryChoice.practice),
+              onPractice: () => _close(widget.summary.daily
+                  ? KartySummaryChoice.nextReviews
+                  : KartySummaryChoice.practice),
             ),
           ),
         ),
@@ -268,8 +271,11 @@ class KartySessionSummaryScene extends StatelessWidget {
                       ),
                     ),
                     // Pekiştirmenin yeni turu yeni bilet ister: patikadaki
-                    // kapıdan açılır, buradan bedelsiz sürmez.
-                    if (!summary.reinforce) ...[
+                    // kapıdan açılır, buradan bedelsiz sürmez. Günün
+                    // tekrarında pratik yok (biletsiz turdan sınırsız puan
+                    // olurdu); vakti gelen kaldıysa yeni bir tekrar turu.
+                    if (!summary.reinforce &&
+                        (!summary.daily || summary.dueLeft > 0)) ...[
                       SizedBox(height: 18 * s),
                       _Rise(
                         progress: _phase(t, 0.85, 0.96, Curves.easeOutCubic),
@@ -278,7 +284,7 @@ class KartySessionSummaryScene extends StatelessWidget {
                           ignoring: !ready,
                           child: SecondaryActionButton(
                             key: const Key('karty-summary-practice'),
-                            text: summary.practice
+                            text: summary.practice || summary.daily
                                 ? context.l10n.summaryOneMoreRound
                                 : context.l10n.summaryPractice,
                             scale: s,
@@ -324,6 +330,12 @@ class KartySessionSummaryScene extends StatelessWidget {
     final learned = summary.deck != null
         ? l10n.summaryMetWords(summary.newCount)
         : l10n.summaryReviewedWords(summary.reviewCount);
+    // Günün tekrarı: BİR TUR DAHA'nın neden olduğu ya da olmadığı.
+    if (summary.daily) {
+      return summary.dueLeft > 0
+          ? l10n.summaryDailyMoreLeft(learned, summary.dueLeft)
+          : l10n.summaryDailyAllDone(learned);
+    }
     if (consolidated > 0) {
       return l10n.summaryLearnedConsolidated(learned, consolidated);
     }

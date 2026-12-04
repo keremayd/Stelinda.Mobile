@@ -151,6 +151,20 @@ class AppLocalizationsSq extends AppLocalizations {
   String get pathReviewStationEmpty => 'S\'ke gabime';
 
   @override
+  String get pathDailyTitle => 'Përsëritja e ditës';
+
+  @override
+  String pathDailyDetail(int count) {
+    return '$count fjalë';
+  }
+
+  @override
+  String get pathDailyDone => 'Mbaroi për sot';
+
+  @override
+  String get pathDailyNone => 'Sot s\'ka përsëritje';
+
+  @override
   String get stepIntroStart => 'FILLO';
 
   @override
@@ -195,6 +209,15 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get introReviewRow2 => 'Kur korrigjohen të gjitha, fitohet 1 biletë';
+
+  @override
+  String get introDailyTagline => 'Përsëritja e fjalëve që u erdhi koha';
+
+  @override
+  String get introDailyRow1 => 'Fjalët e njohura vijnë më rrallë';
+
+  @override
+  String get introDailyRow2 => 'Nuk shpenzohet biletë';
 
   @override
   String get articleStepDoneTitle => 'Artikujt u kryen!';
@@ -793,6 +816,16 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String summaryLearnedDeck(String learned) {
     return '$learned.\nPërforcimi hapet kur mbarojnë pakot.';
+  }
+
+  @override
+  String summaryDailyMoreLeft(String learned, int left) {
+    return '$learned.\nKa edhe $left fjalë që u erdhi koha.';
+  }
+
+  @override
+  String summaryDailyAllDone(String learned) {
+    return '$learned.\nPërsëritjet e sotme mbaruan.';
   }
 
   @override

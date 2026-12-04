@@ -765,11 +765,19 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
       _startPracticeRound();
       return false;
     }
+    // Günün tekrarında yeni bir tekrar turu: pratik değil, bitişini yine
+    // sunucu söyler.
+    if (choice == KartySummaryChoice.nextReviews) {
+      kartyProvider.startNextReviewRound();
+      _startPracticeRound();
+      return false;
+    }
     await _closeKartyScreen();
     return true;
   }
 
-  /// Yeni pratik turu: özetteki sayılar yalnız bu turu anlatsın.
+  /// Yeni tur (pratik ya da Günün tekrarı): özetteki sayılar yalnız bu
+  /// turu anlatsın.
   void _startPracticeRound() {
     _sessionPoints = 0;
     _sessionCorrect = 0;
@@ -795,6 +803,8 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
     return KartySessionSummary(
       unit: unit,
       deck: session.deck,
+      daily: session.daily,
+      dueLeft: status.dueReviews,
       words: session.deck != null
           ? [
               for (final word in status.words)

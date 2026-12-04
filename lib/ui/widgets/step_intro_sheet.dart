@@ -16,7 +16,7 @@ import 'package:stelinda/ui/widgets/quest_icons.dart';
 /// katılan biri ne rövanştan anlayacak ne desteden ne de artikel adımının
 /// ne işe yaradığından"). Tanıtım turu yok: NN/g ölçümünde tanıtım ekranları
 /// görevi kolaylaştırmıyor; açıklama, kullanıcı o özelliğe vardığı an gelir.
-enum StepIntroKind { deck, article, reinforce, review }
+enum StepIntroKind { deck, article, reinforce, review, daily }
 
 /// Testler için: null değilse depolama okunmaz; true kart gösterilmez,
 /// false her seferinde gösterilir. `test/flutter_test_config.dart` true
@@ -139,6 +139,14 @@ class StepIntroCard extends StatelessWidget {
           [
             (_Mark.wrong, l10n.introReviewRow1),
             (_Mark.check, l10n.introReviewRow2),
+          ],
+        ),
+      StepIntroKind.daily => (
+          l10n.pathDailyTitle,
+          l10n.introDailyTagline,
+          [
+            (_Mark.check, l10n.introDailyRow1),
+            (_Mark.ticket, l10n.introDailyRow2),
           ],
         ),
     };
@@ -274,14 +282,16 @@ class StepIntroCard extends StatelessWidget {
         _Mark.genders => _GenderChips(size: 56 * s),
         _Mark.lock => KartyLockMark(size: 42 * s),
         _Mark.wrong => _WrongMark(size: 44 * s),
+        // Bakiyenin bileti (§4.3): "bilet harcanmaz".
+        _Mark.ticket => Image.asset('assets/icons/ticket.png', width: 54 * s),
       };
 }
 
-enum _Mark { book, check, clock, genders, lock, wrong }
+enum _Mark { book, check, clock, genders, lock, wrong, ticket }
 
 /// Kartın başındaki karo: patikadaki düğümün küçüğü, basılmaz. Deste,
-/// Artikel ve Pekiştirme şu anki düğüm gibi accent mavi; Rövanş yan durak
-/// gibi lacivert. Karo büyük: simge küçükte anlaşılmıyordu (kullanıcı).
+/// Artikel ve Pekiştirme şu anki düğüm gibi accent mavi; Rövanş ve Günün
+/// tekrarı yan durak gibi lacivert. Karo büyük: simge küçükte anlaşılmıyordu (kullanıcı).
 class _StepTile extends StatelessWidget {
   const _StepTile({required this.kind, required this.width});
 
@@ -290,7 +300,7 @@ class _StepTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final station = kind == StepIntroKind.review;
+    final station = kind == StepIntroKind.review || kind == StepIntroKind.daily;
     final face = station ? StepIntroCard._raised : StepIntroCard._accent;
     final depth = station ? StepIntroCard._panel : StepIntroCard._accentDepth;
     final total = width * 0.92 + width * 0.14;
@@ -302,6 +312,7 @@ class _StepTile extends StatelessWidget {
       StepIntroKind.reinforce =>
         QuestIcon(questKey: 'review_two', size: width * 0.6),
       StepIntroKind.review => RevengeCardMark(size: width * 0.76),
+      StepIntroKind.daily => DailyReviewMark(size: width * 0.8),
     };
     return SizedBox(
       width: width,

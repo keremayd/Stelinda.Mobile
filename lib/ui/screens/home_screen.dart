@@ -1,5 +1,6 @@
 import 'package:stelinda/l10n/l10n.dart';
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:stelinda/dev_tools.dart';
 import 'package:flutter/material.dart';
@@ -430,13 +431,41 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     return _data!;
   }
 
-  /// Şu anki düğümün yanındaki durak: yalnız Rövanş. Artikel 24 Kas 2026'dan
-  /// beri patikada kendi adımı (`KartyStep.article`), yan durak kalktı.
-  KartyPathStations _stations(ProfileLearningStatsResponse? stats) {
+  /// Şu anki düğümün yanındaki duraklar: solda Günün tekrarı, sağda Rövanş.
+  /// Artikel 24 Kas 2026'dan beri patikada kendi adımı (`KartyStep.article`).
+  ///
+  /// Günün tekrarı (4 Ara 2026, `docs/TEKRAR_ARASTIRMA.md`): vakti gelen
+  /// tekrarlar biletsiz, 15'erli. Yeni desteyi engellemez, deste oyunu yine
+  /// bir dokunuşla açılır. Vakti gelen yoksa sönük durur ve neden kapalı
+  /// olduğunu söyler: bugünkü bitti ya da bugün tekrar yok. [hopDaily]:
+  /// günün ilk açılışında zıplayan durak.
+  KartyPathStations _stations(
+    ProfileLearningStatsResponse? stats,
+    KartyPathData data, {
+    required bool hopDaily,
+  }) {
     final l10n = context.l10n;
     final reviews = stats?.reviewPendingCount;
+    final due = data.dueReviews;
+    final round = math.min(due, KartySessionArgs.dailyRound);
+    final done = due == 0 && data.reviewedToday;
+    final unit = _currentStep()?.$1;
 
     return KartyPathStations(
+      daily: KartyPathStation(
+        title: l10n.pathDailyTitle,
+        spokenName: l10n.pathDailyTitle,
+        icon: (tile) => DailyReviewMark(size: tile * 0.8, done: done),
+        detail: due > 0
+            ? l10n.pathDailyDetail(round)
+            : done
+                ? l10n.pathDailyDone
+                : l10n.pathDailyNone,
+        onTap: due > 0 && unit != null
+            ? () => unawaited(_openDaily(unit, round))
+            : null,
+        hop: hopDaily && due > 0,
+      ),
       // Rövanş bilet harcamaz; yanlışları tekrar ederek oyuna dönüş yolu açar.
       review: KartyPathStation(
         title: l10n.introReviewTitle,
@@ -449,6 +478,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 : l10n.pathReviewStationEmpty,
         onTap: (reviews ?? 0) > 0 ? () => unawaited(_openReview()) : null,
       ),
+    );
+  }
+
+  /// Günün tekrarı: bilet harcamadan yalnız tekrar oyunu. Kartlar her
+  /// ünitenin vakti gelmiş kelimelerinden; ünite yalnız özetteki çubuk için.
+  /// İlk kez açılırken ne işe yaradığını söyleyen kart çıkar.
+  Future<void> _openDaily(KartyUnit unit, int count) async {
+    if (_starting || _gameOpen) return;
+    final go = await showStepIntroIfFirst(
+      context,
+      StepIntroKind.daily,
+      scale: stepIntroScale(context),
+    );
+    if (!go || !mounted) return;
+    await _openGame(
+      '/kartyquiz',
+      arguments: KartySessionArgs(unit: unit, reviewCount: count, daily: true),
     );
   }
 
@@ -543,7 +589,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final provider = context.watch<KartyPathProvider>();
     final stats = context.watch<ProfileLearningStatsProvider>().stats;
-    final hopCurrent = context.select<ScoreWithLivesProvider, bool>(
+    // "Buraya dokun" zıplaması yalnız bugün henüz oynanmadıysa.
+    final notPlayedToday = context.select<ScoreWithLivesProvider, bool>(
       (provider) => provider.scoreWithLives?.playedToday == false,
     );
     final response = provider.data;
@@ -563,13 +610,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Oyundan dönüşte önce seri penceresi ve lig terfisi gelebilir; ünite
     // onların arkasında açılmış görünmesin.
     final pending = data.pendingUnlock?.unlocked.number;
+    // Vakti gelen tekrar varsa günün ilk çağrısı Günün tekrarı: durak
+    // zıplar, düğüm durur. Yoksa düğüm zıplar.
+    final hopDaily = notPlayedToday && data.dueReviews > 0;
     final screen = KartyPathScreen(
       data: data,
       header: _topBar,
-      stations: _stations(stats),
+      stations: _stations(stats, data, hopDaily: hopDaily && !_starting),
       onContinue: () => unawaited(_continueCurrent()),
       currentNodeKey: _currentNodeKey,
-      hopCurrent: hopCurrent && !_starting,
+      hopCurrent: notPlayedToday && !hopDaily && !_starting,
       onRefresh: () async {
         await _refresh();
         unawaited(_maybeShowUnlock());

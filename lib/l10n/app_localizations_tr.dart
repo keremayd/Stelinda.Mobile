@@ -145,6 +145,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pathReviewStationEmpty => 'Hatan yok';
 
   @override
+  String get pathDailyTitle => 'Günün tekrarı';
+
+  @override
+  String pathDailyDetail(int count) {
+    return '$count kelime';
+  }
+
+  @override
+  String get pathDailyDone => 'Bugünkü bitti';
+
+  @override
+  String get pathDailyNone => 'Bugün tekrar yok';
+
+  @override
   String get stepIntroStart => 'BAŞLA';
 
   @override
@@ -189,6 +203,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introReviewRow2 => 'Hepsi düzelince 1 bilet kazanılır';
+
+  @override
+  String get introDailyTagline => 'Vakti gelen kelimelerin tekrarı';
+
+  @override
+  String get introDailyRow1 => 'Bilinen kelime daha seyrek sorulur';
+
+  @override
+  String get introDailyRow2 => 'Bilet harcanmaz';
 
   @override
   String get articleStepDoneTitle => 'Artikel tamam!';
@@ -756,6 +779,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String summaryLearnedDeck(String learned) {
     return '$learned.\nDesteler bitince pekiştirme açılır.';
+  }
+
+  @override
+  String summaryDailyMoreLeft(String learned, int left) {
+    return '$learned.\nVakti gelen $left kelime daha var.';
+  }
+
+  @override
+  String summaryDailyAllDone(String learned) {
+    return '$learned.\nBugünkü tekrarlar bitti.';
   }
 
   @override

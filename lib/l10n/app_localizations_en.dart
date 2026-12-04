@@ -151,6 +151,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pathReviewStationEmpty => 'No mistakes';
 
   @override
+  String get pathDailyTitle => 'Daily review';
+
+  @override
+  String pathDailyDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathDailyDone => 'Done for today';
+
+  @override
+  String get pathDailyNone => 'Nothing due today';
+
+  @override
   String get stepIntroStart => 'START';
 
   @override
@@ -195,6 +215,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introReviewRow2 => 'Fix them all to earn 1 ticket';
+
+  @override
+  String get introDailyTagline => 'Review the words that are due';
+
+  @override
+  String get introDailyRow1 => 'Known words come back less often';
+
+  @override
+  String get introDailyRow2 => 'No ticket needed';
 
   @override
   String get articleStepDoneTitle => 'Articles done!';
@@ -825,6 +854,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String summaryLearnedDeck(String learned) {
     return '$learned.\nReinforcement opens when the decks are done.';
+  }
+
+  @override
+  String summaryDailyMoreLeft(String learned, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left more words are due.',
+      one: '1 more word is due.',
+    );
+    return '$learned.\n$_temp0';
+  }
+
+  @override
+  String summaryDailyAllDone(String learned) {
+    return '$learned.\nToday\'s reviews are done.';
   }
 
   @override

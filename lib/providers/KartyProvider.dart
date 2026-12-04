@@ -52,6 +52,26 @@ class KartyProvider with ChangeNotifier {
   /// pekiştirmeden istenmesin.
   void endReinforcement() => _sessionReinforce = false;
 
+  /// Günün tekrarının yeni turu (özette BİR TUR DAHA): sunucu tekrar payını
+  /// baştan versin diye sayaç sıfırlanır. Pay dolduktan sonra kuyruğa inmiş
+  /// tekrar dışı kartlar yeni turda sorulmaz, arkada inen kart da beklenmez;
+  /// kuyruktaki tekrarlar kalır ve yeni turun sayısına girer. Baştaki kart
+  /// (az önce cevaplanan) yerinde: oyun onu sıradakiyle değiştirir.
+  void startNextReviewRound() {
+    _reviewsAnswered = 0;
+    if (_cards.length > 1) {
+      final reviews = _cards
+          .skip(1)
+          .where((card) => card.stage == KartyCardStage.review)
+          .toList();
+      _cards
+        ..removeRange(1, _cards.length)
+        ..addAll(reviews);
+    }
+    _prefetchFuture = null;
+    _prefetchReviewMode = null;
+  }
+
   /// Kartlar bilet sahnesi sürerken inmeye başlar; oyun yükleniyor simgesi
   /// göstermeden açılsın.
   void prepareSession(BuildContext context,

@@ -69,11 +69,19 @@ ProfileLearningStatsResponse _stats({
 
 /// Ünite 1: Deste 1 bitti, Artikel adımı (iki desteli ünitede Deste 1'den
 /// sonra), Deste 2. [articleCurrent] ise Artikel şu anki adım (4/10),
-/// değilse bitmiş ve Deste 2 şu anki.
-KartyPathResponse _path({int? pendingUnlock, bool articleCurrent = false}) =>
+/// değilse bitmiş ve Deste 2 şu anki. [due]: bütün ünitelerden vakti gelen
+/// tekrar (Günün tekrarı).
+KartyPathResponse _path({
+  int? pendingUnlock,
+  bool articleCurrent = false,
+  int due = 0,
+  bool reviewedToday = false,
+}) =>
     KartyPathResponse.fromJson({
       'deckSize': 8,
       'pendingUnlockSequence': pendingUnlock,
+      'dueReviewCount': due,
+      'reviewedToday': reviewedToday,
       'units': [
         {
           'sequence': 1,
@@ -330,13 +338,15 @@ const _counterTickets = 2;
 void main() {
   setUpAll(loadPreviewFonts);
 
-  testWidgets('yanda yalnız Rövanş; ikinci satırlar işini söyler',
+  testWidgets('yanda Günün tekrarı ve Rövanş; ikinci satırlar işini söyler',
       (tester) async {
     await _pump(tester);
     // Artikel yan durağı yok (24 Kas 2026): Artikel patikada kendi adımı.
     expect(find.byType(ArticleDragMark), findsNothing);
     expect(find.text('Artikel'), findsOneWidget);
     expect(find.text('der/die/das tekrarı'), findsOneWidget);
+    expect(find.text('Günün tekrarı'), findsOneWidget);
+    expect(find.text('Bugün tekrar yok'), findsOneWidget);
     expect(find.text('Rövanş'), findsOneWidget);
     expect(find.text('6 hatanı düzelt'), findsOneWidget);
     // Etiket tanışılanı (3) değil doğru bilineni (2) sayar: deste onunla biter.
@@ -354,6 +364,103 @@ void main() {
     await _settle(tester);
     expect(home.openedRoute, isNull);
     expect(home.user.spent, 0);
+  });
+
+  group('Günün tekrarı', () {
+    testWidgets("vakti gelen varsa 15'erli tur, bilet harcamadan açılır",
+        (tester) async {
+      final home = await _pump(tester, path: _path(due: 23));
+      expect(find.text('15 kelime'), findsOneWidget);
+
+      await tester.tap(find.byType(DailyReviewMark));
+      await tester.pump();
+      // Bilet sahnesi yok: sayacın iki resmi yerinde, kart hazırlanmaz.
+      expect(
+        find.image(const AssetImage('assets/icons/ticket.png')),
+        findsNWidgets(_counterTickets),
+      );
+      expect(home.cards.prepared, 0);
+      await _settle(tester);
+
+      expect(home.user.spent, 0);
+      expect(home.openedRoute, '/kartyquiz');
+      final session = home.openedArguments! as KartySessionArgs;
+      expect(session.daily, isTrue);
+      expect(session.deck, isNull);
+      expect(session.reinforce, isFalse);
+      expect(session.reviewCount, 15);
+      expect(session.unit.number, 1);
+      expect(session.hasWork, isTrue);
+    });
+
+    testWidgets("15'ten azsa hepsi", (tester) async {
+      await _pump(tester, path: _path(due: 4));
+      expect(find.text('4 kelime'), findsOneWidget);
+    });
+
+    testWidgets('bugünkü bittiyse söyler, açılmaz', (tester) async {
+      final home = await _pump(tester, path: _path(reviewedToday: true));
+      expect(find.text('Bugünkü bitti'), findsOneWidget);
+      expect(
+        tester.widget<DailyReviewMark>(find.byType(DailyReviewMark)).done,
+        isTrue,
+      );
+
+      await tester.tap(find.byType(DailyReviewMark), warnIfMissed: false);
+      await _settle(tester);
+      expect(home.openedRoute, isNull);
+    });
+
+    testWidgets('vakti gelen yoksa söyler, açılmaz', (tester) async {
+      final home = await _pump(tester);
+      expect(find.text('Bugün tekrar yok'), findsOneWidget);
+      expect(
+        tester.widget<DailyReviewMark>(find.byType(DailyReviewMark)).done,
+        isFalse,
+      );
+      await tester.tap(find.byType(DailyReviewMark), warnIfMissed: false);
+      await _settle(tester);
+      expect(home.openedRoute, isNull);
+    });
+
+    testWidgets('günün ilk açılışında durak zıplar, düğüm durur',
+        (tester) async {
+      await _pump(tester, played: false, path: _path(due: 5));
+      final node = tester.getBottomLeft(_currentNode()).dy;
+      final marks = <double>[];
+      for (var i = 0; i < 95; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+        expect(tester.getBottomLeft(_currentNode()).dy, node);
+        marks.add(tester.getBottomLeft(find.byType(DailyReviewMark)).dy);
+      }
+      expect(marks.reduce(math.max) - marks.reduce(math.min), greaterThan(4));
+    });
+
+    testWidgets('oynandıysa durak da zıplamaz', (tester) async {
+      await _pump(tester, path: _path(due: 5));
+      final rest = tester.getBottomLeft(find.byType(DailyReviewMark)).dy;
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+        expect(tester.getBottomLeft(find.byType(DailyReviewMark)).dy, rest);
+      }
+    });
+
+    testWidgets('ilk açılış açıklama kartıyla', (tester) async {
+      debugStepIntroSeenOverride = false;
+      addTearDown(() => debugStepIntroSeenOverride = true);
+      final home = await _pump(tester, path: _path(due: 9));
+
+      await tester.tap(find.byType(DailyReviewMark));
+      await _settle(tester);
+      expect(find.text('Vakti gelen kelimelerin tekrarı'), findsOneWidget);
+      expect(find.text('Bilet harcanmaz'), findsOneWidget);
+      expect(home.openedRoute, isNull);
+
+      await tester.tap(find.text('BAŞLA'));
+      await _settle(tester);
+      expect(home.openedRoute, '/kartyquiz');
+      expect(home.user.spent, 0);
+    });
   });
 
   testWidgets('Artikel adımı şu anki düğümse ilerlemesini sayar',

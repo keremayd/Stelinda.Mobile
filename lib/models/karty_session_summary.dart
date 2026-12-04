@@ -11,6 +11,8 @@ class KartySessionSummary {
     this.deck,
     this.practice = false,
     this.reinforce = false,
+    this.daily = false,
+    this.dueLeft = 0,
     required this.words,
     required this.newCount,
     required this.reviewCount,
@@ -35,6 +37,13 @@ class KartySessionSummary {
   /// Ünitenin pekiştirme turu: sekiz soru, doğru bilinen kelime pekişir.
   /// Yeni tur yeni bilet ister; özette PRATİK YAP yok.
   final bool reinforce;
+
+  /// Günün tekrarının turu: biletsiz. Özette PRATİK YAP yok; [dueLeft]
+  /// varsa BİR TUR DAHA yeni bir tekrar turu açar.
+  final bool daily;
+
+  /// Tur bitince hâlâ vakti gelmiş tekrar sayısı (yalnız [daily]).
+  final int dueLeft;
 
   /// Karolarda gösterilen kelimeler: destenin kelimeleri; yalnız tekrar
   /// oyununda ve pratikte cevaplananlar.

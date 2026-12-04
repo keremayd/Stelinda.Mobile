@@ -334,6 +334,30 @@ abstract class AppLocalizations {
   /// **'Hatan yok'**
   String get pathReviewStationEmpty;
 
+  /// Patikadaki sol yan durak: vakti gelen kelimeleri biletsiz, 15'erli sorar (4 Ara 2026).
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün tekrarı'**
+  String get pathDailyTitle;
+
+  /// Günün tekrarı durağının ikinci satırı: bu turda sorulacak kelime sayısı (en çok 15).
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kelime'**
+  String pathDailyDetail(int count);
+
+  /// Günün tekrarı durağı: bugün vakti gelenlerin hepsi tekrarlandı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü bitti'**
+  String get pathDailyDone;
+
+  /// Günün tekrarı durağı: bugün vakti gelen kelime yok ve bugün tekrar yapılmadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün tekrar yok'**
+  String get pathDailyNone;
+
   /// Adımın ilk oyunundan önce çıkan açıklama kartındaki düğme; oyunu açar.
   ///
   /// In tr, this message translates to:
@@ -417,6 +441,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hepsi düzelince 1 bilet kazanılır'**
   String get introReviewRow2;
+
+  /// No description provided for @introDailyTagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakti gelen kelimelerin tekrarı'**
+  String get introDailyTagline;
+
+  /// No description provided for @introDailyRow1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinen kelime daha seyrek sorulur'**
+  String get introDailyRow1;
+
+  /// No description provided for @introDailyRow2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilet harcanmaz'**
+  String get introDailyRow2;
 
   /// Artikel adımının turu bitince.
   ///
@@ -1359,6 +1401,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{learned}.\nDesteler bitince pekiştirme açılır.'**
   String summaryLearnedDeck(String learned);
+
+  /// No description provided for @summaryDailyMoreLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{learned}.\nVakti gelen {left} kelime daha var.'**
+  String summaryDailyMoreLeft(String learned, int left);
+
+  /// No description provided for @summaryDailyAllDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{learned}.\nBugünkü tekrarlar bitti.'**
+  String summaryDailyAllDone(String learned);
 
   /// No description provided for @statPoints.
   ///
