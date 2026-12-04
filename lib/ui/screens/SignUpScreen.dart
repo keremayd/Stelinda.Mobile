@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart'
     show SignInWithAppleException;
 import '../../services/AuthenticationService.dart';
+import '../../services/display_name_rules.dart';
 
 class _RegistrationFailure {
   const _RegistrationFailure(this.message, {this.field});
@@ -29,8 +30,7 @@ class _SignUpScreenState extends State<SignUpScreen>
     with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
 
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
@@ -41,8 +41,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   String? _formError;
 
   final Map<String, String?> _errors = {
-    'firstName': null,
-    'lastName': null,
+    'name': null,
     'email': null,
     'password': null,
   };
@@ -65,22 +64,17 @@ class _SignUpScreenState extends State<SignUpScreen>
 
   @override
   void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
+    _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   bool _validateAll() {
-    final firstName = _firstNameController.text.trim();
-    final lastName = _lastNameController.text.trim();
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     final newErrors = <String, String?>{
-      'firstName':
-          firstName.isEmpty ? context.l10n.authFirstNameRequired : null,
-      'lastName': lastName.isEmpty ? context.l10n.authLastNameRequired : null,
+      'name': DisplayNameRules.problem(context, _nameController.text),
       'email': RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)
           ? null
           : context.l10n.authInvalidEmail,
@@ -110,7 +104,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   }
 
   String? get _visibleErrorMessage {
-    for (final key in ['firstName', 'lastName', 'email', 'password']) {
+    for (final key in ['name', 'email', 'password']) {
       final error = _errors[key];
       if (error != null) {
         return error;
@@ -138,7 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen>
       if (identityCodes.contains('DuplicateUserName')) {
         return _RegistrationFailure(
           l10n.authDuplicateName,
-          field: 'firstName',
+          field: 'name',
         );
       }
       if (identityCodes.any((code) => code.startsWith('Password'))) {
@@ -168,8 +162,7 @@ class _SignUpScreenState extends State<SignUpScreen>
     final authService = Provider.of<AuthService>(context, listen: false);
     final request = _submittedRequest ??
         SignUpRequest(
-          firstName: _firstNameController.text.trim(),
-          lastName: _lastNameController.text.trim(),
+          displayName: DisplayNameRules.clean(_nameController.text),
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
@@ -308,6 +301,11 @@ class _SignUpScreenState extends State<SignUpScreen>
               : constraints.maxHeight;
           final errorMessage = _visibleErrorMessage;
           final errorOffset = errorMessage == null ? 0.0 : 82 * scale;
+          // Ad alanının altındaki iki satırlık not ("Ad, ligde yazıldığı
+          // şekliyle görünür." / "Profilden değiştirilebilir.") kadar formun
+          // geri kalanı aşağı kayar (4 Ara 2026). Tek satır hiçbir dilde
+          // rahat sığmıyordu (Türkçe %102, İngilizce %119).
+          const noteShift = 80.0;
 
           return Form(
             key: _formKey,
@@ -327,55 +325,46 @@ class _SignUpScreenState extends State<SignUpScreen>
                         onBack: () => Navigator.pop(context),
                       ),
                     ),
+                    // Tek alan: görünen ad (4 Ara 2026, kullanıcı kararı).
+                    // Soyad istenmez; ligde başkalarına yalnız bu ad görünür.
                     Positioned(
                       left: 32 * scale,
                       top: 300 * scale,
                       child: _SignUpInput(
-                        controller: _firstNameController,
-                        hint: context.l10n.authFirstNameHint,
-                        width: 335 * scale,
+                        controller: _nameController,
+                        hint: context.l10n.authNameHint,
+                        width: 686 * scale,
                         height: 112 * scale,
                         radius: 26 * scale,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(26 * scale),
-                          bottomLeft: Radius.circular(26 * scale),
-                          topRight: Radius.circular(8 * scale),
-                          bottomRight: Radius.circular(8 * scale),
-                        ),
                         borderWidth: 3.5 * scale,
                         fontSize: 30 * scale,
-                        hasError: _errors['firstName'] != null,
+                        hasError: _errors['name'] != null,
                         keyboardType: TextInputType.name,
+                        maxLength: DisplayNameRules.maxLength,
                         readOnly: _isBusy || _accountCreated,
-                        onChanged: (_) => _clearFieldError('firstName'),
+                        onChanged: (_) => _clearFieldError('name'),
                       ),
                     ),
                     Positioned(
-                      left: 382 * scale,
-                      top: 300 * scale,
-                      child: _SignUpInput(
-                        controller: _lastNameController,
-                        hint: context.l10n.authLastNameHint,
-                        width: 336 * scale,
-                        height: 112 * scale,
-                        radius: 26 * scale,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(8 * scale),
-                          bottomLeft: Radius.circular(8 * scale),
-                          topRight: Radius.circular(26 * scale),
-                          bottomRight: Radius.circular(26 * scale),
+                      left: 44 * scale,
+                      right: 32 * scale,
+                      top: 428 * scale,
+                      child: Text(
+                        context.l10n.authNameNote,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: _mutedColor,
+                          fontSize: 24 * scale,
+                          height: 1.2,
+                          fontWeight: AppTypography.caption,
+                          fontFamily: AppTypography.family,
                         ),
-                        borderWidth: 3.5 * scale,
-                        fontSize: 30 * scale,
-                        hasError: _errors['lastName'] != null,
-                        keyboardType: TextInputType.name,
-                        readOnly: _isBusy || _accountCreated,
-                        onChanged: (_) => _clearFieldError('lastName'),
                       ),
                     ),
                     Positioned(
                       left: 32 * scale,
-                      top: 430 * scale,
+                      top: (430 + noteShift) * scale,
                       child: _SignUpInput(
                         controller: _emailController,
                         hint: context.l10n.authEmailHint,
@@ -392,7 +381,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     ),
                     Positioned(
                       left: 32 * scale,
-                      top: 560 * scale,
+                      top: (560 + noteShift) * scale,
                       child: _SignUpInput(
                         controller: _passwordController,
                         hint: context.l10n.authPasswordHint,
@@ -410,7 +399,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     if (errorMessage != null)
                       Positioned(
                         left: 40 * scale,
-                        top: 686 * scale,
+                        top: (686 + noteShift) * scale,
                         child: Semantics(
                           liveRegion: true,
                           child: _FormWarning(
@@ -424,7 +413,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                       ),
                     Positioned(
                       left: 32 * scale,
-                      top: 706 * scale + errorOffset,
+                      top: (706 + noteShift) * scale + errorOffset,
                       child: _PrimarySignUpButton(
                         width: 686 * scale,
                         height: 96 * scale,
@@ -444,7 +433,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     // okunuyor.
                     Positioned(
                       left: 106 * scale,
-                      top: 940 * scale + errorOffset,
+                      top: (940 + noteShift) * scale + errorOffset,
                       child: SizedBox(
                         width: 508 * scale,
                         child: Row(
@@ -473,7 +462,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                     for (final (i, provider) in shownSocialProviders.indexed)
                       Positioned(
                         left: 32 * scale,
-                        top: (1030 + i * kSocialButtonStep) * scale +
+                        top: (1030 + noteShift + i * kSocialButtonStep) * scale +
                             errorOffset,
                         child: AuthSocialButton(
                           provider: provider,
@@ -550,11 +539,11 @@ class _SignUpInput extends StatelessWidget {
     required this.borderWidth,
     required this.fontSize,
     required this.onChanged,
-    this.borderRadius,
     this.hasError = false,
     this.keyboardType,
     this.obscureText = false,
     this.readOnly = false,
+    this.maxLength,
   });
 
   final TextEditingController controller;
@@ -564,11 +553,11 @@ class _SignUpInput extends StatelessWidget {
   final double radius;
   final double borderWidth;
   final double fontSize;
-  final BorderRadius? borderRadius;
   final bool hasError;
   final TextInputType? keyboardType;
   final bool obscureText;
   final bool readOnly;
+  final int? maxLength;
   final ValueChanged<String> onChanged;
 
   @override
@@ -585,7 +574,7 @@ class _SignUpInput extends StatelessWidget {
             height: height,
             decoration: BoxDecoration(
               color: _SignUpScreenState._inputFillColor,
-              borderRadius: borderRadius ?? BorderRadius.circular(radius),
+              borderRadius: BorderRadius.circular(radius),
               border: Border.all(
                 color: hasError
                     ? _SignUpScreenState._warningColor
@@ -600,6 +589,7 @@ class _SignUpInput extends StatelessWidget {
               keyboardType: keyboardType,
               obscureText: obscureText,
               readOnly: readOnly,
+              maxLength: maxLength,
               onChanged: onChanged,
               style: TextStyle(
                 color: Colors.white,
@@ -610,6 +600,7 @@ class _SignUpInput extends StatelessWidget {
               decoration: InputDecoration(
                 border: InputBorder.none,
                 isCollapsed: true,
+                counterText: '',
                 hintText: hint,
                 // Beyazdı — yani ipucu ile girilen değer aynı renkteydi ve
                 // kutunun dolu mu boş mu olduğu anlaşılmıyordu.

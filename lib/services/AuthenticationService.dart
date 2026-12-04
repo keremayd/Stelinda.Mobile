@@ -116,6 +116,14 @@ class AuthService {
     }
   }
 
+  /// Oturumdaki kullanıcının cihazdaki kopyası (açılışta [restoreSession]
+  /// okur). Görünen ad değişince yeniden yazılır.
+  static Future<void> storeSessionUser(
+    User user, {
+    FlutterSecureStorage storage = const FlutterSecureStorage(),
+  }) =>
+      storage.write(key: _sessionUserKey, value: jsonEncode(user.toJson()));
+
   Future<void> _saveSession(AuthenticateResponse session, User user) async {
     await _storage.write(key: 'userId', value: session.userId);
     await _storage.write(key: 'accessToken', value: session.accessToken);
@@ -366,8 +374,8 @@ class AuthService {
   /// (her biri 3–5 MB) yükleniyordu (kaldırıldı, 24 Kas 2026, kullanıcı).
   Future<ApiResponse<Map<String, dynamic>>> signUp(SignUpRequest request, BuildContext context) async {
     FormData formData = FormData.fromMap({
-      "firstName": request.firstName,
-      "lastName": request.lastName,
+      // Sunucunun alan adı eskiden kalma: görünen ad `firstName`'de gider.
+      "firstName": request.displayName,
       "password": request.password,
       "email": request.email,
       "roles": "User",

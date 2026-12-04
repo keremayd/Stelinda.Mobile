@@ -84,6 +84,7 @@ LeagueLeaderboardEntry _$LeagueLeaderboardEntryFromJson(
       points: (json['points'] as num).toInt(),
       isCurrentUser: json['isCurrentUser'] as bool,
       profilePhotoUrl: json['profilePhotoUrl'] as String?,
+      streakDays: (json['streakDays'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$LeagueLeaderboardEntryToJson(
@@ -95,4 +96,5 @@ Map<String, dynamic> _$LeagueLeaderboardEntryToJson(
       'points': instance.points,
       'isCurrentUser': instance.isCurrentUser,
       'profilePhotoUrl': instance.profilePhotoUrl,
+      'streakDays': instance.streakDays,
     };

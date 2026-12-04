@@ -557,12 +557,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get authSignIn => 'Hyr';
 
   @override
-  String get authFirstNameRequired => 'Shkruaj emrin.';
-
-  @override
-  String get authLastNameRequired => 'Shkruaj mbiemrin.';
-
-  @override
   String get authPasswordRule =>
       'Fjalëkalimi duhet të ketë të paktën 6 karaktere dhe një numër.';
 
@@ -572,7 +566,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get authDuplicateName =>
-      'Llogaria nuk u krijua me këtë emër. Provo një emër ose mbiemër tjetër.';
+      'Llogaria nuk u krijua me këtë emër. Provo një emër tjetër.';
 
   @override
   String get authCheckDetails => 'Kontrollo të dhënat dhe provo sërish.';
@@ -607,12 +601,6 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get authHaveAccount => 'Ke llogari? ';
-
-  @override
-  String get authFirstNameHint => 'Emri';
-
-  @override
-  String get authLastNameHint => 'Mbiemri';
 
   @override
   String get authCreateProfile => 'Krijo profilin tënd';
@@ -1659,5 +1647,48 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String rankOrdinal(int rank) {
     return '#$rank';
+  }
+
+  @override
+  String get authNameHint => 'Emri yt';
+
+  @override
+  String get authNameNote =>
+      'Emri shfaqet në ligë ashtu siç shkruhet.\nMund të ndryshohet te profili.';
+
+  @override
+  String get authNameRequired => 'Shkruaj emrin.';
+
+  @override
+  String get nameTooShort => 'Emri duhet të ketë të paktën 2 karaktere.';
+
+  @override
+  String get nameInvalid =>
+      'Emri mund të ketë vetëm shkronja, numra dhe hapësira.';
+
+  @override
+  String get profileNameEdit => 'Ndrysho emrin';
+
+  @override
+  String get profileNameTitle => 'Emri yt';
+
+  @override
+  String get profileNameNote => 'Emri shfaqet në ligë ashtu siç shkruhet.';
+
+  @override
+  String get profileNameSave => 'RUAJ';
+
+  @override
+  String get profileNameSaveFailed => 'Emri nuk u ruajt. Provo përsëri.';
+
+  @override
+  String leagueStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ditë',
+      one: '1 ditë',
+    );
+    return '$_temp0';
   }
 }

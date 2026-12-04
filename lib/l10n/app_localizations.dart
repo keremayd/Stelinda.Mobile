@@ -994,18 +994,6 @@ abstract class AppLocalizations {
   /// **'Giriş yap'**
   String get authSignIn;
 
-  /// No description provided for @authFirstNameRequired.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsmini yazmalısın.'**
-  String get authFirstNameRequired;
-
-  /// No description provided for @authLastNameRequired.
-  ///
-  /// In tr, this message translates to:
-  /// **'Soyismini yazmalısın.'**
-  String get authLastNameRequired;
-
   /// No description provided for @authPasswordRule.
   ///
   /// In tr, this message translates to:
@@ -1021,7 +1009,7 @@ abstract class AppLocalizations {
   /// No description provided for @authDuplicateName.
   ///
   /// In tr, this message translates to:
-  /// **'Bu isimle hesap oluşturulamadı. Farklı bir ad veya soyad dene.'**
+  /// **'Bu adla hesap oluşturulamadı. Farklı bir ad dene.'**
   String get authDuplicateName;
 
   /// No description provided for @authCheckDetails.
@@ -1083,18 +1071,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hesabın var mı? '**
   String get authHaveAccount;
-
-  /// No description provided for @authFirstNameHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'İsim'**
-  String get authFirstNameHint;
-
-  /// No description provided for @authLastNameHint.
-  ///
-  /// In tr, this message translates to:
-  /// **'Soyisim'**
-  String get authLastNameHint;
 
   /// No description provided for @authCreateProfile.
   ///
@@ -2703,6 +2679,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{rank}.'**
   String rankOrdinal(int rank);
+
+  /// No description provided for @authNameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın'**
+  String get authNameHint;
+
+  /// No description provided for @authNameNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad, ligde yazıldığı şekliyle görünür.\nProfilden değiştirilebilir.'**
+  String get authNameNote;
+
+  /// No description provided for @authNameRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adını yazmalısın.'**
+  String get authNameRequired;
+
+  /// No description provided for @nameTooShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın en az 2 karakter olmalı.'**
+  String get nameTooShort;
+
+  /// No description provided for @nameInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adında yalnız harf, rakam ve boşluk olabilir.'**
+  String get nameInvalid;
+
+  /// No description provided for @profileNameEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adını değiştir'**
+  String get profileNameEdit;
+
+  /// No description provided for @profileNameTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adın'**
+  String get profileNameTitle;
+
+  /// No description provided for @profileNameNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad, ligde yazıldığı şekliyle görünür.'**
+  String get profileNameNote;
+
+  /// No description provided for @profileNameSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAYDET'**
+  String get profileNameSave;
+
+  /// No description provided for @profileNameSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad kaydedilemedi. Tekrar dene.'**
+  String get profileNameSaveFailed;
+
+  /// No description provided for @leagueStreakDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün'**
+  String leagueStreakDays(int count);
 }
 
 class _AppLocalizationsDelegate

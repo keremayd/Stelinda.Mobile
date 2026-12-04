@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -16,6 +17,7 @@ import 'package:provider/provider.dart';
 import '../models/ApiResponse.dart';
 import '../models/responses/UploadUserFileResponse.dart';
 import '../providers/ScoreWithLivesProvider.dart';
+import '../providers/UserProvider.dart';
 
 class UserService {
   final Dio _dio;
@@ -129,6 +131,14 @@ class UserService {
 
     scoreWithLivesProvider.setScoreWithLives(apiResponse.data!);
 
+    // Görünen ad başka cihazda değişmiş ya da eski oturumda "Ad Soyad"
+    // kalmış olabilir: cihazdaki kopya sunucudakiyle eşitlenir.
+    final displayName = apiResponse.data!.displayName;
+    if (displayName != null && context.mounted) {
+      unawaited(Provider.of<UserProvider>(context, listen: false)
+          .syncDisplayName(displayName));
+    }
+
     return apiResponse;
   }
 
@@ -167,6 +177,37 @@ class UserService {
 
   /// Apple ile bağlı hesap silinirken sunucunun Apple onayı istemesi.
   static const appleConsentRequiredErrorCode = 'E4130';
+
+  /// Sunucu adı kurala uymadığı için reddetti (`DisplayNameRules`).
+  static const displayNameInvalidErrorCode = 'E4134';
+
+  /// Görünen adı kaydeder (4 Ara 2026). Sunucunun kaydettiği adı döner
+  /// (fazla boşluklar atılmış); ad kurala uymazsa
+  /// [DisplayNameRejected], başka bir hatada [DioError] atar.
+  Future<String> updateDisplayName(String name) async {
+    final userId = await _storage.read(key: 'userId');
+    if (userId == null || userId.isEmpty) {
+      throw StateError('Kullanıcı oturumu bulunamadı.');
+    }
+    final response = await _dio.put(
+      'users/$userId/display-name',
+      data: {'displayName': name},
+    );
+    final body = response.data;
+    final data = body is Map<String, dynamic> ? body['data'] : null;
+    if (response.statusCode == 200 && data is Map<String, dynamic>) {
+      return data['displayName'] as String? ?? name;
+    }
+    if (body is Map<String, dynamic> &&
+        body['errorCode'] == displayNameInvalidErrorCode) {
+      throw const DisplayNameRejected();
+    }
+    throw DioError(
+      requestOptions: response.requestOptions,
+      response: response,
+      type: DioErrorType.response,
+    );
+  }
 
   /// Hesabı ve bütün verisini sunucuda kalıcı olarak siler; bağlantı yoksa
   /// hata fırlatır. Apple ile bağlı hesapta sunucu önce Apple'ın yetki
@@ -320,4 +361,9 @@ class UserService {
 
     return apiResponse;
   }
+}
+
+/// Sunucu görünen adı kurala uymadığı için reddetti.
+class DisplayNameRejected implements Exception {
+  const DisplayNameRejected();
 }

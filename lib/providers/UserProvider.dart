@@ -3,6 +3,7 @@ import 'package:stelinda/models/User.dart';
 import 'package:provider/provider.dart';
 
 import '../models/responses/GetSavedVideosByIdResponse.dart';
+import '../services/AuthenticationService.dart';
 import '../services/VideoService.dart';
 
 class UserProvider with ChangeNotifier {
@@ -52,6 +53,21 @@ class UserProvider with ChangeNotifier {
     _user!.profilePhotoUrl = profilePhotoUrl;
     _photoVersion++;
     notifyListeners();
+  }
+
+  /// Görünen ad değişti (profildeki kalem ya da sunucudan gelen tazeleme):
+  /// ekrandaki ve cihazda saklanan kullanıcı birlikte güncellenir, açılışta
+  /// eski ad geri gelmesin. Ad aynıysa hiçbir şey yapmaz.
+  Future<void> syncDisplayName(String name) async {
+    final user = _user;
+    if (user == null || user.displayName == name) return;
+    _user = user.withDisplayName(name);
+    notifyListeners();
+    try {
+      await AuthService.storeSessionUser(_user!);
+    } catch (_) {
+      // Kopya yazılamazsa sonraki açılışta sunucudan yine tazelenir.
+    }
   }
 
   void setUser(User user) {

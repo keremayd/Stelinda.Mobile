@@ -18,6 +18,7 @@ import 'package:stelinda/ui/widgets/Buttons/app_icon_control_button.dart';
 import 'package:stelinda/ui/widgets/countdown_pill.dart';
 import 'package:stelinda/ui/widgets/Popups/league_info_popup.dart';
 import 'package:stelinda/ui/widgets/league_badge_mark.dart';
+import 'package:stelinda/ui/widgets/quest_icons.dart';
 import 'package:stelinda/ui/widgets/league_member_sheet.dart';
 import 'package:stelinda/Utils/AppNotifier.dart';
 import 'package:stelinda/ui/flows/league_promotion_flow.dart';
@@ -867,17 +868,51 @@ class _LeaderboardRow extends StatelessWidget {
           SizedBox(width: 22 * scale),
           _RowAvatar(scale: scale, entry: entry),
           SizedBox(width: 32 * scale),
+          // Adın altında süren seri (4 Ara 2026, kullanıcı onayı): her
+          // yerdeki alev ve soluk "34 gün"; ad ve puan satırın ana bilgisi
+          // kalır. Seri yoksa ya da bırakılmışsa satır yalnız addır.
           Expanded(
-            child: Text(
-              entry.displayName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: _LeagueScreenState._textColor,
-                fontSize: 39 * scale,
-                fontWeight: AppTypography.label,
-                fontFamily: AppTypography.family,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  entry.displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _LeagueScreenState._textColor,
+                    fontSize: 39 * scale,
+                    fontWeight: AppTypography.label,
+                    fontFamily: AppTypography.family,
+                    height: 1.15,
+                  ),
+                ),
+                if (entry.streakDays > 0) ...[
+                  SizedBox(height: 4 * scale),
+                  Row(
+                    key: ValueKey('league-streak-${entry.userId}'),
+                    children: [
+                      QuestIcon(questKey: 'streak_three', size: 30 * scale),
+                      SizedBox(width: 6 * scale),
+                      Flexible(
+                        child: Text(
+                          context.l10n.leagueStreakDays(entry.streakDays),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: _LeagueScreenState._mutedTextColor,
+                            fontSize: 26 * scale,
+                            fontWeight: AppTypography.caption,
+                            fontFamily: AppTypography.family,
+                            height: 1.15,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
             ),
           ),
           SizedBox(width: 12 * scale),

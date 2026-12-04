@@ -15,6 +15,8 @@ import 'package:stelinda/services/subscription_management.dart';
 import 'package:stelinda/ui/widgets/Buttons/auth_social_button.dart';
 import 'package:stelinda/ui/screens/legal_document_screen.dart';
 import 'package:stelinda/ui/widgets/ProfilePhoto.dart';
+import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
+import 'package:stelinda/ui/widgets/display_name_sheet.dart';
 import 'package:stelinda/ui/widgets/settings_sheet.dart';
 import 'package:provider/provider.dart';
 
@@ -119,19 +121,35 @@ class ProfileCard extends StatelessWidget {
                             height: 1.1,
                           ),
                         ),
-                        SizedBox(height: 18 * scale),
-                        Text(
-                          user?.displayName ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: AppTypography.displayFamily,
-                            fontSize: 38 * scale,
-                            fontWeight: AppTypography.heading,
-                            height: 1,
-                          ),
+                        SizedBox(height: 12 * scale),
+                        // Ad buradan değişir (4 Ara 2026, kullanıcı onayı):
+                        // yanında fotoğraftaki kamera düğmesinin kardeşi
+                        // kalem. Düğmenin eni kadar sol pay, ad ortada kalsın.
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(width: _editChipSpan(scale)),
+                            Flexible(
+                              child: Text(
+                                user?.displayName ?? '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: AppTypography.displayFamily,
+                                  fontSize: 38 * scale,
+                                  fontWeight: AppTypography.heading,
+                                  height: 1,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 14 * scale),
+                            _EditNameChip(
+                              scale: scale,
+                              onPressed: () => showDisplayNameSheet(context),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -155,6 +173,9 @@ class ProfileCard extends StatelessWidget {
       ),
     );
   }
+
+  static double _editChipSpan(double scale) =>
+      _EditNameChip.size(scale) + 14 * scale;
 
   /// Çark ayarlar penceresini açar; pencere kapanınca seçilen eylem burada
   /// yürür (çıkış ve silme sayfayı değiştiriyor).
@@ -196,6 +217,39 @@ class ProfileCard extends StatelessWidget {
           await AuthService(Dio()).endDeletedAccount(context);
         }
     }
+  }
+}
+
+/// Adı değiştiren kalem: fotoğraftaki kamera düğmesinin malzemesi (accent
+/// mavi, beyaz simge). Mavi düğme bu kartta "değiştirilebilir" demek.
+class _EditNameChip extends StatelessWidget {
+  const _EditNameChip({required this.scale, required this.onPressed});
+
+  final double scale;
+  final VoidCallback onPressed;
+
+  static double size(double scale) => 48 * scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final badge = size(scale);
+    final depth = badge * 0.14;
+    return Semantics(
+      label: context.l10n.profileNameEdit,
+      button: true,
+      child: DepthPressableButton(
+        key: const ValueKey('profile-name-edit'),
+        width: badge,
+        height: badge - depth,
+        radius: badge * 0.3,
+        shadowOffset: depth,
+        backgroundColor: const Color(0xFF1CB1F5),
+        shadowColor: const Color(0xFF1B84B5),
+        fontSize: badge * 0.4,
+        onPressed: onPressed,
+        child: Icon(Icons.edit_rounded, size: badge * 0.5, color: Colors.white),
+      ),
+    );
   }
 }
 

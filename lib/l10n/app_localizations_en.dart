@@ -572,12 +572,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignIn => 'Sign in';
 
   @override
-  String get authFirstNameRequired => 'Enter your first name.';
-
-  @override
-  String get authLastNameRequired => 'Enter your last name.';
-
-  @override
   String get authPasswordRule =>
       'Your password needs at least 6 characters and a number.';
 
@@ -586,7 +580,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDuplicateName =>
-      'Couldn\'t create an account with this name. Try a different first or last name.';
+      'Couldn\'t create an account with this name. Try a different name.';
 
   @override
   String get authCheckDetails => 'Check your details and try again.';
@@ -622,12 +616,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authHaveAccount => 'Already have an account? ';
-
-  @override
-  String get authFirstNameHint => 'First name';
-
-  @override
-  String get authLastNameHint => 'Last name';
 
   @override
   String get authCreateProfile => 'Create your profile';
@@ -1722,5 +1710,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String rankOrdinal(int rank) {
     return '#$rank';
+  }
+
+  @override
+  String get authNameHint => 'Your name';
+
+  @override
+  String get authNameNote =>
+      'Shown in the league as written.\nYou can change it on your profile.';
+
+  @override
+  String get authNameRequired => 'Enter your name.';
+
+  @override
+  String get nameTooShort => 'Your name must be at least 2 characters.';
+
+  @override
+  String get nameInvalid =>
+      'Your name can only contain letters, numbers and spaces.';
+
+  @override
+  String get profileNameEdit => 'Change your name';
+
+  @override
+  String get profileNameTitle => 'Your name';
+
+  @override
+  String get profileNameNote => 'Shown in the league as written.';
+
+  @override
+  String get profileNameSave => 'SAVE';
+
+  @override
+  String get profileNameSaveFailed => 'Couldn\'t save your name. Try again.';
+
+  @override
+  String leagueStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 }

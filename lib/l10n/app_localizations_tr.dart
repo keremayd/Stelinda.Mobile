@@ -533,12 +533,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authSignIn => 'Giriş yap';
 
   @override
-  String get authFirstNameRequired => 'İsmini yazmalısın.';
-
-  @override
-  String get authLastNameRequired => 'Soyismini yazmalısın.';
-
-  @override
   String get authPasswordRule =>
       'Şifren en az 6 karakter ve bir rakam içermeli.';
 
@@ -547,7 +541,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authDuplicateName =>
-      'Bu isimle hesap oluşturulamadı. Farklı bir ad veya soyad dene.';
+      'Bu adla hesap oluşturulamadı. Farklı bir ad dene.';
 
   @override
   String get authCheckDetails => 'Bilgileri kontrol edip tekrar dene.';
@@ -583,12 +577,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authHaveAccount => 'Hesabın var mı? ';
-
-  @override
-  String get authFirstNameHint => 'İsim';
-
-  @override
-  String get authLastNameHint => 'Soyisim';
 
   @override
   String get authCreateProfile => 'Profilini oluştur';
@@ -1565,5 +1553,41 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String rankOrdinal(int rank) {
     return '$rank.';
+  }
+
+  @override
+  String get authNameHint => 'Adın';
+
+  @override
+  String get authNameNote =>
+      'Ad, ligde yazıldığı şekliyle görünür.\nProfilden değiştirilebilir.';
+
+  @override
+  String get authNameRequired => 'Adını yazmalısın.';
+
+  @override
+  String get nameTooShort => 'Adın en az 2 karakter olmalı.';
+
+  @override
+  String get nameInvalid => 'Adında yalnız harf, rakam ve boşluk olabilir.';
+
+  @override
+  String get profileNameEdit => 'Adını değiştir';
+
+  @override
+  String get profileNameTitle => 'Adın';
+
+  @override
+  String get profileNameNote => 'Ad, ligde yazıldığı şekliyle görünür.';
+
+  @override
+  String get profileNameSave => 'KAYDET';
+
+  @override
+  String get profileNameSaveFailed => 'Ad kaydedilemedi. Tekrar dene.';
+
+  @override
+  String leagueStreakDays(int count) {
+    return '$count gün';
   }
 }

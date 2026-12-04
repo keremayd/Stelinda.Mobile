@@ -78,6 +78,12 @@ class LeagueLeaderboardEntry {
   final bool isCurrentUser;
   final String? profilePhotoUrl;
 
+  /// Süren seri, gün (4 Ara 2026). Yalnız son oyun bugün ya da dünse
+  /// sunucu sayıyı gönderir; seri yoksa ya da bırakılmışsa 0, satırda seri
+  /// çizilmez. Eski sunucu göndermez, 0 okunur.
+  @JsonKey(defaultValue: 0)
+  final int streakDays;
+
   LeagueLeaderboardEntry({
     required this.rank,
     required this.userId,
@@ -85,6 +91,7 @@ class LeagueLeaderboardEntry {
     required this.points,
     required this.isCurrentUser,
     this.profilePhotoUrl,
+    this.streakDays = 0,
   });
 
   factory LeagueLeaderboardEntry.fromJson(Map<String, dynamic> json) =>

@@ -75,18 +75,18 @@ void main() {
   Future<void> fillForm(WidgetTester tester,
       {String email = 'ben@ornek.com', String password = 'sifre123'}) async {
     final fields = find.byType(TextField);
-    await tester.enterText(fields.at(0), '  Ada  ');
-    await tester.enterText(fields.at(1), '  Yılmaz  ');
-    await tester.enterText(fields.at(2), email);
-    await tester.enterText(fields.at(3), password);
+    // Tek ad alanı (4 Ara 2026): görünen ad, e-posta, şifre.
+    await tester.enterText(fields.at(0), '  Ada   Su  ');
+    await tester.enterText(fields.at(1), email);
+    await tester.enterText(fields.at(2), password);
   }
 
   ApiResponse<AuthenticateResponse> loggedIn() => ApiResponse(
         data: AuthenticateResponse(
           userId: 'new-user',
-          firstName: 'Ada',
-          lastName: 'Yılmaz',
-          displayName: 'Ada Yılmaz',
+          firstName: 'Ada Su',
+          lastName: '',
+          displayName: 'Ada Su',
           profilePhotoUrl: '',
           userNickname: 'ada',
           userName: 'ada',
@@ -103,7 +103,9 @@ void main() {
 
     await tester.tap(find.text('Kayıt ol'));
     await tester.pump();
-    expect(find.text('İsmini yazmalısın.'), findsOneWidget);
+    expect(find.text('Adını yazmalısın.'), findsOneWidget);
+    expect(find.text('Ad, ligde yazıldığı şekliyle görünür.\nProfilden değiştirilebilir.'),
+        findsOneWidget);
     expect(auth.registrations, isEmpty);
 
     await fillForm(tester, password: 'sifrem');
@@ -113,7 +115,7 @@ void main() {
         findsOneWidget);
     expect(auth.registrations, isEmpty);
 
-    await tester.enterText(find.byType(TextField).at(3), 'sifre123');
+    await tester.enterText(find.byType(TextField).at(2), 'sifre123');
     await tester.pump();
     expect(find.text('Şifren en az 6 karakter ve bir rakam içermeli.'),
         findsNothing);
@@ -121,8 +123,8 @@ void main() {
     await tester.tap(find.text('Kayıt ol'));
     await tester.pump();
     expect(auth.registrations, hasLength(1));
-    expect(auth.registrations.single.firstName, 'Ada');
-    expect(auth.registrations.single.lastName, 'Yılmaz');
+    // Boşluklar sadeleşir; soyad alanı yok.
+    expect(auth.registrations.single.displayName, 'Ada Su');
     expect(auth.registrations.single.email, 'ben@ornek.com');
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
@@ -165,7 +167,7 @@ void main() {
     expect(
         find.text('Bu e-posta adresiyle zaten bir hesap var.'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).at(2), 'yeni@ornek.com');
+    await tester.enterText(find.byType(TextField).at(1), 'yeni@ornek.com');
     await tester.pump();
     expect(
         find.text('Bu e-posta adresiyle zaten bir hesap var.'), findsNothing);

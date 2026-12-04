@@ -33,6 +33,7 @@ ScoreWithLivesResponse _$ScoreWithLivesResponseFromJson(
       premiumUntil: json['premiumUntil'] == null
           ? null
           : DateTime.parse(json['premiumUntil'] as String),
+      displayName: json['displayName'] as String?,
     );
 
 Map<String, dynamic> _$ScoreWithLivesResponseToJson(
@@ -52,4 +53,5 @@ Map<String, dynamic> _$ScoreWithLivesResponseToJson(
       'streakWeek': instance.streakWeek,
       'isPremium': instance.isPremium,
       'premiumUntil': instance.premiumUntil?.toIso8601String(),
+      'displayName': instance.displayName,
     };

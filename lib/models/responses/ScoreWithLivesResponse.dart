@@ -61,6 +61,11 @@ class ScoreWithLivesResponse {
 
   DateTime? premiumUntil;
 
+  /// Görünen ad (4 Ara 2026). Cihazdaki oturum kopyası bununla tazelenir:
+  /// ad başka cihazda değişmiş ya da eski oturumda "Ad Soyad" kalmış olabilir.
+  /// Eski sunucu göndermez, null okunur ve kopya olduğu gibi kalır.
+  String? displayName;
+
   ScoreWithLivesResponse({
     required this.score,
     required this.experience,
@@ -76,6 +81,7 @@ class ScoreWithLivesResponse {
     this.streakWeek = const <DailyActivityDay>[],
     this.isPremium = false,
     this.premiumUntil,
+    this.displayName,
   });
 
   factory ScoreWithLivesResponse.fromJson(Map<String, dynamic> json) =>
