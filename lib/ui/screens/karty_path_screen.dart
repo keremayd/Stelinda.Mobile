@@ -2668,6 +2668,9 @@ class _StationTile extends StatelessWidget {
 }
 
 /// Şu an satırındaki etiketler: düğümün ve durakların altında, ortalı.
+/// Kapalı yan durakta (`accent: false`) başlık da sönük: karosu sönükken
+/// parlak başlık göz yoruyordu (4 Ara 2026, kullanıcı). Sıradaki destelerin
+/// etiketiyle (`_NodeLabel`, upcoming) aynı ton.
 class _CenteredLabel extends StatelessWidget {
   const _CenteredLabel({
     required this.title,
@@ -2689,7 +2692,7 @@ class _CenteredLabel extends StatelessWidget {
           title,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: _C.value,
+            color: accent ? _C.value : _C.muted,
             fontSize: 28 * scale,
             fontWeight: AppTypography.number,
             fontFamily: AppTypography.family,
