@@ -66,7 +66,9 @@ String get apiBaseUrl {
     return productionApiBaseUrl;
   }
   if (Platform.isAndroid) {
-    return 'http://10.0.2.2:5213/api/';
+    // Emülatörde 10.0.2.2 bilgisayarın localhost'u; port, API'nin `dotnet run`
+    // ile açılan http profiliyle aynı (launchSettings.json, 5214).
+    return 'http://10.0.2.2:5214/api/';
   }
 
   return 'http://localhost:5214/api/';
