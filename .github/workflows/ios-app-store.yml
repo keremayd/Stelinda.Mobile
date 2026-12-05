@@ -74,12 +74,19 @@ jobs:
           security create-keychain -p "$keychain_password" "$keychain"
           security set-keychain-settings -lut 3600 "$keychain"
           security unlock-keychain -p "$keychain_password" "$keychain"
-          security import "$RUNNER_TEMP/key.p12" -P "$P12_PASSWORD" -A -t priv -f pkcs12 -k "$keychain"
-          security import "$RUNNER_TEMP/cert.cer" -A -t cert -f x509 -k "$keychain"
+          # .p12 yalnız özel anahtarı taşıyor (Anahtar Zinciri dışa aktarımı),
+          # sertifika ayrı .cer. "-t priv" ile pkcs12 hiçbir şey almadan
+          # sessizce geçiyordu; tür dosyadan anlaşılsın.
+          security import "$RUNNER_TEMP/key.p12" -P "$P12_PASSWORD" -A -f pkcs12 -k "$keychain"
+          security import "$RUNNER_TEMP/cert.cer" -A -f x509 -k "$keychain"
           security set-key-partition-list -S apple-tool:,apple: -k "$keychain_password" "$keychain" > /dev/null
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           # Yalnız sayı yazılır: kimlik satırında ad soyad var, kayıt herkese açık.
-          security find-identity -v -p codesigning "$keychain" | tail -1
+          identities="$(security find-identity -v -p codesigning "$keychain" | tail -1)"
+          echo "$identities"
+          case "$identities" in
+            "0 valid"*) echo "İmza kimliği oluşmadı: anahtar ile sertifika eşleşmiyor ya da parola yanlış"; exit 1 ;;
+          esac
 
           uuid="$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" | plutil -extract UUID raw -)"
           name="$(security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" | plutil -extract Name raw -)"
