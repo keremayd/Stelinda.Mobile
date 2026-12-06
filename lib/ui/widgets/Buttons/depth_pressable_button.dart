@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:stelinda/ui/app_typography.dart';
 import 'app_button_style.dart';
 import 'press_haptic.dart';
@@ -51,12 +53,58 @@ class DepthPressableButton extends StatefulWidget {
 }
 
 class _DepthPressableButtonState extends State<DepthPressableButton> {
+  /// Kaydırılabilir listede (patika, lig) dokunuş tanıyıcısı kaydırmayla
+  /// yarıştığı için hızlı dokunuşta onTapDown ile onTapUp aynı karede
+  /// geliyor ve çökme hiç görünmüyordu; yalnız basılı tutunca çöküyordu
+  /// (6 Ara 2026, kullanıcı). Basılı görünüm en az bu kadar sürer; Görevler'in
+  /// `_ClaimButton`'ıyla aynı süre.
+  static const minPressDuration = Duration(milliseconds: 120);
+
   bool _isPressed = false;
+
+  /// Çökmenin en kısa süresi dolana kadar kurulu.
+  Timer? _hold;
+
+  /// Parmak kalktı ama en kısa süre dolmadı: süre dolunca yüz kalkar.
+  bool _releasePending = false;
 
   @override
   void didUpdateWidget(covariant DepthPressableButton oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.enabled) _isPressed = false;
+    if (!widget.enabled) {
+      _hold?.cancel();
+      _hold = null;
+      _isPressed = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _hold?.cancel();
+    super.dispose();
+  }
+
+  void _press() {
+    _hold?.cancel();
+    _releasePending = false;
+    setState(() => _isPressed = true);
+    _hold = Timer(minPressDuration, () {
+      _hold = null;
+      if (_releasePending && mounted) setState(() => _isPressed = false);
+    });
+    if (widget.haptic) pressHaptic(context);
+  }
+
+  /// Parmak kalkınca yüz, çökmüş hâli en az [minPressDuration] gösterdikten
+  /// sonra kalkar. Kaydırma dokunuşu iptal ederse beklemeden kalkar.
+  void _unpress({bool immediately = false}) {
+    if (immediately || _hold == null) {
+      _hold?.cancel();
+      _hold = null;
+      setState(() => _isPressed = false);
+      return;
+    }
+    _releasePending = true;
   }
 
   @override
@@ -77,17 +125,12 @@ class _DepthPressableButtonState extends State<DepthPressableButton> {
         duration: const Duration(milliseconds: 180),
         opacity: widget.enabled ? 1 : 0.45,
         child: GestureDetector(
-          onTapDown: widget.enabled
-              ? (_) {
-                  setState(() => _isPressed = true);
-                  if (widget.haptic) pressHaptic(context);
-                }
-              : null,
+          onTapDown: widget.enabled ? (_) => _press() : null,
           onTapCancel:
-              widget.enabled ? () => setState(() => _isPressed = false) : null,
+              widget.enabled ? () => _unpress(immediately: true) : null,
           onTapUp: widget.enabled
               ? (_) {
-                  setState(() => _isPressed = false);
+                  _unpress();
                   widget.onPressed();
                 }
               : null,
