@@ -1350,7 +1350,23 @@ class _TrailSegment {
     this.anchorEnd = false,
     this.hideAbove,
     this.bend = 0,
+    this.avoidStart,
+    this.avoidEnd,
+    this.even = true,
   });
+
+  /// Uçtaki düğümün kapladığı yer (yüz ve kalınlık, tasarım birimi). Taşlar
+  /// ondan [_PathLayout.stoneClearance] uzakta başlar/biter, yol düğüme hangi
+  /// açıdan girerse girsin. Yoksa pay eğri boyunca ölçülür ([trimStart],
+  /// [trimEnd]): çapraz giren yolda 84 birim düğümün köşesine denk geliyor,
+  /// taş destenin altında yarım kalıyordu (6 Ara 2026, kullanıcı).
+  final RRect? avoidStart;
+  final RRect? avoidEnd;
+
+  /// Taşlar iki uca tam oturur, aralık [_PathPainter._stoneSpacing]'e en
+  /// yakın: her parçanın iki ucundaki boşluk aynı. Kapalıysa aralık sabit,
+  /// artan pay ortalanır (yan duraklara giden iki taşlık yol).
+  final bool even;
 
   final Offset from;
   final Offset to;
@@ -1446,6 +1462,23 @@ class _PathLayout {
   /// Kapının (pekiştirme halkası) altından sonraki ünitenin başlığına yol.
   static const gateTail = 150.0;
   static const nodeClearance = 84.0;
+
+  /// Taşın merkezi ile düğümün kapladığı yer arasındaki en kısa uzaklık:
+  /// üstten dik gelen yolda eskisi gibi (~24), taşın ucu düğüme ~11 kalır.
+  static const stoneClearance = 26.0;
+
+  /// Sıradan düğümün kapladığı yer: yüz ve altındaki kalınlık, yüzün
+  /// köşesiyle.
+  static RRect footprint(Offset center, double width) {
+    final geo = _NodeGeometry(width);
+    return RRect.fromLTRBR(
+      center.dx - width / 2,
+      center.dy - geo.faceHeight / 2,
+      center.dx + width / 2,
+      center.dy + geo.faceHeight / 2 + geo.depth,
+      Radius.circular(geo.radius),
+    );
+  }
 
   /// Yol düğüme öbür düğümlerdeki kadar kala biter: sıradan destede
   /// [nodeClearance] yüzün ~24 birim üstü.
@@ -1709,6 +1742,9 @@ class _PathLayout {
           unit: unit.number,
           trimStart: previousExitTrim,
           trimEnd: nodeClearance,
+          // Sıradan ilk destenin yeri: şu anki düğümün halkasının tepesi
+          // oraya denk gelir, yol her ünitede aynı yerde biter.
+          avoidEnd: footprint(landing, nodeWidth),
           anchorStart: previousExitTrim <= 26,
           // Taşın yarısı kartın tepesinden taşmasın: bir taş boyu aşağısı.
           hideAbove: previousExit == null
@@ -1730,6 +1766,12 @@ class _PathLayout {
           unit: unit.number,
           trimStart: clearanceBelow(i),
           trimEnd: clearance(i + 1),
+          // Şu anki düğüm halkası ve etiketiyle kendi payını kullanır.
+          avoidStart:
+              i == currentIndex ? null : footprint(points[i], nodeWidth),
+          avoidEnd: i + 1 == currentIndex
+              ? null
+              : footprint(points[i + 1], nodeWidth),
           bend: _bends[i % _bends.length],
         ));
       }
@@ -1751,6 +1793,7 @@ class _PathLayout {
             unit: unit.number,
             trimStart: 10,
             trimEnd: 10,
+            even: false,
           ));
         }
       }
@@ -1768,6 +1811,9 @@ class _PathLayout {
           unit: unit.number,
           trimStart: clearanceBelow(points.length - 1),
           trimEnd: 26,
+          avoidStart: points.length - 1 == currentIndex
+              ? null
+              : footprint(points.last, nodeWidth),
           anchorEnd: true,
         ));
       }
@@ -1794,6 +1840,7 @@ class _PathLayout {
             unit: unit.number,
             trimStart: 10,
             trimEnd: 10,
+            even: false,
           ));
         }
       }
@@ -2046,10 +2093,43 @@ class _PathPainter extends CustomPainter {
     _TrailSegment segment,
   ) sync* {
     final s = scale;
-    final start = segment.trimStart * s;
-    final usable = metric.length - start - segment.trimEnd * s;
+    final avoidStart = segment.avoidStart;
+    final avoidEnd = segment.avoidEnd;
+    final start = avoidStart == null
+        ? segment.trimStart * s
+        : _clearOffset(metric, avoidStart, fromEnd: false);
+    final end = avoidEnd == null
+        ? metric.length - segment.trimEnd * s
+        : _clearOffset(metric, avoidEnd, fromEnd: true);
+    final usable = end - start;
     if (usable <= 0) return;
     final spacing = _stoneSpacing * s;
+
+    Iterable<(Offset, double)> at(Iterable<double> offsets) sync* {
+      for (final offset in offsets) {
+        final tangent = metric.getTangentForOffset(offset);
+        if (tangent == null) continue;
+        yield (
+          tangent.position,
+          math.atan2(tangent.vector.dy, tangent.vector.dx),
+        );
+      }
+    }
+
+    // Düğümden düğüme: taşlar iki uca oturur, aralık 50'ye en yakın. Uçtaki
+    // boşluk her parçada aynı; aralık sabit kalıp artan pay ortalandığında
+    // bir yerde taş düğüme dayanıyor, bir yerde uzak kalıyordu.
+    if (segment.even && !segment.anchorStart && !segment.anchorEnd) {
+      final gaps = (usable / spacing).round();
+      if (gaps == 0) {
+        yield* at([start + usable / 2]);
+        return;
+      }
+      final step = usable / gaps;
+      yield* at([for (var i = 0; i <= gaps; i++) start + i * step]);
+      return;
+    }
+
     final count = (usable / spacing).floor() + 1;
     final slack = usable - (count - 1) * spacing;
     final first = start +
@@ -2058,14 +2138,65 @@ class _PathPainter extends CustomPainter {
             : segment.anchorEnd
                 ? slack
                 : slack / 2);
-    for (var i = 0; i < count; i++) {
-      final tangent = metric.getTangentForOffset(first + i * spacing);
-      if (tangent == null) continue;
-      yield (
-        tangent.position,
-        math.atan2(tangent.vector.dy, tangent.vector.dx),
-      );
+    yield* at([for (var i = 0; i < count; i++) first + i * spacing]);
+  }
+
+  /// Eğri üstünde düğümden [_PathLayout.stoneClearance] uzaklaşılan ilk yer
+  /// (baştan ya da [fromEnd] ise sondan). Önce 4 birimlik adımlarla yürür,
+  /// sonra arayı ikiye bölerek daraltır.
+  double _clearOffset(
+    ui.PathMetric metric,
+    RRect avoid, {
+    required bool fromEnd,
+  }) {
+    final s = scale;
+    final box = RRect.fromLTRBR(
+      avoid.left * s,
+      avoid.top * s,
+      avoid.right * s,
+      avoid.bottom * s,
+      Radius.circular(avoid.tlRadiusX * s),
+    );
+    final need = _PathLayout.stoneClearance * s;
+    final length = metric.length;
+    bool clear(double offset) {
+      final tangent = metric.getTangentForOffset(offset.clamp(0.0, length));
+      return tangent != null && _distanceTo(tangent.position, box) >= need;
     }
+
+    final step = 4 * s;
+    var inside = fromEnd ? length : 0.0;
+    double? outside;
+    while (outside == null) {
+      final next = fromEnd ? inside - step : inside + step;
+      if (next <= 0 || next >= length) return next.clamp(0.0, length);
+      if (clear(next)) {
+        outside = next;
+      } else {
+        inside = next;
+      }
+    }
+    var a = inside;
+    var b = outside;
+    for (var i = 0; i < 6; i++) {
+      final mid = (a + b) / 2;
+      if (clear(mid)) {
+        b = mid;
+      } else {
+        a = mid;
+      }
+    }
+    return b;
+  }
+
+  /// Noktanın yuvarlatılmış dikdörtgene uzaklığı (içerideyse eksi).
+  static double _distanceTo(Offset p, RRect box) {
+    final r = box.tlRadiusX;
+    final dx =
+        math.max(math.max(box.left + r - p.dx, 0.0), p.dx - (box.right - r));
+    final dy =
+        math.max(math.max(box.top + r - p.dy, 0.0), p.dy - (box.bottom - r));
+    return math.sqrt(dx * dx + dy * dy) - r;
   }
 
   /// Halkanın taş sayısı: aralık [_PathLayout.ringSpacing]'e en yakın.
