@@ -434,6 +434,10 @@ class _ScreenState extends State<_Screen> {
                     if (widget.menuOpen)
                       KartyPauseOverlay(
                           scale: s,
+                          tagline: 'Ünite 1 · Deste 2',
+                          points: 12,
+                          correct: 6,
+                          answered: 8,
                           streak: 5,
                           onResume: () {},
                           onExit: () {}),

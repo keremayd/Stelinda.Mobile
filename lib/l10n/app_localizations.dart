@@ -2296,11 +2296,17 @@ abstract class AppLocalizations {
   /// **'Duraklatıldı'**
   String get pauseTitle;
 
-  /// No description provided for @pauseCorrectStreak.
+  /// Duraklatma penceresinde oyunun yeri: 'Ünite 1 · Deste 2'.
   ///
   /// In tr, this message translates to:
-  /// **'Doğru serisi'**
-  String get pauseCorrectStreak;
+  /// **'Ünite {number}'**
+  String pauseUnit(int number);
+
+  /// Duraklatma penceresi: bu oyunda art arda bilinen doğru sayısı (boost şimşeklerini dolduran seri).
+  ///
+  /// In tr, this message translates to:
+  /// **'ART ARDA'**
+  String get statInARow;
 
   /// No description provided for @reminderStreakTitle.
   ///

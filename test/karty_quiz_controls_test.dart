@@ -159,7 +159,10 @@ void main() {
         KartyControlGlyph.play);
     expect(find.byType(SecondaryActionButton), findsOneWidget);
     expect(tester.widget<SpeakerMark>(find.byType(SpeakerMark)).wave, 0);
-    expect(find.text('Doğru serisi'), findsOneWidget);
+    // Bu oyunun sayıları: puan, doğru, art arda (6 Ara 2026).
+    expect(find.text('PUAN'), findsOneWidget);
+    expect(find.text('DOĞRU'), findsOneWidget);
+    expect(find.text('ART ARDA'), findsOneWidget);
     expect(audio.stops, greaterThan(0));
     await tester.pump(const Duration(seconds: 6));
     expect(find.text('Süre doldu'), findsNothing);

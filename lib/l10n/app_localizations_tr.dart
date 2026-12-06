@@ -1331,7 +1331,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pauseTitle => 'Duraklatıldı';
 
   @override
-  String get pauseCorrectStreak => 'Doğru serisi';
+  String pauseUnit(int number) {
+    return 'Ünite $number';
+  }
+
+  @override
+  String get statInARow => 'ART ARDA';
 
   @override
   String reminderStreakTitle(int streak) {

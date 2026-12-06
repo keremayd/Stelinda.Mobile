@@ -1406,7 +1406,12 @@ class AppLocalizationsSq extends AppLocalizations {
   String get pauseTitle => 'Në pauzë';
 
   @override
-  String get pauseCorrectStreak => 'Seri përgjigjesh të sakta';
+  String pauseUnit(int number) {
+    return 'Njësia $number';
+  }
+
+  @override
+  String get statInARow => 'RADHAZI';
 
   @override
   String reminderStreakTitle(int streak) {

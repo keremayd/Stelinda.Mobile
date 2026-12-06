@@ -1474,7 +1474,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pauseTitle => 'Paused';
 
   @override
-  String get pauseCorrectStreak => 'Correct streak';
+  String pauseUnit(int number) {
+    return 'Unit $number';
+  }
+
+  @override
+  String get statInARow => 'IN A ROW';
 
   @override
   String reminderStreakTitle(int streak) {

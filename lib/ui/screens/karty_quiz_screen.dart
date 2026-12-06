@@ -527,6 +527,9 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
     _speakAfterChime();
 
     if (widget.reviewMode) {
+      // Duraklatma penceresinin sayıları; Rövanş puan vermez.
+      _sessionAnswered += 1;
+      if (isCorrectAnswer) _sessionCorrect += 1;
       final reviewResult = await kartyService.resolveWrongKartyReview(
         currentKarty.kartyId,
         isCorrectAnswer,
@@ -1071,6 +1074,22 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
     isPaused.value = opening;
   }
 
+  /// Duraklatma penceresinde başlığın altındaki satır: oyunun yeri.
+  String? _pauseTagline() {
+    final l10n = context.l10n;
+    if (widget.reviewMode) return l10n.introReviewTitle;
+    final session = widget.session;
+    if (session == null) return null;
+    if (session.daily) return l10n.pathDailyTitle;
+    if (_practicing) return l10n.pathPractice;
+    final step = session.reinforce
+        ? l10n.pathReinforce
+        : session.deck == null
+            ? l10n.pathReview
+            : l10n.pathDeck(session.deck!);
+    return '${l10n.pauseUnit(session.unit.number)} · $step';
+  }
+
   String _promptFor(KartyCardMode mode) => switch (mode) {
         KartyCardMode.introduce => context.l10n.kartyPromptNewWord,
         KartyCardMode.pickImage => context.l10n.kartyPromptPickImage,
@@ -1546,6 +1565,11 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
                               if (_pauseMenuOpen)
                                 KartyPauseOverlay(
                                   scale: scale,
+                                  tagline: _pauseTagline(),
+                                  points:
+                                      widget.reviewMode ? null : _sessionPoints,
+                                  correct: _sessionCorrect,
+                                  answered: _sessionAnswered,
                                   streak: streak,
                                   onResume: _togglePauseMenu,
                                   onExit: _closeKartyScreen,
