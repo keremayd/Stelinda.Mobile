@@ -645,14 +645,16 @@ class _LeagueUsers extends UserService {
   @override
   Future<ApiResponse<ScoreWithLivesResponse>> scoreWithLivesById(
       BuildContext context) async {
-    LeagueLeaderboardEntry entry(int rank, String id, String name, int points,
+    LeagueLeaderboardEntry entry(
+            int rank, String id, String name, int points, int streak,
             {bool me = false}) =>
         LeagueLeaderboardEntry(
             rank: rank,
             userId: id,
             displayName: name,
             points: points,
-            isCurrentUser: me);
+            isCurrentUser: me,
+            streakDays: streak);
     final data = ScoreWithLivesResponse(
       score: 0,
       experience: 412,
@@ -675,16 +677,17 @@ class _LeagueUsers extends UserService {
         seasonEndsAtUtc: DateTime.now().toUtc().add(const Duration(days: 12)),
         leaderboardRank: 3,
         leagueUserCount: 6,
-        // İngilizce sayfada İngilizce adlar (kullanıcı); tek kelime, çünkü
-        // "points" uzun ve tam adlar kesiliyordu. Görünen ad 4 Ara 2026'dan
-        // beri tek alan.
+        // Görünen ad 4 Ara 2026'dan beri tek alan, soyad gösterilmiyor:
+        // her dilde yalnız ad (kullanıcı). Türkçe sayfada Türkçe, İngilizce
+        // sayfada İngilizce adlar. Adın altında süren seri (kullanıcı);
+        // serisi sürmeyende satır yok, uygulamadaki gibi.
         leaderboard: [
-          entry(1, 'u1', _say('Elif Yılmaz', 'Emily'), 79),
-          entry(2, 'u2', _say('Arben Krasniqi', 'Oliver'), 78),
-          entry(3, 'me', _say('Deniz Kaya', 'Jack'), 76, me: true),
-          entry(4, 'u4', _say('Mert Demir', 'Sophie'), 74),
-          entry(5, 'u5', _say('Zeynep Arslan', 'Harry'), 72),
-          entry(6, 'u6', _say('Ardit Hoxha', 'Grace'), 70),
+          entry(1, 'u1', _say('Elif', 'Emily'), 79, 34),
+          entry(2, 'u2', _say('Burak', 'Oliver'), 78, 12),
+          entry(3, 'me', _say('Deniz', 'Jack'), 76, 9, me: true),
+          entry(4, 'u4', _say('Zeynep', 'Sophie'), 74, 21),
+          entry(5, 'u5', _say('Mert', 'Harry'), 72, 0),
+          entry(6, 'u6', _say('Ayşe', 'Grace'), 70, 5),
         ],
       ),
     );
@@ -855,6 +858,9 @@ void main() {
           _Tone.navy,
           _quizScreen(lampe)),
       settle: quizSettle,
+      // Süre çubuğu geçen süreyle dolar; hemen çekilince boş kalıyor ve ne
+      // olduğu anlaşılmıyordu (kullanıcı). Çubuk ~dörtte bir dolu çekilir.
+      act: () => tester.pump(const Duration(seconds: 3)),
     );
     await shoot(
       tester,
@@ -865,7 +871,11 @@ void main() {
           _Tone.orange,
           _quizScreen(schluessel)),
       settle: quizSettle,
-      act: () => tapLetters(tester, schluessel, 'Schl'),
+      act: () async {
+        // Süre çubuğu artikeldeki kadar dolsun (18 sn'lik soru).
+        await tester.pump(const Duration(milliseconds: 3400));
+        await tapLetters(tester, schluessel, 'Schl');
+      },
     );
     await shoot(
       tester,
