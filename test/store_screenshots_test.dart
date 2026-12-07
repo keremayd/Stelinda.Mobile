@@ -9,6 +9,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:stelinda/dev_tools.dart';
+import 'package:stelinda/l10n/app_language.dart';
+import 'package:stelinda/l10n/l10n.dart';
 import 'package:stelinda/models/ApiResponse.dart';
 import 'package:stelinda/models/Karty.dart';
 import 'package:stelinda/models/karty_path.dart';
@@ -31,6 +33,7 @@ import 'package:stelinda/services/FileService.dart';
 import 'package:stelinda/ui/screens/league_screen.dart';
 import 'package:stelinda/ui/screens/premium_screen.dart';
 import 'package:stelinda/ui/widgets/karty_question_parts.dart';
+import 'package:stelinda/ui/widgets/practice_station_marks.dart';
 
 import 'helpers/karty_path_preview.dart';
 import 'helpers/preview_fonts.dart';
@@ -45,8 +48,17 @@ import 'helpers/silent_game_feedback.dart';
 ///
 /// `STELINDA_DEV_TOOLS=false` geliştirici düğmelerini gizler ve oyunu yayındaki
 /// yerleşimle çizer. Normal koşuda atlanır.
+///
+/// İngilizce mağaza sayfası için `STORE_LANG=en-GB` ya da `en-US`: arayüz ve
+/// başlıklar İngilizce; iki yazım yalnız "colour/color"da ayrışıyor.
+/// Varsayılan Türkçe.
 final _out = Platform.environment['STORE_SHOTS_DIR'];
 final _cards = Platform.environment['STORE_CARDS_DIR'];
+final _lang = Platform.environment['STORE_LANG'] ?? 'tr';
+final _english = _lang.startsWith('en');
+final _text = lookupAppLocalizations(Locale(_english ? 'en' : 'tr'));
+
+String _say(String tr, String en) => _english ? en : tr;
 
 // App Store Connect iPhone görüntüsünü "orta boy ekran" sınıfında istiyor
 // (1206 × 2622 ya da 1179 × 2556); iPhone 17 Pro, nokta.
@@ -398,13 +410,15 @@ Widget _heroSlide() => ColoredBox(
             right: 24 * _f,
             child: Column(
               children: [
-                _caption('Almancayı\n[oyunlarla] öğren', _Tone.navy,
+                _caption(_say('Almancayı\n[oyunlarla] öğren',
+                        'Learn German\n[by playing]'), _Tone.navy,
                     size: 44 * _f),
                 const SizedBox(height: 14 * _f),
-                const Text(
-                  'Kelime ve artikel, günde birkaç dakika',
+                Text(
+                  _say('Kelime ve artikel, günde birkaç dakika',
+                      'Words and articles, a few minutes a day'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: _muted,
                     fontFamily: AppTypography.family,
                     fontWeight: AppTypography.label,
@@ -425,35 +439,40 @@ KartyPathData _path() => KartyPathData(
       units: [
         KartyUnit(
           number: 1,
-          title: 'Evde',
+          title: _say('Evde', 'At home'),
           state: KartyUnitState.current,
           wordCount: 24,
           consolidatedCount: 6,
           emblem: _image('haus'),
           // 24 Kas 2026'dan beri Artikel ünitenin ortasında kendi adımı:
           // Deste 2'den sonra, ünitenin ilk 16 kelimesinin artikeli.
-          steps: const [
-            KartyStep(state: KartyStepState.done, deck: 1, label: 'Deste 1'),
-            KartyStep(state: KartyStepState.done, deck: 2, label: 'Deste 2'),
+          steps: [
+            KartyStep(
+                state: KartyStepState.done, deck: 1, label: _text.pathDeck(1)),
+            KartyStep(
+                state: KartyStepState.done, deck: 2, label: _text.pathDeck(2)),
             KartyStep(
               state: KartyStepState.current,
-              label: 'Artikel',
-              title: 'Artikel',
+              label: _text.pathArticle,
+              title: _text.pathArticle,
               article: true,
               newGoal: 16,
               learnedCount: 9,
             ),
             KartyStep(
-                state: KartyStepState.upcoming, deck: 3, label: 'Deste 3'),
+                state: KartyStepState.upcoming,
+                deck: 3,
+                label: _text.pathDeck(3)),
           ],
         ),
         KartyUnit(
           number: 2,
-          title: 'Sofrada',
+          title: _say('Sofrada', 'At the table'),
           state: KartyUnitState.locked,
           wordCount: 24,
           emblem: _image('brot'),
-          unlockHint: "Evde'nin %80'i pekişince açılır",
+          unlockHint: _say("Evde'nin %80'i pekişince açılır",
+              _text.pathUnlockHint(1, '', 80)),
           steps: [
             KartyStep(state: KartyStepState.locked, deck: 1),
             KartyStep(state: KartyStepState.locked, deck: 2),
@@ -475,7 +494,24 @@ Widget _pathScreen() => Scaffold(
           // birlikte görünsün (şu anki düğüme kayınca Deste 1 ünite
           // kartının altında kalıyordu).
           scrollToCurrent: false,
-          stations: previewStations(),
+          // Yayındaki patika gibi: solda Günün tekrarı (1.1.0'dan beri),
+          // sağda Rövanş (`HomeScreen._stations`).
+          stations: KartyPathStations(
+            daily: KartyPathStation(
+              title: _text.pathDailyTitle,
+              spokenName: _text.pathDailyTitle,
+              icon: (tile) => DailyReviewMark(size: tile * 0.8),
+              detail: _text.pathDailyDetail(12),
+              onTap: () {},
+            ),
+            review: KartyPathStation(
+              title: _text.introReviewTitle,
+              spokenName: _text.reviewStationSpoken,
+              icon: (tile) => RevengeCardMark(size: tile * 0.76),
+              detail: _text.pathReviewStationDetail(2),
+              onTap: () {},
+            ),
+          ),
           header: (scale) => previewPathHeader(scale, streak: 6, tickets: 4),
         ),
       ),
@@ -632,17 +668,23 @@ class _LeagueUsers extends UserService {
         pointsToNextLeague: 4,
         progressRatio: .6,
         seasonKey: 202611,
-        seasonStartsAtUtc: DateTime.utc(2026, 11, 1),
-        seasonEndsAtUtc: DateTime.utc(2026, 12, 1),
+        // Sezonun bitişi üretildiği güne göre: sabit tarih geçince başlıkta
+        // geri sayım yerine "yenileniyor" çıkıyordu.
+        seasonStartsAtUtc:
+            DateTime.now().toUtc().subtract(const Duration(days: 18)),
+        seasonEndsAtUtc: DateTime.now().toUtc().add(const Duration(days: 12)),
         leaderboardRank: 3,
         leagueUserCount: 6,
+        // İngilizce sayfada İngilizce adlar (kullanıcı); tek kelime, çünkü
+        // "points" uzun ve tam adlar kesiliyordu. Görünen ad 4 Ara 2026'dan
+        // beri tek alan.
         leaderboard: [
-          entry(1, 'u1', 'Elif Yılmaz', 79),
-          entry(2, 'u2', 'Arben Krasniqi', 78),
-          entry(3, 'me', 'Deniz Kaya', 76, me: true),
-          entry(4, 'u4', 'Mert Demir', 74),
-          entry(5, 'u5', 'Zeynep Arslan', 72),
-          entry(6, 'u6', 'Ardit Hoxha', 70),
+          entry(1, 'u1', _say('Elif Yılmaz', 'Emily'), 79),
+          entry(2, 'u2', _say('Arben Krasniqi', 'Oliver'), 78),
+          entry(3, 'me', _say('Deniz Kaya', 'Jack'), 76, me: true),
+          entry(4, 'u4', _say('Mert Demir', 'Sophie'), 74),
+          entry(5, 'u5', _say('Zeynep Arslan', 'Harry'), 72),
+          entry(6, 'u6', _say('Ardit Hoxha', 'Grace'), 70),
         ],
       ),
     );
@@ -686,6 +728,7 @@ void main() {
   setUpAll(() async {
     await loadPreviewFonts();
     IOOverrides.global = _CardFiles();
+    AppLanguage.current = _english ? 'en' : 'tr';
   });
   tearDownAll(() => IOOverrides.global = null);
 
@@ -704,6 +747,14 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: _theme,
+      // Türkçede delegesiz (eski görüntülerle aynı); İngilizcede uygulamanın
+      // yerelleştirmesi.
+      locale: _english ? const Locale('en') : null,
+      localizationsDelegates:
+          _english ? AppLocalizations.localizationsDelegates : null,
+      supportedLocales: _english
+          ? AppLocalizations.supportedLocales
+          : const [Locale('en', 'US')],
       home: Material(
         type: MaterialType.transparency,
         child: RepaintBoundary(key: boundary, child: frame),
@@ -780,7 +831,10 @@ void main() {
     await shoot(
       tester,
       '2-gorseli-bul',
-      _slide('Kelimeleri\n[görselleriyle] öğren', _Tone.blue,
+      _slide(
+          _say('Kelimeleri\n[görselleriyle] öğren',
+              'Learn words\n[with pictures]'),
+          _Tone.blue,
           _quizScreen(bett)),
       settle: quizSettle,
       act: () async {
@@ -792,14 +846,23 @@ void main() {
     await shoot(
       tester,
       '3-artikel',
-      _slide('Artikelleri\n[renkleriyle] öğren', _Tone.navy,
+      _slide(
+          _say(
+              'Artikelleri\n[renkleriyle] öğren',
+              _lang == 'en-US'
+                  ? 'Learn articles\n[by color]'
+                  : 'Learn articles\n[by colour]'),
+          _Tone.navy,
           _quizScreen(lampe)),
       settle: quizSettle,
     );
     await shoot(
       tester,
       '4-harfleri-diz',
-      _slide('Kelime pekiştikçe\n[soru zorlaşır]', _Tone.orange,
+      _slide(
+          _say('Kelime pekiştikçe\n[soru zorlaşır]',
+              'Questions that\n[grow with you]'),
+          _Tone.orange,
           _quizScreen(schluessel)),
       settle: quizSettle,
       act: () => tapLetters(tester, schluessel, 'Schl'),
@@ -807,15 +870,25 @@ void main() {
     await shoot(
       tester,
       '5-patika',
-      _slide('Kısa oyunlarla\n[adım adım] ilerle', _Tone.green, _pathScreen()),
+      _slide(
+          _say('Kısa oyunlarla\n[adım adım] ilerle',
+              'Move ahead\n[step by step]'),
+          _Tone.green,
+          _pathScreen()),
     );
     await shoot(
       tester,
       '6-lig',
-      _slide('Her gün oyna,\nligde [yüksel]', _Tone.gold, _leagueScreen()),
+      _slide(
+          _say('Her gün oyna,\nligde [yüksel]',
+              'Play every day,\n[climb] the leagues'),
+          _Tone.gold,
+          _leagueScreen()),
       settle: const Duration(milliseconds: 1500),
     );
-    // Abonelik incelemesi için: planların seçildiği adım, başlıksız.
+    // Abonelik incelemesi için: planların seçildiği adım, başlıksız. Ürünün
+    // inceleme görüntüsü tek; İngilizce koşuda üretilmez.
+    if (_english) return;
     await shoot(
       tester,
       'abonelik-inceleme',
