@@ -157,11 +157,14 @@ class _User extends Fake implements UserService {
   ProfileLearningStatsResponse stats;
   int spent = 0;
   String? spendError;
+  int scoreFetches = 0;
+  int statsFetches = 0;
 
   @override
   Future<ApiResponse<ScoreWithLivesResponse>> scoreWithLivesById(
     BuildContext context,
   ) async {
+    scoreFetches += 1;
     provider.setScoreWithLives(score);
     return ApiResponse(data: score);
   }
@@ -174,7 +177,10 @@ class _User extends Fake implements UserService {
 
   @override
   Future<ApiResponse<ProfileLearningStatsResponse>>
-      profileLearningStatsById() async => ApiResponse(data: stats);
+      profileLearningStatsById() async {
+    statsFetches += 1;
+    return ApiResponse(data: stats);
+  }
 }
 
 /// Oyunun ilk kartlarının ne zaman hazırlandığını sayar.
@@ -219,10 +225,13 @@ class _ArticleService extends Fake implements ArticlePracticeService {}
 
 class _Karty extends Fake implements KartyService {
   KartyPathResponse response = _path();
+  int pathFetches = 0;
 
   @override
-  Future<ApiResponse<KartyPathResponse>> path() async =>
-      ApiResponse(data: response);
+  Future<ApiResponse<KartyPathResponse>> path() async {
+    pathFetches += 1;
+    return ApiResponse(data: response);
+  }
 }
 
 /// Görevler verisinin kaç kez istendiğini sayar.
@@ -696,6 +705,42 @@ void main() {
     await _settle(tester);
     await _closeGame(tester);
     expect(home.quests.loads, 2);
+  });
+
+  group('öne gelince', () {
+    /// Ana ekranın dört isteği: patika, puan ve bilet, istatistik, görevler.
+    List<int> fetches(_Home home) => [
+          home.karty.pathFetches,
+          home.user.scoreFetches,
+          home.user.statsFetches,
+          home.quests.loads,
+        ];
+
+    void resume(WidgetTester tester) =>
+        (tester.state(find.byType(HomeScreen)) as WidgetsBindingObserver)
+            .didChangeAppLifecycleState(AppLifecycleState.resumed);
+
+    testWidgets('arka arkaya iki haber her isteği bir kez atar',
+        (tester) async {
+      final home = await _pump(tester);
+      final before = fetches(home);
+      // iOS öne gelişi iki kez bildirebiliyor (canlı kayıt, 14 Ara 2026).
+      resume(tester);
+      resume(tester);
+      await _settle(tester);
+      expect(fetches(home), [for (final n in before) n + 1]);
+    });
+
+    testWidgets('tazeleme bitince sonraki öne geliş yine tazeler',
+        (tester) async {
+      final home = await _pump(tester);
+      final before = fetches(home);
+      resume(tester);
+      await _settle(tester);
+      resume(tester);
+      await _settle(tester);
+      expect(fetches(home), [for (final n in before) n + 2]);
+    });
   });
 
   testWidgets('aleve dokununca seri penceresi açılır', (tester) async {

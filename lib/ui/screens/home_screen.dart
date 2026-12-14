@@ -112,11 +112,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// Öne gelişte başlayan, henüz bitmemiş tazeleme.
+  Future<void>? _resumeRefresh;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Gece yarısı geçmiş olabilir: vadesi gelen tekrarlar ve seri değişir.
     if (state != AppLifecycleState.resumed) return;
-    unawaited(_refresh().then((_) => _maybeShowUnlock()));
+    // iOS öne gelişi arka arkaya iki kez bildirebiliyor: canlı kayıtlarda
+    // ana ekranın dört isteği aynı anda ikişer kez gitti (14 Ara 2026).
+    // Süren tazeleme varsa ikincisi açılmaz. Yalnız öne gelişte: oyundan
+    // dönüş kendi tazelemesini ister, oyundan önceki veriyle yetinemez.
+    if (_resumeRefresh != null) return;
+    final refresh = _refresh().whenComplete(() => _resumeRefresh = null);
+    _resumeRefresh = refresh;
+    unawaited(refresh.then((_) => _maybeShowUnlock()));
   }
 
   Future<void> _load() async {
