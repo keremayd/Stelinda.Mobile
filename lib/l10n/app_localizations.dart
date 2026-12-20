@@ -1936,6 +1936,18 @@ abstract class AppLocalizations {
   /// **'Aboneliği yönet'**
   String get settingsManageSubscription;
 
+  /// No description provided for @settingsRateApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamayı değerlendir'**
+  String get settingsRateApp;
+
+  /// No description provided for @settingsRateOpenFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store açılamadı. Tekrar dene.'**
+  String get settingsRateOpenFailed;
+
   /// No description provided for @settingsSignOut.
   ///
   /// In tr, this message translates to:

@@ -1154,6 +1154,12 @@ class AppLocalizationsSq extends AppLocalizations {
   String get settingsManageSubscription => 'Menaxho abonimin';
 
   @override
+  String get settingsRateApp => 'Vlerëso aplikacionin';
+
+  @override
+  String get settingsRateOpenFailed => 'App Store nuk u hap. Provo sërish.';
+
+  @override
   String get settingsSignOut => 'Dil nga llogaria';
 
   @override

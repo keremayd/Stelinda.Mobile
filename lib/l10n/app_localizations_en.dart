@@ -1222,6 +1222,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsManageSubscription => 'Manage subscription';
 
   @override
+  String get settingsRateApp => 'Rate the app';
+
+  @override
+  String get settingsRateOpenFailed =>
+      'Couldn\'t open the App Store. Try again.';
+
+  @override
   String get settingsSignOut => 'Sign out';
 
   @override

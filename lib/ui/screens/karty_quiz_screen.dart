@@ -18,6 +18,7 @@ import 'package:stelinda/providers/ScoreWithLivesProvider.dart';
 import 'package:stelinda/ui/screens/karty_session_summary_screen.dart';
 import 'package:stelinda/ui/widgets/league_badge_mark.dart';
 import 'package:stelinda/services/KartyService.dart';
+import 'package:stelinda/services/app_review.dart';
 import 'package:stelinda/services/cached_signed_image.dart';
 import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/services/GameFeedbackService.dart';
@@ -734,6 +735,10 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
       status = null;
     }
     if (!mounted || status == null || !status.complete) return false;
+    // Biten deste puan isteme için olumlu an; soru patikaya dönünce gelir.
+    if (session.deck != null) {
+      unawaited(AppReview.instance.recordDeckCompleted());
+    }
     return _presentSummary(_buildSummary(session, status));
   }
 

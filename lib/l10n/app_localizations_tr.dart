@@ -1109,6 +1109,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsManageSubscription => 'Aboneliği yönet';
 
   @override
+  String get settingsRateApp => 'Uygulamayı değerlendir';
+
+  @override
+  String get settingsRateOpenFailed => 'App Store açılamadı. Tekrar dene.';
+
+  @override
   String get settingsSignOut => 'Çıkış yap';
 
   @override

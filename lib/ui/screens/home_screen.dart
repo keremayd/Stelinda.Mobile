@@ -19,6 +19,7 @@ import 'package:stelinda/services/KartyService.dart';
 import 'package:stelinda/services/DailyReminders.dart';
 import 'package:stelinda/services/GameFeedbackService.dart';
 import 'package:stelinda/services/UserService.dart';
+import 'package:stelinda/services/app_review.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/flows/league_promotion_flow.dart';
 import 'package:stelinda/ui/flows/ticketed_game_flow.dart';
@@ -277,6 +278,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// lig terfisi, ünite açılışı. Ünite en sonda çünkü kutlamasından sonra
   /// patikada gelişi oynuyor; o an üstünde başka bir şey olmamalı.
   Future<void> _presentAfterGame({required bool firstGameToday}) async {
+    // An bu dönüşe ait: sorulmasa da (ekran değişti, ünite gelişi oynuyor)
+    // bir sonraki oyuna kalmaz.
+    final deckMoment = AppReview.instance.takeDeckMoment();
     if (ModalRoute.of(context)?.isCurrent != true) return;
     final playedNow =
         context.read<ScoreWithLivesProvider>().scoreWithLives?.playedToday ??
@@ -289,6 +293,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     await _maybeShowUnlock();
     if (firstGameToday && playedNow) await DailyReminders.askPermissionOnce();
+    if (deckMoment) await _askForReview();
+  }
+
+  /// Deste bitirip patikaya dönen kullanıcıdan, pencereler kapandıktan ve
+  /// patika yerine oturduktan sonra puan istenir. Kural (ömür boyu en çok
+  /// iki kez) `AppReview`'da. Ünite gelişi oynuyorsa sorulmaz.
+  Future<void> _askForReview() async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted || _arrivalUnit != null) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    await AppReview.instance.askIfDue();
   }
 
   /// Giriş bedeli olan oyun: bilet harcandıysa açılır. Bilet yetmezse

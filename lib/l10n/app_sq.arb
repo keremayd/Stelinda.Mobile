@@ -306,6 +306,8 @@
   "settingsSound": "Zëri",
   "settingsVibration": "Dridhja",
   "settingsManageSubscription": "Menaxho abonimin",
+  "settingsRateApp": "Vlerëso aplikacionin",
+  "settingsRateOpenFailed": "App Store nuk u hap. Provo sërish.",
   "settingsSignOut": "Dil nga llogaria",
   "settingsDeleteAccount": "Fshi llogarinë",
   "settingsNoConnection": "Lidhja nuk u realizua. Kontrollo internetin dhe provo sërish.",

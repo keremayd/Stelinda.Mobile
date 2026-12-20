@@ -448,6 +448,8 @@
   "settingsSound": "Ses",
   "settingsVibration": "Titreşim",
   "settingsManageSubscription": "Aboneliği yönet",
+  "settingsRateApp": "Uygulamayı değerlendir",
+  "settingsRateOpenFailed": "App Store açılamadı. Tekrar dene.",
   "settingsSignOut": "Çıkış yap",
   "settingsDeleteAccount": "Hesabı sil",
   "settingsNoConnection": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",

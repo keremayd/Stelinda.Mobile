@@ -10,6 +10,7 @@ import 'package:stelinda/Utils/AppNotifier.dart';
 import 'package:stelinda/services/AuthenticationService.dart';
 import 'package:stelinda/services/UserService.dart';
 import 'package:stelinda/services/account_deletion.dart';
+import 'package:stelinda/services/app_review.dart';
 import 'package:stelinda/services/premium_store.dart';
 import 'package:stelinda/services/subscription_management.dart';
 import 'package:stelinda/ui/widgets/Buttons/auth_social_button.dart';
@@ -183,6 +184,11 @@ class ProfileCard extends StatelessWidget {
     final action = await showSettingsSheet(context);
     if (action == null || !context.mounted) return;
     switch (action) {
+      case SettingsAction.rateApp:
+        if (!await AppReview.openStorePage()) {
+          if (!context.mounted) return;
+          AppNotifier.showMessage(context.l10n.settingsRateOpenFailed);
+        }
       case SettingsAction.terms:
         await LegalDocumentScreen.open(context, LegalDocument.terms);
       case SettingsAction.privacy:

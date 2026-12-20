@@ -4,6 +4,7 @@ import 'package:stelinda/l10n/l10n.dart';
 import 'package:stelinda/services/GameFeedbackService.dart';
 import 'package:stelinda/services/PronunciationService.dart';
 import 'package:stelinda/services/account_deletion.dart';
+import 'package:stelinda/services/app_review.dart';
 import 'package:stelinda/services/premium_store.dart';
 import 'package:stelinda/services/subscription_management.dart';
 import 'package:stelinda/ui/app_typography.dart';
@@ -14,6 +15,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 enum SettingsAction {
+  rateApp,
   terms,
   privacy,
   manageSubscription,
@@ -174,9 +176,16 @@ class SettingsSheetPanel extends StatelessWidget {
                     on: (enabled) => enabled,
                     onChanged: onVibration,
                   ),
-                  // Kümeler arası boşluk: ayarlar, metinler, hesap eylemleri
-                  // (abonelik, çıkış, silme).
+                  // Kümeler arası boşluk: ayarlar, uygulama ve metinler, hesap
+                  // eylemleri (abonelik, çıkış, silme).
                   SizedBox(height: 40 * s),
+                  // Mağazanın yorum sayfası; sistemin puan penceresi düğmeye
+                  // bağlanmaz (açılacağı garanti değil).
+                  if (AppReview.storeLinkShown) ...[
+                    row(context.l10n.settingsRateApp, SettingsAction.rateApp,
+                        opens: true),
+                    SizedBox(height: 18 * s),
+                  ],
                   row(context.l10n.legalTerms, SettingsAction.terms,
                       opens: true),
                   SizedBox(height: 18 * s),

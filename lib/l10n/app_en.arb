@@ -306,6 +306,8 @@
   "settingsSound": "Sound",
   "settingsVibration": "Vibration",
   "settingsManageSubscription": "Manage subscription",
+  "settingsRateApp": "Rate the app",
+  "settingsRateOpenFailed": "Couldn't open the App Store. Try again.",
   "settingsSignOut": "Sign out",
   "settingsDeleteAccount": "Delete account",
   "settingsNoConnection": "Couldn't connect. Check your internet and try again.",

@@ -55,6 +55,7 @@ void main() {
       ));
       expect(find.text('Sürüm 1.0.0 (1)'), findsOneWidget);
       for (final label in [
+        'Uygulamayı değerlendir',
         'Kullanım koşulları',
         'Gizlilik politikası',
         'Aboneliği yönet',
