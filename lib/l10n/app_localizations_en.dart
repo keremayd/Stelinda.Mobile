@@ -1857,4 +1857,23 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get updateRequiredTitle => 'A new version is ready';
+
+  @override
+  String get updateRequiredBody =>
+      'To keep using Stelinda, the app needs to be updated.';
+
+  @override
+  String get updateRequiredAction => 'Update';
+
+  @override
+  String updateRequiredVersions(String installed, String required) {
+    return 'Installed $installed · Required $required';
+  }
+
+  @override
+  String get updateRequiredStoreFailed =>
+      'Couldn\'t open the App Store. Try again.';
 }

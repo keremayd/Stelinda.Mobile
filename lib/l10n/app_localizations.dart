@@ -2859,6 +2859,36 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count} gün'**
   String leagueStreakDays(int count);
+
+  /// Zorunlu güncelleme ekranının başlığı: yüklü sürüm sunucudaki en düşük sürümden eski.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sürüm hazır'**
+  String get updateRequiredTitle;
+
+  /// No description provided for @updateRequiredBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Stelinda\'yı kullanmaya devam etmek için uygulamanın güncellenmesi gerekiyor.'**
+  String get updateRequiredBody;
+
+  /// Zorunlu güncelleme ekranının düğmesi; App Store'daki uygulama sayfasını açar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelle'**
+  String get updateRequiredAction;
+
+  /// No description provided for @updateRequiredVersions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüklü sürüm {installed} · Gerekli sürüm {required}'**
+  String updateRequiredVersions(String installed, String required);
+
+  /// No description provided for @updateRequiredStoreFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store açılamadı. Tekrar dene.'**
+  String get updateRequiredStoreFailed;
 }
 
 class _AppLocalizationsDelegate

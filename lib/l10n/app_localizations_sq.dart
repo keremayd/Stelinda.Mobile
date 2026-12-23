@@ -1763,4 +1763,22 @@ class AppLocalizationsSq extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get updateRequiredTitle => 'Versioni i ri është gati';
+
+  @override
+  String get updateRequiredBody =>
+      'Për të vazhduar me Stelinda, aplikacioni duhet përditësuar.';
+
+  @override
+  String get updateRequiredAction => 'Përditëso';
+
+  @override
+  String updateRequiredVersions(String installed, String required) {
+    return 'Versioni i instaluar $installed · I nevojshëm $required';
+  }
+
+  @override
+  String get updateRequiredStoreFailed => 'App Store nuk u hap. Provo sërish.';
 }

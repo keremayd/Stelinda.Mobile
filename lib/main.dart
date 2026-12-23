@@ -1,3 +1,5 @@
+import 'package:stelinda/services/app_version_check.dart';
+import 'package:stelinda/ui/screens/update_required_screen.dart';
 import 'package:stelinda/dev_tools.dart';
 import 'package:stelinda/l10n/app_language.dart';
 import 'package:stelinda/l10n/l10n.dart';
@@ -231,6 +233,9 @@ Future<void> main() async {
   );
 }
 
+/// Zorunlu güncelleme kontrolü: uygulama boyunca tek örnek.
+final _versionCheck = AppVersionCheck(baseUrl: apiBaseUrl);
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key, required this.initialRoute});
 
@@ -267,9 +272,11 @@ class MyApp extends StatelessWidget {
       // Bütün ekranlar koyu lacivert: durum çubuğu (saat, pil) her yerde
       // beyaz. Bunu yalnız oyun ve kutlama ekranları söylüyordu; sekmeler ve
       // giriş ekranları açılışta lacivert üstünde siyah, okunmaz kalıyordu.
+      // Sürüm sunucudaki en düşük sürümden eskiyse her şeyin üstünde
+      // "Yeni sürüm hazır" (23 Ara 2026; yalnız iPhone).
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
-        child: child!,
+        child: AppUpdateGate(check: _versionCheck, child: child!),
       ),
       theme: ThemeData(
         scaffoldBackgroundColor: Color(0xFFF9FBFF),

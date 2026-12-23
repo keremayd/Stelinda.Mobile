@@ -1662,4 +1662,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String leagueStreakDays(int count) {
     return '$count gün';
   }
+
+  @override
+  String get updateRequiredTitle => 'Yeni sürüm hazır';
+
+  @override
+  String get updateRequiredBody =>
+      'Stelinda\'yı kullanmaya devam etmek için uygulamanın güncellenmesi gerekiyor.';
+
+  @override
+  String get updateRequiredAction => 'Güncelle';
+
+  @override
+  String updateRequiredVersions(String installed, String required) {
+    return 'Yüklü sürüm $installed · Gerekli sürüm $required';
+  }
+
+  @override
+  String get updateRequiredStoreFailed => 'App Store açılamadı. Tekrar dene.';
 }

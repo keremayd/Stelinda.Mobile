@@ -459,6 +459,11 @@
   "profileNameNote": "Emri shfaqet në ligë ashtu siç shkruhet.",
   "profileNameSave": "Ruaj",
   "profileNameSaveFailed": "Emri nuk u ruajt. Provo përsëri.",
-  "leagueStreakDays": "{count, plural, =1{1 ditë} other{{count} ditë}}"
+  "leagueStreakDays": "{count, plural, =1{1 ditë} other{{count} ditë}}",
 
+  "updateRequiredTitle": "Versioni i ri është gati",
+  "updateRequiredBody": "Për të vazhduar me Stelinda, aplikacioni duhet përditësuar.",
+  "updateRequiredAction": "Përditëso",
+  "updateRequiredVersions": "Versioni i instaluar {installed} · I nevojshëm {required}",
+  "updateRequiredStoreFailed": "App Store nuk u hap. Provo sërish."
 }

@@ -641,6 +641,14 @@
   "profileNameSave": "Kaydet",
   "profileNameSaveFailed": "Ad kaydedilemedi. Tekrar dene.",
   "leagueStreakDays": "{count} gün",
-  "@leagueStreakDays": {"placeholders": {"count": {"type": "int"}}}
+  "@leagueStreakDays": {"placeholders": {"count": {"type": "int"}}},
 
+  "updateRequiredTitle": "Yeni sürüm hazır",
+  "@updateRequiredTitle": {"description": "Zorunlu güncelleme ekranının başlığı: yüklü sürüm sunucudaki en düşük sürümden eski."},
+  "updateRequiredBody": "Stelinda'yı kullanmaya devam etmek için uygulamanın güncellenmesi gerekiyor.",
+  "updateRequiredAction": "Güncelle",
+  "@updateRequiredAction": {"description": "Zorunlu güncelleme ekranının düğmesi; App Store'daki uygulama sayfasını açar."},
+  "updateRequiredVersions": "Yüklü sürüm {installed} · Gerekli sürüm {required}",
+  "@updateRequiredVersions": {"placeholders": {"installed": {"type": "String"}, "required": {"type": "String"}}},
+  "updateRequiredStoreFailed": "App Store açılamadı. Tekrar dene."
 }

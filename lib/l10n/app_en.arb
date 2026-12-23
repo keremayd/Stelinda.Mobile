@@ -459,6 +459,11 @@
   "profileNameNote": "Shown in the league as written.",
   "profileNameSave": "Save",
   "profileNameSaveFailed": "Couldn't save your name. Try again.",
-  "leagueStreakDays": "{count, plural, =1{1 day} other{{count} days}}"
+  "leagueStreakDays": "{count, plural, =1{1 day} other{{count} days}}",
 
+  "updateRequiredTitle": "A new version is ready",
+  "updateRequiredBody": "To keep using Stelinda, the app needs to be updated.",
+  "updateRequiredAction": "Update",
+  "updateRequiredVersions": "Installed {installed} · Required {required}",
+  "updateRequiredStoreFailed": "Couldn't open the App Store. Try again."
 }
