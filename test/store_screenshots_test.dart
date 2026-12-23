@@ -25,6 +25,7 @@ import 'package:stelinda/services/GameFeedbackService.dart';
 import 'package:stelinda/services/KartyService.dart';
 import 'package:stelinda/services/PronunciationService.dart';
 import 'package:stelinda/services/UserService.dart';
+import 'package:stelinda/services/cached_signed_image.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/screens/karty_path_screen.dart';
 import 'package:stelinda/ui/screens/karty_quiz_screen.dart';
@@ -55,6 +56,22 @@ import 'helpers/silent_game_feedback.dart';
 final _out = Platform.environment['STORE_SHOTS_DIR'];
 final _cards = Platform.environment['STORE_CARDS_DIR'];
 final _lang = Platform.environment['STORE_LANG'] ?? 'tr';
+
+/// Lig satırlarının avatarları (1.2.0'dan beri profil resmi yalnız avatar):
+/// `STORE_AVATAR_DIR=<Stelinda-Avatarlar/yayin>`. Verilmezse baş harfler.
+final _avatars = Platform.environment['STORE_AVATAR_DIR'];
+
+String _avatarUrl(String file) => 'https://avatars.test/avatars/v1/$file.webp';
+
+/// Ligdeki altı satırın avatarları; liderde Premium'a özel kaplan.
+const _leagueAvatars = [
+  'P1-tiger',
+  '05-loewe',
+  '01-fuchs',
+  '10-katze',
+  '04-baer',
+  '02-eule'
+];
 final _english = _lang.startsWith('en');
 final _text = lookupAppLocalizations(Locale(_english ? 'en' : 'tr'));
 
@@ -90,6 +107,16 @@ class _CardFile implements File {
   Uint8List readAsBytesSync() => _bytes;
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _NotModified implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(RequestOptions options,
+          Stream<Uint8List>? requestStream, Future? cancelFuture) async =>
+      ResponseBody.fromBytes(const [], 304);
+
+  @override
+  void close({bool force = false}) {}
 }
 
 final class _CardFiles extends IOOverrides {
@@ -654,6 +681,9 @@ class _LeagueUsers extends UserService {
             displayName: name,
             points: points,
             isCurrentUser: me,
+            profilePhotoUrl: _avatars == null
+                ? null
+                : _avatarUrl(_leagueAvatars[rank - 1]),
             streakDays: streak);
     final data = ScoreWithLivesResponse(
       score: 0,
@@ -830,6 +860,36 @@ void main() {
 
   testWidgets('mağaza görüntüleri', (tester) async {
     Directory(_out!).createSync(recursive: true);
+    if (_avatars != null) {
+      // Avatarlar imzalı adres önbelleğinden okunur; dosyalar önbelleğe
+      // konur, oturumdaki tek ETag sorusuna "değişmedi" denir.
+      SignedImageCache.resetSession();
+      SignedImageCache.http = Dio()..httpClientAdapter = _NotModified();
+      final temp = await tester.runAsync(() async {
+        final dir = await Directory.systemTemp.createTemp('magaza');
+        final cache = Directory('${dir.path}/signed_images')..createSync();
+        for (final file in _leagueAvatars) {
+          final key = SignedImageCache.objectKeyOf(_avatarUrl(file))
+              .replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+          File('${cache.path}/$key').writeAsBytesSync(
+              File('$_avatars/$file.webp').readAsBytesSync());
+        }
+        return dir;
+      });
+      SignedImageCache.directory = temp!;
+      addTearDown(() => temp.deleteSync(recursive: true));
+      // Avatarlar ekran çizilmeden belleğe: ekrandaki resim yüklemeye
+      // başladıktan sonra önden yükleme sahte zamanda bekleyip kilitleniyor
+      // (lig görüntüsünde takıldı, 23 Ara 2026).
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.runAsync(() async {
+        final context = tester.element(find.byType(SizedBox));
+        for (final file in _leagueAvatars) {
+          await precacheImage(CachedSignedImage(_avatarUrl(file)), context);
+        }
+        await SignedImageCache.whenRefreshed();
+      });
+    }
     await shoot(tester, '1-tanitim', _heroSlide());
     await shoot(
       tester,
