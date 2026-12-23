@@ -24,13 +24,15 @@ class _Settings {
   final vibration = ValueNotifier(true);
   final chosen = <SettingsAction>[];
 
-  SettingsSheetPanel panel({String? version}) => SettingsSheetPanel(
+  SettingsSheetPanel panel({String? version, bool premium = true}) =>
+      SettingsSheetPanel(
         soundMuted: muted,
         onSoundMuted: (value) => muted.value = value,
         vibrationOn: vibration,
         onVibration: (value) => vibration.value = value,
         onSelected: chosen.add,
         version: version,
+        premium: premium,
       );
 }
 
@@ -65,7 +67,10 @@ void main() {
         await tester.tap(find.text(label));
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(settings.chosen, SettingsAction.values);
+      final premiumActions = SettingsAction.values
+          .where((action) => action != SettingsAction.goPremium)
+          .toList();
+      expect(settings.chosen, premiumActions);
 
       // Anahtarlar pencereyi kapatmaz; ses "sessiz" diye tutulur.
       await tester.tap(find.text('Ses'));
@@ -73,10 +78,32 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       expect(settings.muted.value, isTrue);
       expect(settings.vibration.value, isFalse);
-      expect(settings.chosen, hasLength(SettingsAction.values.length));
+      expect(settings.chosen, hasLength(premiumActions.length));
       expect(tester.takeException(), isNull);
     });
   }
+
+  // Abonelik satırı (23 Ara 2026): üye olmayanda mağazanın boş abonelik
+  // sayfası yerine planların ekranı açılır.
+  testWidgets("Premium üye değilse satır Premium'a geç olur", (tester) async {
+    tester.view.physicalSize = const Size(402, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final settings = _Settings();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        backgroundColor: const Color(0xFF041227),
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: settings.panel(premium: false),
+        ),
+      ),
+    ));
+    expect(find.text('Aboneliği yönet'), findsNothing);
+    await tester.tap(find.text("Premium'a geç"));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(settings.chosen, [SettingsAction.goPremium]);
+  });
 
   testWidgets('Silme onayı: başarıda true döner, hatada açık kalır',
       (tester) async {
@@ -114,7 +141,8 @@ void main() {
     await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(
-      find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
+      find.text(
+          'Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
       findsOneWidget,
     );
     expect(result, isNull);
@@ -122,7 +150,8 @@ void main() {
     // Apple ile bağlı hesapta Apple penceresi kapatıldı.
     await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Apple onayı alınamadı, hesap silinmedi.'), findsOneWidget);
+    expect(
+        find.text('Apple onayı alınamadı, hesap silinmedi.'), findsOneWidget);
     expect(result, isNull);
 
     await tester.tap(find.text('Hesabımı sil'));
@@ -149,8 +178,9 @@ void main() {
             onPressed: () async => result = await confirmAccountDeletion(
               context,
               delete: () => pending.isEmpty
-                  ? (pending..add(Future.delayed(const Duration(seconds: 1),
-                          () => AccountDeletionResult.failed)))
+                  ? (pending
+                        ..add(Future.delayed(const Duration(seconds: 1),
+                            () => AccountDeletionResult.failed)))
                       .first
                   : Future.value(AccountDeletionResult.failed),
             ),
@@ -236,7 +266,8 @@ void main() {
     final backdrop = _backdrop == null
         ? null
         : MemoryImage(File(_backdrop!).readAsBytesSync());
-    final privacy = File('assets/legal/gizlilik_politikasi.md').readAsStringSync();
+    final privacy =
+        File('assets/legal/gizlilik_politikasi.md').readAsStringSync();
 
     Widget phone(Widget overlay, {bool backdropBehind = true}) =>
         SizedBox.fromSize(

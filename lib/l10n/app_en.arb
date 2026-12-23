@@ -311,6 +311,7 @@
   "settingsSound": "Sound",
   "settingsVibration": "Vibration",
   "settingsManageSubscription": "Manage subscription",
+  "settingsGoPremium": "Get Premium",
   "settingsRateApp": "Rate the app",
   "settingsRateOpenFailed": "Couldn't open the App Store. Try again.",
   "settingsSignOut": "Sign out",

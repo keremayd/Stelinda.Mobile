@@ -1130,6 +1130,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsManageSubscription => 'Aboneliği yönet';
 
   @override
+  String get settingsGoPremium => 'Premium\'a geç';
+
+  @override
   String get settingsRateApp => 'Uygulamayı değerlendir';
 
   @override

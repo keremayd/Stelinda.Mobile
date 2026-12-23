@@ -1960,11 +1960,17 @@ abstract class AppLocalizations {
   /// **'Titreşim'**
   String get settingsVibration;
 
-  /// No description provided for @settingsManageSubscription.
+  /// Ayarlarda premium üyenin satırı; mağazanın abonelik sayfasını açar.
   ///
   /// In tr, this message translates to:
   /// **'Aboneliği yönet'**
   String get settingsManageSubscription;
+
+  /// Ayarlarda premium üye olmayanın satırı (Aboneliği yönet'in yerinde); planların ekranını açar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium\'a geç'**
+  String get settingsGoPremium;
 
   /// No description provided for @settingsRateApp.
   ///

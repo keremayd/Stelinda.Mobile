@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:stelinda/l10n/l10n.dart';
+import 'package:stelinda/providers/ScoreWithLivesProvider.dart';
 import 'package:stelinda/services/GameFeedbackService.dart';
 import 'package:stelinda/services/PronunciationService.dart';
 import 'package:stelinda/services/account_deletion.dart';
@@ -19,6 +20,7 @@ enum SettingsAction {
   terms,
   privacy,
   manageSubscription,
+  goPremium,
   signOut,
   deleteAccount,
 }
@@ -27,6 +29,8 @@ enum SettingsAction {
 /// Ses ve titreşim pencerede değişir; diğer seçimler pencereyi kapatır ve
 /// eylemi çağıran yürütür (çıkış ve silme sayfayı değiştiriyor).
 Future<SettingsAction?> showSettingsSheet(BuildContext context) async {
+  final premium =
+      context.read<ScoreWithLivesProvider>().scoreWithLives?.isPremium ?? false;
   final pronunciation = context.read<PronunciationService>();
   final feedback = context.read<GameFeedbackService>();
   final version = await _appVersion();
@@ -42,6 +46,7 @@ Future<SettingsAction?> showSettingsSheet(BuildContext context) async {
       vibrationOn: feedback.vibrationEnabled,
       onVibration: feedback.setVibrationEnabled,
       version: version,
+      premium: premium,
       onSelected: (action) => Navigator.of(sheetContext).pop(action),
     ),
   );
@@ -66,6 +71,7 @@ class SettingsSheetPanel extends StatelessWidget {
     required this.onVibration,
     required this.onSelected,
     this.version,
+    this.premium = false,
   });
 
   /// Oyundaki hoparlör düğmesiyle aynı ayar (`PronunciationService`).
@@ -75,6 +81,12 @@ class SettingsSheetPanel extends StatelessWidget {
   final ValueChanged<bool> onVibration;
   final ValueChanged<SettingsAction> onSelected;
   final String? version;
+
+  /// Abonelik satırı (23 Ara 2026, kullanıcı; Duolingo'daki gibi): premium
+  /// üyede "Aboneliği yönet" mağazanın abonelik sayfasını açar, üye
+  /// olmayanda "Premium'a geç" planların ekranını açar. Üye olmayana
+  /// mağazanın boş abonelik listesini göstermenin anlamı yok.
+  final bool premium;
 
   static const _bg = Color(0xFF041227);
   static const _lip = Color(0xFF0B2143);
@@ -193,9 +205,12 @@ class SettingsSheetPanel extends StatelessWidget {
                       opens: true),
                   SizedBox(height: 40 * s),
                   if (PremiumStore.entriesShown) ...[
-                    row(context.l10n.settingsManageSubscription,
-                        SettingsAction.manageSubscription,
-                        opens: true),
+                    premium
+                        ? row(context.l10n.settingsManageSubscription,
+                            SettingsAction.manageSubscription, opens: true)
+                        : row(context.l10n.settingsGoPremium,
+                            SettingsAction.goPremium,
+                            opens: true),
                     SizedBox(height: 18 * s),
                   ],
                   row(context.l10n.settingsSignOut, SettingsAction.signOut),

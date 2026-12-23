@@ -1262,6 +1262,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsManageSubscription => 'Manage subscription';
 
   @override
+  String get settingsGoPremium => 'Get Premium';
+
+  @override
   String get settingsRateApp => 'Rate the app';
 
   @override

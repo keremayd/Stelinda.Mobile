@@ -15,6 +15,7 @@ import 'package:stelinda/services/premium_store.dart';
 import 'package:stelinda/services/subscription_management.dart';
 import 'package:stelinda/ui/widgets/Buttons/auth_social_button.dart';
 import 'package:stelinda/ui/screens/legal_document_screen.dart';
+import 'package:stelinda/ui/screens/premium_screen.dart';
 import 'package:stelinda/ui/widgets/ProfilePhoto.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/display_name_sheet.dart';
@@ -198,6 +199,8 @@ class ProfileCard extends StatelessWidget {
           if (!context.mounted) return;
           AppNotifier.error(context.l10n.subscriptionOpenFailed);
         }
+      case SettingsAction.goPremium:
+        await PremiumScreen.open(context);
       case SettingsAction.signOut:
         await AuthService(Dio()).signOut(context);
       case SettingsAction.deleteAccount:

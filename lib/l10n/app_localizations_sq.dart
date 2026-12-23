@@ -1176,6 +1176,9 @@ class AppLocalizationsSq extends AppLocalizations {
   String get settingsManageSubscription => 'Menaxho abonimin';
 
   @override
+  String get settingsGoPremium => 'Kalo në Premium';
+
+  @override
   String get settingsRateApp => 'Vlerëso aplikacionin';
 
   @override
