@@ -29,8 +29,8 @@ class KartySessionArgs {
 
   /// Günün tekrarı (4 Ara 2026): patikanın sol yan durağından, biletsiz
   /// açılan yalnız tekrar oyunu. Deste yok; tur sunucunun tekrar payıyla
-  /// ([dailyRound]) ya da vakti gelen bitince biter. Özette PRATİK YAP
-  /// yok (bedava puan olurdu); vakti gelen kaldıysa BİR TUR DAHA.
+  /// ([dailyRound]) ya da vakti gelen bitince biter. Özette pratik turu
+  /// yok (bedava puan olurdu); vakti gelen kaldıysa "Bir tur daha".
   final bool daily;
 
   /// Günün tekrarının bir turu; sunucudaki yalnız tekrar oyununun payı
@@ -40,6 +40,12 @@ class KartySessionArgs {
   /// Pekiştirme turunun uzunluğu: bir bilet sekiz soru; ünitenin bütün
   /// pekiştirmesi tek girişte bitmez (kullanıcı, 24 Kas 2026).
   static const reinforceRound = 8;
+
+  /// Pratik turu bu kadar cevapla biter, "Pratik tamam!" açılır. Turun sonu
+  /// yokken on dakika oynayan kullanıcı "bunun sonu yok mu?" diye sordu
+  /// (12 Kas 2026); Duolingo'da da pratik belli sayıda soruyla biter. Oyun
+  /// özetindeki tur kartı da bu sayıyı yazar.
+  static const practiceRound = 10;
 
   /// Bitişi sorulacak bir işi var mı.
   bool get hasWork => deck != null || reviewCount > 0 || reinforce;

@@ -36,7 +36,7 @@ void main() {
             );
     expect(titleOpacity(), 0);
 
-    final button = find.text('ANA MENÜYE DÖN');
+    final button = find.text('Ana sayfaya dön');
     bool buttonIsBlocked() => tester
         .widgetList<IgnorePointer>(
           find.ancestor(of: button, matching: find.byType(IgnorePointer)),

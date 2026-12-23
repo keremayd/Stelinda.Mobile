@@ -117,8 +117,8 @@ void main() {
         (tester) async {
       await open(tester, _summary(dueLeft: 7));
       expect(find.text('Tekrar tamam!'), findsOneWidget);
-      expect(find.text('PRATİK YAP'), findsNothing);
-      expect(find.text('BİR TUR DAHA'), findsOneWidget);
+      expect(find.text('Pratik turu'), findsNothing);
+      expect(find.text('Bir tur daha'), findsOneWidget);
       expect(
         find.textContaining('Vakti gelen 7 kelime daha var.'),
         findsOneWidget,
@@ -129,7 +129,7 @@ void main() {
       final choice = await open(
         tester,
         _summary(dueLeft: 7),
-        tap: 'BİR TUR DAHA',
+        tap: 'Bir tur daha',
       );
       expect(choice, KartySummaryChoice.nextReviews);
     });
@@ -137,8 +137,8 @@ void main() {
     testWidgets('kalmadıysa yalnız patikaya döner', (tester) async {
       await open(tester, _summary(dueLeft: 0));
       expect(find.byKey(const Key('karty-summary-practice')), findsNothing);
-      expect(find.text('PRATİK YAP'), findsNothing);
-      expect(find.text('BİR TUR DAHA'), findsNothing);
+      expect(find.text('Pratik turu'), findsNothing);
+      expect(find.text('Bir tur daha'), findsNothing);
       expect(find.textContaining('Bugünkü tekrarlar bitti.'), findsOneWidget);
     });
   });

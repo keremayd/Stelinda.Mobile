@@ -389,7 +389,7 @@ class _ProposedTimeout extends StatelessWidget {
                         color: _accent,
                         borderRadius: BorderRadius.circular(24 * _s),
                       ),
-                      child: Text('TEKRAR DENE',
+                      child: Text('Tekrar dene',
                           style: TextStyle(
                               color: Colors.white,
                               fontFamily: 'Inter',

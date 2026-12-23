@@ -69,7 +69,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Şifreni mi unuttun?'), findsOneWidget);
     expect(find.text(SupportContact.email), findsOneWidget);
-    expect(find.text('DESTEĞE YAZ'), findsOneWidget);
+    expect(find.text('Desteğe yaz'), findsOneWidget);
 
     await tester.tap(find.text('Kapat'));
     await tester.pumpAndSettle();

@@ -798,7 +798,7 @@ class _HomePlaceholder extends StatelessWidget {
                 ),
                 SizedBox(height: 32 * scale),
                 DepthPressableButton(
-                  text: context.l10n.commonTryAgainCaps,
+                  text: context.l10n.commonTryAgain,
                   width: 420 * scale,
                   height: 96 * scale,
                   radius: 26 * scale,

@@ -53,7 +53,7 @@ class KartyAnswerActions extends StatelessWidget {
           }
           final label = isIntroducing
               ? context.l10n.commonGotIt
-              : context.l10n.commonTryAgainCaps;
+              : context.l10n.commonTryAgain;
           return Semantics(
             label: label,
             child: DepthPressableButton(

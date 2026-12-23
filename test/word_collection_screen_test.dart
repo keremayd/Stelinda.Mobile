@@ -142,7 +142,7 @@ void main() {
     expect(find.text('Kelimeler yüklenemedi. Tekrar dene.'),
         findsOneWidget);
     service.fail = false;
-    await tester.tap(find.text('TEKRAR DENE'));
+    await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
     expect(find.text('Koffer'), findsOneWidget);
   });

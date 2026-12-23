@@ -904,7 +904,7 @@ void main() {
       'abonelik-inceleme',
       _device(_premiumScreen()),
       act: () async {
-        await tester.tap(find.text('DEVAM ET'));
+        await tester.tap(find.text('Devam et'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
       },

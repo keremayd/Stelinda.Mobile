@@ -107,11 +107,11 @@ void main() {
 
     await tester.tap(find.text('aç'));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('HESABIMI SİL'));
+    await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Hesap silinemedi. Tekrar dene.'), findsOneWidget);
 
-    await tester.tap(find.text('HESABIMI SİL'));
+    await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(
       find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
@@ -120,12 +120,12 @@ void main() {
     expect(result, isNull);
 
     // Apple ile bağlı hesapta Apple penceresi kapatıldı.
-    await tester.tap(find.text('HESABIMI SİL'));
+    await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Apple onayı alınamadı, hesap silinmedi.'), findsOneWidget);
     expect(result, isNull);
 
-    await tester.tap(find.text('HESABIMI SİL'));
+    await tester.tap(find.text('Hesabımı sil'));
     // İlk kare kapanış animasyonunu başlatır, ikincisi bitirir.
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -162,7 +162,7 @@ void main() {
 
     await tester.tap(find.text('aç'));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('HESABIMI SİL'));
+    await tester.tap(find.text('Hesabımı sil'));
     await tester.pump(const Duration(milliseconds: 50));
     await tester.tap(find.text('Vazgeç'), warnIfMissed: false);
     await tester.pump(const Duration(milliseconds: 50));

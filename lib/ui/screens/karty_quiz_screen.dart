@@ -171,13 +171,9 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
 
   /// Pekiştirme turu sürüyor: cevaplar kelimeyi pekiştirir. Tur bitip
   /// pratiğe geçilirse kapanır.
-  bool get _reinforcing =>
-      (widget.session?.reinforce ?? false) && !_practicing;
+  bool get _reinforcing => (widget.session?.reinforce ?? false) && !_practicing;
 
-  /// Pratik turu bu kadar cevapla biter, "Pratik tamam!" açılır. Turun sonu
-  /// yokken on dakika oynayan kullanıcı "bunun sonu yok mu?" diye sordu
-  /// (12 Kas 2026); Duolingo'da da pratik belli sayıda soruyla biter.
-  static const _practiceRound = 10;
+  static const _practiceRound = KartySessionArgs.practiceRound;
 
   /// Ünitenin bilinen son hâli: deste özetinden sonraki pratik turu
   /// özetinde de çubuk güncel çizilsin.
@@ -1164,7 +1160,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
           SizedBox(height: 24 * scale),
           // Alt yuvada görsel düğmeleri durduğu için yeniden deneme kartta.
           DepthPressableButton(
-            text: context.l10n.commonTryAgainCaps,
+            text: context.l10n.commonTryAgain,
             width: 260 * scale,
             height: 86 * scale,
             radius: 24 * scale,

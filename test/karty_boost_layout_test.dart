@@ -65,7 +65,7 @@ void main() {
       await tester.pumpWidget(const _Screen(active: true, timeout: true));
       await tester.pump(const Duration(milliseconds: 600));
       expect(find.text('×3'), findsNothing);
-      expect(find.text('TEKRAR DENE'), findsOneWidget);
+      expect(find.text('Tekrar dene'), findsOneWidget);
       expect(find.byType(KartyArticleChoices), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

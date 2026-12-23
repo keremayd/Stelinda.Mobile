@@ -287,7 +287,7 @@ class _WordCollectionScreenState extends State<WordCollectionScreen> {
           if (retry != null)
             TextButton(
               onPressed: retry,
-              child: Text(context.l10n.commonTryAgainCaps),
+              child: Text(context.l10n.commonTryAgain),
             ),
         ]),
       );

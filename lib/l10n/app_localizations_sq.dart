@@ -120,7 +120,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get ticketsQuestsDaily => 'Detyrat ditore';
 
   @override
-  String get ticketsPremiumTitle => 'BILETAT MOS MBAROFSHIN';
+  String get ticketsPremiumTitle => 'Biletat mos mbarofshin';
 
   @override
   String get ticketsPremiumBody => 'Luaj pa pritur me Premium';
@@ -165,7 +165,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get pathDailyNone => 'Sot s\'ka përsëritje';
 
   @override
-  String get stepIntroStart => 'FILLO';
+  String get stepIntroStart => 'Fillo';
 
   @override
   String get introDeckTitle => 'Pako';
@@ -228,7 +228,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get articleStepContinue => 'VAZHDO';
+  String get articleStepContinue => 'Vazhdo';
 
   @override
   String pathUnlockHint(int unit, String unitSuffix, int percent) {
@@ -316,7 +316,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Biletat janë të pakufizuara, mbrojtjet e serisë mbushen në dy çdo javë.';
 
   @override
-  String get premiumManage => 'MENAXHO ABONIMIN';
+  String get premiumManage => 'Menaxho abonimin';
 
   @override
   String get premiumActiveClose => 'Mbyll';
@@ -342,7 +342,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Lidhja për rivendosjen e fjalëkalimit do të shtohet së shpejti në aplikacion. Deri atëherë mund t\'i shkruhet mbështetjes nga adresa e email-it e regjistruar në llogari:';
 
   @override
-  String get passwordHelpWrite => 'SHKRUAJI MBËSHTETJES';
+  String get passwordHelpWrite => 'Shkruaji mbështetjes';
 
   @override
   String get passwordHelpMailSubject => 'Rivendosja e fjalëkalimit';
@@ -439,25 +439,25 @@ class AppLocalizationsSq extends AppLocalizations {
   String get pathGateLocked => 'Fundi i njësisë, përforcim';
 
   @override
-  String get actionContinue => 'VAZHDO';
+  String get actionContinue => 'Vazhdo';
 
   @override
   String get actionContinueSpoken => 'Vazhdo';
 
   @override
-  String get actionStart => 'FILLO';
+  String get actionStart => 'Fillo';
 
   @override
   String get actionStartSpoken => 'Fillo';
 
   @override
-  String get actionReview => 'PËRSËRIT';
+  String get actionReview => 'Përsërit';
 
   @override
   String get actionReviewSpoken => 'Përsërit';
 
   @override
-  String get actionPractice => 'PRAKTIKË';
+  String get actionPractice => 'Praktikë';
 
   @override
   String get actionPracticeSpoken => 'Praktiko';
@@ -695,11 +695,11 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String premiumTryFree(int days) {
-    return 'PROVO $days DITË FALAS';
+    return 'Provo $days ditë falas';
   }
 
   @override
-  String get premiumGoPremium => 'KALO NË PREMIUM';
+  String get premiumGoPremium => 'Kalo në Premium';
 
   @override
   String premiumTermsTrial(int days, String renewal) {
@@ -773,10 +773,20 @@ class AppLocalizationsSq extends AppLocalizations {
   String get summaryReviewDone => 'Përsëritja u krye!';
 
   @override
-  String get summaryOneMoreRound => 'EDHE NJË RAUND';
+  String get summaryOneMoreRound => 'Edhe një raund';
 
   @override
-  String get summaryPractice => 'PRAKTIKO';
+  String get summaryPracticeTitle => 'Raund praktike';
+
+  @override
+  String summaryRoundDetail(int count) {
+    return '$count pyetje · Pa biletë';
+  }
+
+  @override
+  String summaryReviewRoundDetail(int count) {
+    return '$count fjalë · Pa biletë';
+  }
 
   @override
   String summaryPracticedWords(int count) {
@@ -1023,7 +1033,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Çdo muaj fillon një sezon i ri. Fillon një nivel më poshtë se liga jote e fundit; për çdo muaj shtesë pa luajtur bie edhe një nivel (deri te Mërkuri).';
 
   @override
-  String get commonGotIt => 'E KUPTOVA';
+  String get commonGotIt => 'E kuptova';
 
   @override
   String get leagueInfoButton => 'Informacion për ligën dhe sezonin';
@@ -1126,9 +1136,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get wordsEmptyAll => 'Ende nuk je njohur me asnjë fjalë.';
 
   @override
-  String get commonTryAgainCaps => 'PROVO SËRISH';
-
-  @override
   String get wordStatusPracticeArticle => 'Praktiko artikullin';
 
   @override
@@ -1195,7 +1202,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Pikët, seria, fjalët e mësuara dhe renditja në ligë fshihen përgjithmonë. Ky veprim nuk mund të zhbëhet.';
 
   @override
-  String get deleteAccountConfirm => 'FSHI LLOGARINË TIME';
+  String get deleteAccountConfirm => 'Fshi llogarinë time';
 
   @override
   String get commonCancel => 'Anulo';
@@ -1357,10 +1364,10 @@ class AppLocalizationsSq extends AppLocalizations {
   String get streakFreezesLeftLabel => 'mbrojtje mbeten';
 
   @override
-  String get streakUseFreeze => 'PËRDOR MBROJTJEN';
+  String get streakUseFreeze => 'Përdor mbrojtjen';
 
   @override
-  String get streakDeclineFreeze => 'JO, LE TË RIFILLOJË SERIA';
+  String get streakDeclineFreeze => 'Jo, le të rifillojë seria';
 
   @override
   String articlePickSpoken(String article) {
@@ -1383,10 +1390,10 @@ class AppLocalizationsSq extends AppLocalizations {
       'Për momentin nuk ka karta artikujsh për të praktikuar.';
 
   @override
-  String get actionMainMenu => 'KTHEHU NË FILLIM';
+  String get actionMainMenu => 'Kthehu në fillim';
 
   @override
-  String get commonGoBackCaps => 'KTHEHU';
+  String get commonGoBack => 'Kthehu';
 
   @override
   String get articleLockedTitle => 'Busulla e Artikujve po përgatitet';
@@ -1397,7 +1404,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get actionPlayKarty => 'LUAJ KARTY';
+  String get actionPlayKarty => 'Luaj Karty';
 
   @override
   String get reviewDoneTitle => 'Revanshi u krye!';
@@ -1550,7 +1557,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get profileTotal => 'GJITHSEJ';
 
   @override
-  String get profileWordsLink => 'FJALËT E MIA  ›';
+  String get profileWordsLink => 'Fjalët e mia  ›';
 
   @override
   String get profileWordsLinkSpoken => 'Hap Fjalët e mia';
@@ -1741,7 +1748,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get profileNameNote => 'Emri shfaqet në ligë ashtu siç shkruhet.';
 
   @override
-  String get profileNameSave => 'RUAJ';
+  String get profileNameSave => 'Ruaj';
 
   @override
   String get profileNameSaveFailed => 'Emri nuk u ruajt. Provo përsëri.';

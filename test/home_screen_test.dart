@@ -542,7 +542,7 @@ void main() {
       expect(find.text('Bilet harcanmaz'), findsOneWidget);
       expect(home.openedRoute, isNull);
 
-      await tester.tap(find.text('BAŞLA'));
+      await tester.tap(find.text('Başla'));
       await _settle(tester);
       expect(home.openedRoute, '/kartyquiz');
       expect(home.user.spent, 0);
@@ -671,7 +671,7 @@ void main() {
       find.image(const AssetImage('assets/icons/ticket-one.png')),
       findsNothing,
     );
-    expect(find.text('DEVAM ET'), findsNothing);
+    expect(find.text('Devam et'), findsNothing);
   });
 
   testWidgets('etikete dokununca adım penceresi açılır, bilet gitmez',
@@ -805,7 +805,7 @@ void main() {
 
     await tester.tap(find.byType(RevengeCardMark));
     await _settle(tester);
-    await tester.tap(find.text('BAŞLA'));
+    await tester.tap(find.text('Başla'));
     await _settle(tester);
     expect(home.openedRoute, '/kartyreview');
   });

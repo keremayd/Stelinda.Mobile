@@ -120,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketsQuestsDaily => 'Daily quests';
 
   @override
-  String get ticketsPremiumTitle => 'NEVER RUN OUT';
+  String get ticketsPremiumTitle => 'Never run out';
 
   @override
   String get ticketsPremiumBody => 'Play without waiting with Premium';
@@ -171,7 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pathDailyNone => 'Nothing due today';
 
   @override
-  String get stepIntroStart => 'START';
+  String get stepIntroStart => 'Start';
 
   @override
   String get introDeckTitle => 'Deck';
@@ -234,7 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get articleStepContinue => 'CONTINUE';
+  String get articleStepContinue => 'Continue';
 
   @override
   String pathUnlockHint(int unit, String unitSuffix, int percent) {
@@ -329,7 +329,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unlimited tickets, and your streak freezes refill to two every week.';
 
   @override
-  String get premiumManage => 'MANAGE SUBSCRIPTION';
+  String get premiumManage => 'Manage subscription';
 
   @override
   String get premiumActiveClose => 'Close';
@@ -356,7 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Password reset is coming to the app soon. Until then, email support from the address on your account:';
 
   @override
-  String get passwordHelpWrite => 'EMAIL SUPPORT';
+  String get passwordHelpWrite => 'Email support';
 
   @override
   String get passwordHelpMailSubject => 'Password reset';
@@ -465,25 +465,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pathGateLocked => 'End of unit, reinforcement';
 
   @override
-  String get actionContinue => 'CONTINUE';
+  String get actionContinue => 'Continue';
 
   @override
   String get actionContinueSpoken => 'Continue';
 
   @override
-  String get actionStart => 'START';
+  String get actionStart => 'Start';
 
   @override
   String get actionStartSpoken => 'Start';
 
   @override
-  String get actionReview => 'REVIEW';
+  String get actionReview => 'Review';
 
   @override
   String get actionReviewSpoken => 'Review';
 
   @override
-  String get actionPractice => 'PRACTICE';
+  String get actionPractice => 'Practice';
 
   @override
   String get actionPracticeSpoken => 'Practice';
@@ -721,11 +721,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String premiumTryFree(int days) {
-    return 'TRY $days DAYS FREE';
+    return 'Try $days days free';
   }
 
   @override
-  String get premiumGoPremium => 'GET PREMIUM';
+  String get premiumGoPremium => 'Get Premium';
 
   @override
   String premiumTermsTrial(int days, String renewal) {
@@ -799,10 +799,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryReviewDone => 'Review done!';
 
   @override
-  String get summaryOneMoreRound => 'ONE MORE ROUND';
+  String get summaryOneMoreRound => 'One more round';
 
   @override
-  String get summaryPractice => 'PRACTICE';
+  String get summaryPracticeTitle => 'Practice round';
+
+  @override
+  String summaryRoundDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0 · No ticket needed';
+  }
+
+  @override
+  String summaryReviewRoundDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0 · No ticket needed';
+  }
 
   @override
   String summaryPracticedWords(int count) {
@@ -1078,7 +1100,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new season starts every month. You start one tier below your last league, and drop one more tier for each extra month you take off (down to Mercury).';
 
   @override
-  String get commonGotIt => 'GOT IT';
+  String get commonGotIt => 'Got it';
 
   @override
   String get leagueInfoButton => 'League and season info';
@@ -1200,9 +1222,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wordsEmptyAll => 'You haven\'t met any words yet.';
 
   @override
-  String get commonTryAgainCaps => 'TRY AGAIN';
-
-  @override
   String get wordStatusPracticeArticle => 'Practice article';
 
   @override
@@ -1271,7 +1290,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your points, streak, learned words, and league ranking will be permanently deleted. This can\'t be undone.';
 
   @override
-  String get deleteAccountConfirm => 'DELETE MY ACCOUNT';
+  String get deleteAccountConfirm => 'Delete my account';
 
   @override
   String get commonCancel => 'Cancel';
@@ -1433,10 +1452,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get streakFreezesLeftLabel => 'freezes left';
 
   @override
-  String get streakUseFreeze => 'USE FREEZE';
+  String get streakUseFreeze => 'Use freeze';
 
   @override
-  String get streakDeclineFreeze => 'NO THANKS, RESET MY STREAK';
+  String get streakDeclineFreeze => 'No thanks, reset my streak';
 
   @override
   String articlePickSpoken(String article) {
@@ -1458,10 +1477,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get articleAllDoneBody => 'No article cards left to practice for now.';
 
   @override
-  String get actionMainMenu => 'BACK TO HOME';
+  String get actionMainMenu => 'Back to home';
 
   @override
-  String get commonGoBackCaps => 'GO BACK';
+  String get commonGoBack => 'Go back';
 
   @override
   String get articleLockedTitle => 'Article Compass is getting ready';
@@ -1472,7 +1491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get actionPlayKarty => 'PLAY KARTY';
+  String get actionPlayKarty => 'Play Karty';
 
   @override
   String get reviewDoneTitle => 'Rematch complete!';
@@ -1627,7 +1646,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTotal => 'TOTAL';
 
   @override
-  String get profileWordsLink => 'MY WORDS  ›';
+  String get profileWordsLink => 'My words  ›';
 
   @override
   String get profileWordsLinkSpoken => 'Open My Words';
@@ -1823,7 +1842,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileNameNote => 'Shown in the league as written.';
 
   @override
-  String get profileNameSave => 'SAVE';
+  String get profileNameSave => 'Save';
 
   @override
   String get profileNameSaveFailed => 'Couldn\'t save your name. Try again.';

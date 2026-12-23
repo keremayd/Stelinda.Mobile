@@ -120,7 +120,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ticketsQuestsDaily => 'Günlük görevler';
 
   @override
-  String get ticketsPremiumTitle => 'BİLETİN HİÇ BİTMESİN';
+  String get ticketsPremiumTitle => 'Biletin hiç bitmesin';
 
   @override
   String get ticketsPremiumBody => 'Premium ile beklemeden oyna';
@@ -159,7 +159,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pathDailyNone => 'Bugün tekrar yok';
 
   @override
-  String get stepIntroStart => 'BAŞLA';
+  String get stepIntroStart => 'Başla';
 
   @override
   String get introDeckTitle => 'Deste';
@@ -222,7 +222,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get articleStepContinue => 'DEVAM ET';
+  String get articleStepContinue => 'Devam et';
 
   @override
   String pathUnlockHint(int unit, String unitSuffix, int percent) {
@@ -309,7 +309,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Biletlerin sınırsız, seri korumaların her hafta ikiye dolar.';
 
   @override
-  String get premiumManage => 'ABONELİĞİ YÖNET';
+  String get premiumManage => 'Aboneliği yönet';
 
   @override
   String get premiumActiveClose => 'Kapat';
@@ -335,7 +335,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şifre sıfırlama bağlantısı yakında uygulamaya eklenecek. O zamana kadar hesapta kayıtlı e-posta adresinden destek adresine yazılabilir:';
 
   @override
-  String get passwordHelpWrite => 'DESTEĞE YAZ';
+  String get passwordHelpWrite => 'Desteğe yaz';
 
   @override
   String get passwordHelpMailSubject => 'Şifre sıfırlama';
@@ -425,25 +425,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pathGateLocked => 'Ünite sonu, pekiştirme';
 
   @override
-  String get actionContinue => 'DEVAM ET';
+  String get actionContinue => 'Devam et';
 
   @override
   String get actionContinueSpoken => 'Devam et';
 
   @override
-  String get actionStart => 'BAŞLA';
+  String get actionStart => 'Başla';
 
   @override
   String get actionStartSpoken => 'Başla';
 
   @override
-  String get actionReview => 'TEKRAR ET';
+  String get actionReview => 'Tekrar et';
 
   @override
   String get actionReviewSpoken => 'Tekrar et';
 
   @override
-  String get actionPractice => 'PRATİK';
+  String get actionPractice => 'Pratik';
 
   @override
   String get actionPracticeSpoken => 'Pratik yap';
@@ -669,11 +669,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String premiumTryFree(int days) {
-    return '$days GÜN ÜCRETSİZ DENE';
+    return '$days gün ücretsiz dene';
   }
 
   @override
-  String get premiumGoPremium => 'PREMIUM\'A GEÇ';
+  String get premiumGoPremium => 'Premium\'a geç';
 
   @override
   String premiumTermsTrial(int days, String renewal) {
@@ -747,10 +747,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get summaryReviewDone => 'Tekrar tamam!';
 
   @override
-  String get summaryOneMoreRound => 'BİR TUR DAHA';
+  String get summaryOneMoreRound => 'Bir tur daha';
 
   @override
-  String get summaryPractice => 'PRATİK YAP';
+  String get summaryPracticeTitle => 'Pratik turu';
+
+  @override
+  String summaryRoundDetail(int count) {
+    return '$count soru · Bilet harcanmaz';
+  }
+
+  @override
+  String summaryReviewRoundDetail(int count) {
+    return '$count kelime · Bilet harcanmaz';
+  }
 
   @override
   String summaryPracticedWords(int count) {
@@ -978,7 +988,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her ay yeni sezon başlar. Son liginden bir kademe aşağıdan başlarsın; ara verdiğin her ek ay için bir kademe daha düşersin (en az Merkür).';
 
   @override
-  String get commonGotIt => 'ANLADIM';
+  String get commonGotIt => 'Anladım';
 
   @override
   String get leagueInfoButton => 'Lig ve sezon bilgisi';
@@ -1080,9 +1090,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wordsEmptyAll => 'Henüz bir kelimeyle tanışmadın.';
 
   @override
-  String get commonTryAgainCaps => 'TEKRAR DENE';
-
-  @override
   String get wordStatusPracticeArticle => 'Artikel çalış';
 
   @override
@@ -1149,7 +1156,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Puanın, serin, öğrendiğin kelimeler ve lig sıralaman kalıcı olarak silinir. Bu işlem geri alınamaz.';
 
   @override
-  String get deleteAccountConfirm => 'HESABIMI SİL';
+  String get deleteAccountConfirm => 'Hesabımı sil';
 
   @override
   String get commonCancel => 'Vazgeç';
@@ -1287,10 +1294,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get streakFreezesLeftLabel => 'koruma kaldı';
 
   @override
-  String get streakUseFreeze => 'KORUMAYI KULLAN';
+  String get streakUseFreeze => 'Korumayı kullan';
 
   @override
-  String get streakDeclineFreeze => 'GEREK YOK, SERİ SIFIRLANSIN';
+  String get streakDeclineFreeze => 'Gerek yok, seri sıfırlansın';
 
   @override
   String articlePickSpoken(String article) {
@@ -1313,10 +1320,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şimdilik çalışılacak artikel kartı kalmadı.';
 
   @override
-  String get actionMainMenu => 'ANA MENÜYE DÖN';
+  String get actionMainMenu => 'Ana sayfaya dön';
 
   @override
-  String get commonGoBackCaps => 'GERİ DÖN';
+  String get commonGoBack => 'Geri dön';
 
   @override
   String get articleLockedTitle => 'Artikel Pusulası hazırlanıyor';
@@ -1327,7 +1334,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get actionPlayKarty => 'KARTY OYNA';
+  String get actionPlayKarty => 'Karty oyna';
 
   @override
   String get reviewDoneTitle => 'Rövanşı tamamladın!';
@@ -1475,7 +1482,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTotal => 'TOPLAM';
 
   @override
-  String get profileWordsLink => 'KELİMELERİM  ›';
+  String get profileWordsLink => 'Kelimelerim  ›';
 
   @override
   String get profileWordsLinkSpoken => 'Kelimelerim ekranını aç';
@@ -1646,7 +1653,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileNameNote => 'Ad, ligde yazıldığı şekliyle görünür.';
 
   @override
-  String get profileNameSave => 'KAYDET';
+  String get profileNameSave => 'Kaydet';
 
   @override
   String get profileNameSaveFailed => 'Ad kaydedilemedi. Tekrar dene.';

@@ -85,10 +85,10 @@ void main() {
 
     await tester.enterText(
         find.byKey(const ValueKey('display-name-field')), '  Deniz   Su ');
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     expect(saved, ['Deniz Su']);
-    expect(find.text('KAYDET'), findsNothing, reason: 'pencere kapandı');
+    expect(find.text('Kaydet'), findsNothing, reason: 'pencere kapandı');
   });
 
   testWidgets('kurala uymayan ad gönderilmez, uyarı notun yerine çıkar',
@@ -96,7 +96,7 @@ void main() {
     final saved = await openSheet(tester);
     await tester.enterText(
         find.byKey(const ValueKey('display-name-field')), 'D');
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pump();
     expect(saved, isEmpty);
     expect(find.text('Adın en az 2 karakter olmalı.'), findsOneWidget);
@@ -111,10 +111,10 @@ void main() {
 
   testWidgets('ad değişmediyse istek gitmez, pencere kapanır', (tester) async {
     final saved = await openSheet(tester);
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     expect(saved, isEmpty);
-    expect(find.text('KAYDET'), findsNothing);
+    expect(find.text('Kaydet'), findsNothing);
   });
 
   testWidgets('sunucu reddederse ya da ulaşılamazsa pencere açık kalır',
@@ -124,17 +124,17 @@ void main() {
     final field = find.byKey(const ValueKey('display-name-field'));
 
     await tester.enterText(field, 'Mert');
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     expect(find.text('Adında yalnız harf, rakam ve boşluk olabilir.'),
         findsOneWidget);
 
     failure = DioError(requestOptions: RequestOptions(path: 'x'));
     await tester.enterText(field, 'Mert K');
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     expect(find.text('Ad kaydedilemedi. Tekrar dene.'), findsOneWidget);
-    expect(find.text('KAYDET'), findsOneWidget);
+    expect(find.text('Kaydet'), findsOneWidget);
   });
 
   testWidgets('profildeki kalem pencereyi açar; kaydedilen ad kartta görünür',
@@ -178,14 +178,14 @@ void main() {
 
     await tester.enterText(
         find.byKey(const ValueKey('display-name-field')), 'Deniz');
-    await tester.tap(find.text('KAYDET'));
+    await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
 
     expect(users.updates, ['Deniz']);
     expect(userProvider.user!.displayName, 'Deniz');
     expect(userProvider.user!.lastName, '', reason: 'soyad tutulmaz');
     expect(find.text('Deniz'), findsOneWidget);
-    expect(find.text('KAYDET'), findsNothing);
+    expect(find.text('Kaydet'), findsNothing);
   });
 
   testWidgets('ligde yalnız süren seri adın altında yazar', (tester) async {

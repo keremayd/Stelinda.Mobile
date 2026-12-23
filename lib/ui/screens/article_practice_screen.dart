@@ -808,9 +808,9 @@ class _ErrorState extends StatelessWidget {
           Icon(Icons.cloud_off_rounded, color: Colors.white, size: 100 * scale),
           SizedBox(height: 24 * scale),
           TextButton(
-              onPressed: onRetry, child: Text(context.l10n.commonTryAgainCaps)),
+              onPressed: onRetry, child: Text(context.l10n.commonTryAgain)),
           TextButton(
-              onPressed: onClose, child: Text(context.l10n.commonGoBackCaps)),
+              onPressed: onClose, child: Text(context.l10n.commonGoBack)),
         ],
       ),
     );

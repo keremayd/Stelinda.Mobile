@@ -142,7 +142,7 @@ void main() {
     expect(find.text('Nebula Ligi'), findsNWidgets(2));
     expect(find.text('Kosmoz için 80 puan · 1 puan kaldı'), findsOneWidget);
     expect(find.text('Ekim 2026 sezonu'), findsOneWidget);
-    await tester.tap(find.text('ANLADIM'));
+    await tester.tap(find.text('Anladım'));
     await tester.pumpAndSettle();
     expect(find.text('Nebula Ligi'), findsOneWidget);
   });

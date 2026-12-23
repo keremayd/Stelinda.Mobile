@@ -178,13 +178,13 @@ void main() {
     await tester.pump(const Duration(seconds: 8));
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Süre doldu'), findsOneWidget);
-    expect(find.text('TEKRAR DENE'), findsOneWidget);
+    expect(find.text('Tekrar dene'), findsOneWidget);
     expect(tester.getRect(find.byType(SwipableCard)), cardRect);
     expect(tester.widget<SwipableCard>(find.byType(SwipableCard)).layout!.size,
         cardSize);
     expect(tester.getRect(find.byType(KartyAnswerActions)), actionsRect);
     expect(find.byType(KartyArticleChoices), findsNothing);
-    await tester.tap(find.text('TEKRAR DENE'));
+    await tester.tap(find.text('Tekrar dene'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.byType(KartyArticleChoices), findsOneWidget);
@@ -203,7 +203,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(find.text('Süre doldu'), findsNothing);
-    expect(find.text('TEKRAR DENE'), findsNothing);
+    expect(find.text('Tekrar dene'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpWidget(const SizedBox.shrink());
@@ -212,17 +212,17 @@ void main() {
   testWidgets('Tanışmada yalnız Anladım vardır ve menüye erişilebilir',
       (tester) async {
     await _mountQuiz(tester, mode: KartyCardMode.introduce);
-    expect(find.text('ANLADIM'), findsOneWidget);
+    expect(find.text('Anladım'), findsOneWidget);
     expect(find.text('Yeni kelime'), findsOneWidget);
     expect(find.byType(KartyTimeBar), findsNothing);
     expect(find.byType(KartyArticleChoices), findsNothing);
     await tester.tap(find.bySemanticsLabel('Oyunu duraklat'));
     await tester.pump();
     expect(find.text('Oyundan çık'), findsOneWidget);
-    await tester.tap(find.text('DEVAM ET'));
+    await tester.tap(find.text('Devam et'));
     await tester.pump();
     expect(find.byType(KartyPauseOverlay), findsNothing);
-    expect(find.text('ANLADIM'), findsOneWidget);
+    expect(find.text('Anladım'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });

@@ -5,10 +5,10 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:stelinda/models/karty_path.dart';
+import 'package:stelinda/models/karty_session.dart';
 import 'package:stelinda/models/karty_session_summary.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
-import 'package:stelinda/ui/widgets/Buttons/secondary_action_button.dart';
 import 'package:stelinda/ui/widgets/app_shape_style.dart';
 import 'package:stelinda/ui/widgets/karty_unit_header.dart';
 import 'package:stelinda/ui/widgets/karty_unit_marks.dart';
@@ -29,9 +29,10 @@ enum KartySummaryChoice { path, practice, nextReviews }
 /// miktarda artar. Kelimeler patika penceresinde yarının silüetleriydi;
 /// burada aynı karolarda renge dönerek açılır.
 ///
-/// Giriş ~2.2 sn; ekrana dokunmak son hâle atlatır. DEVAM ET patikaya
-/// döner, PRATİK YAP aynı oturumu yeni bilet istemeden on soruluk bir
-/// pratik turuyla sürdürür; tur bitince "Pratik tamam!" ve BİR TUR DAHA.
+/// Giriş ~2.2 sn; ekrana dokunmak son hâle atlatır. "Ana sayfaya dön"
+/// patikaya döner; üstündeki tur kartı ("Pratik turu") aynı oturumu yeni
+/// bilet istemeden on soruluk bir pratik turuyla sürdürür; tur bitince
+/// "Pratik tamam!" ve "Bir tur daha".
 class KartySessionSummaryScreen extends StatefulWidget {
   const KartySessionSummaryScreen({super.key, required this.summary});
 
@@ -253,12 +254,47 @@ class KartySessionSummaryScene extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 20 * s),
+                    // Tur kartı ana düğmenin üstünde ve başka biçimde (23 Ara
+                    // 2026, kullanıcı: "DEVAM ET" ile "PRATİK YAP" birbirine
+                    // benziyordu). Kart ne olduğunu söyler, yeşil düğme
+                    // gideceği yeri. Pekiştirmenin yeni turu yeni bilet
+                    // ister: patikadaki kapıdan açılır, buradan bedelsiz
+                    // sürmez. Günün tekrarında pratik yok (biletsiz turdan
+                    // sınırsız puan olurdu); vakti gelen kaldıysa yeni bir
+                    // tekrar turu.
+                    if (!summary.reinforce &&
+                        (!summary.daily || summary.dueLeft > 0)) ...[
+                      _Rise(
+                        progress: _phase(t, 0.82, 0.94, Curves.easeOutCubic),
+                        distance: 40 * s,
+                        child: _RoundOffer(
+                          key: const Key('karty-summary-practice'),
+                          title: summary.practice || summary.daily
+                              ? context.l10n.summaryOneMoreRound
+                              : context.l10n.summaryPracticeTitle,
+                          detail: summary.daily
+                              ? context.l10n.summaryReviewRoundDetail(
+                                  math.min(
+                                    summary.dueLeft,
+                                    KartySessionArgs.dailyRound,
+                                  ),
+                                )
+                              : context.l10n.summaryRoundDetail(
+                                  KartySessionArgs.practiceRound,
+                                ),
+                          scale: s,
+                          enabled: ready,
+                          onPressed: onPractice ?? () {},
+                        ),
+                      ),
+                      SizedBox(height: 18 * s),
+                    ],
                     _Rise(
-                      progress: _phase(t, 0.82, 0.94, Curves.easeOutCubic),
+                      progress: _phase(t, 0.85, 0.96, Curves.easeOutCubic),
                       distance: 40 * s,
                       child: DepthPressableButton(
                         key: const Key('karty-summary-continue'),
-                        text: context.l10n.actionContinue,
+                        text: context.l10n.actionMainMenu,
                         width: 670 * s,
                         height: 112 * s,
                         radius: 26 * s,
@@ -270,30 +306,6 @@ class KartySessionSummaryScene extends StatelessWidget {
                         onPressed: onContinue ?? () {},
                       ),
                     ),
-                    // Pekiştirmenin yeni turu yeni bilet ister: patikadaki
-                    // kapıdan açılır, buradan bedelsiz sürmez. Günün
-                    // tekrarında pratik yok (biletsiz turdan sınırsız puan
-                    // olurdu); vakti gelen kaldıysa yeni bir tekrar turu.
-                    if (!summary.reinforce &&
-                        (!summary.daily || summary.dueLeft > 0)) ...[
-                      SizedBox(height: 18 * s),
-                      _Rise(
-                        progress: _phase(t, 0.85, 0.96, Curves.easeOutCubic),
-                        distance: 40 * s,
-                        child: IgnorePointer(
-                          ignoring: !ready,
-                          child: SecondaryActionButton(
-                            key: const Key('karty-summary-practice'),
-                            text: summary.practice || summary.daily
-                                ? context.l10n.summaryOneMoreRound
-                                : context.l10n.summaryPractice,
-                            scale: s,
-                            width: 670 * s,
-                            onPressed: onPractice ?? () {},
-                          ),
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -330,7 +342,7 @@ class KartySessionSummaryScene extends StatelessWidget {
     final learned = summary.deck != null
         ? l10n.summaryMetWords(summary.newCount)
         : l10n.summaryReviewedWords(summary.reviewCount);
-    // Günün tekrarı: BİR TUR DAHA'nın neden olduğu ya da olmadığı.
+    // Günün tekrarı: "Bir tur daha"nın neden olduğu ya da olmadığı.
     if (summary.daily) {
       return summary.dueLeft > 0
           ? l10n.summaryDailyMoreLeft(learned, summary.dueLeft)
@@ -344,6 +356,92 @@ class KartySessionSummaryScene extends StatelessWidget {
   }
 }
 
+/// Özetteki tur kartı: simge, ne olduğu ("Pratik turu") ve bedeli ("10 soru ·
+/// Bilet harcanmaz"). Kartın tamamı düğmedir; ayrı bir "Başla" yazısı yok
+/// (kullanıcı: yazıya basmaya çalışılır, kart görmezden gelinir). Basıldığı
+/// dudağından belli.
+class _RoundOffer extends StatelessWidget {
+  const _RoundOffer({
+    super.key,
+    required this.title,
+    required this.detail,
+    required this.scale,
+    required this.enabled,
+    required this.onPressed,
+  });
+
+  final String title;
+  final String detail;
+  final double scale;
+  final bool enabled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = scale;
+    return Semantics(
+      button: true,
+      label: '$title, $detail',
+      excludeSemantics: true,
+      child: IgnorePointer(
+        ignoring: !enabled,
+        child: DepthPressableButton(
+          // Yeşil düğmeyle aynı boy: eski iki düğmenin yerine sığsın, en
+          // uzun özette (iki satır + lig satırı) üstteki içerik örtülmesin.
+          width: 670 * s,
+          height: 112 * s,
+          radius: 26 * s,
+          shadowOffset: 10 * s,
+          backgroundColor: _C.raised,
+          shadowColor: _C.panel,
+          fontSize: 29 * s,
+          onPressed: onPressed,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 30 * s),
+            child: Row(
+              children: [
+                QuestIcon(questKey: 'correct_five', size: 66 * s),
+                SizedBox(width: 24 * s),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: _C.text,
+                          fontFamily: AppTypography.family,
+                          fontSize: 29 * s,
+                          fontWeight: AppTypography.label,
+                        ),
+                      ),
+                      SizedBox(height: 4 * s),
+                      Text(
+                        detail,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: _C.muted,
+                          fontFamily: AppTypography.family,
+                          fontSize: 23 * s,
+                          fontWeight: AppTypography.caption,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 abstract final class _C {
   static const bg = Color(0xFF041227);
   static const panel = Color(0xFF0B2143);
@@ -353,6 +451,7 @@ abstract final class _C {
   static const green = Color(0xFF93D334);
   static const greenDepth = Color(0xFF628C22);
   static const muted = Color(0xFF8FA0B5);
+  static const text = Color(0xFFE9EEF5);
 }
 
 double _phase(double t, double begin, double end,

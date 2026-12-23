@@ -295,7 +295,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketsPremiumTitle.
   ///
   /// In tr, this message translates to:
-  /// **'BİLETİN HİÇ BİTMESİN'**
+  /// **'Biletin hiç bitmesin'**
   String get ticketsPremiumTitle;
 
   /// No description provided for @ticketsPremiumBody.
@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// Adımın ilk oyunundan önce çıkan açıklama kartındaki düğme; oyunu açar.
   ///
   /// In tr, this message translates to:
-  /// **'BAŞLA'**
+  /// **'Başla'**
   String get stepIntroStart;
 
   /// No description provided for @introDeckTitle.
@@ -475,7 +475,7 @@ abstract class AppLocalizations {
   /// No description provided for @articleStepContinue.
   ///
   /// In tr, this message translates to:
-  /// **'DEVAM ET'**
+  /// **'Devam et'**
   String get articleStepContinue;
 
   /// Kilitli ünitenin başlığında. unitSuffix Türkçe ilgi hâli eki (1'in, 2'nin); başka dil kullanmaz.
@@ -613,7 +613,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumManage.
   ///
   /// In tr, this message translates to:
-  /// **'ABONELİĞİ YÖNET'**
+  /// **'Aboneliği yönet'**
   String get premiumManage;
 
   /// No description provided for @premiumActiveClose.
@@ -661,7 +661,7 @@ abstract class AppLocalizations {
   /// E-posta uygulamasında destek adresine taslak açan düğme.
   ///
   /// In tr, this message translates to:
-  /// **'DESTEĞE YAZ'**
+  /// **'Desteğe yaz'**
   String get passwordHelpWrite;
 
   /// Destek e-postası taslağının konusu.
@@ -811,7 +811,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionContinue.
   ///
   /// In tr, this message translates to:
-  /// **'DEVAM ET'**
+  /// **'Devam et'**
   String get actionContinue;
 
   /// No description provided for @actionContinueSpoken.
@@ -823,7 +823,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionStart.
   ///
   /// In tr, this message translates to:
-  /// **'BAŞLA'**
+  /// **'Başla'**
   String get actionStart;
 
   /// No description provided for @actionStartSpoken.
@@ -835,7 +835,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionReview.
   ///
   /// In tr, this message translates to:
-  /// **'TEKRAR ET'**
+  /// **'Tekrar et'**
   String get actionReview;
 
   /// No description provided for @actionReviewSpoken.
@@ -847,7 +847,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionPractice.
   ///
   /// In tr, this message translates to:
-  /// **'PRATİK'**
+  /// **'Pratik'**
   String get actionPractice;
 
   /// No description provided for @actionPracticeSpoken.
@@ -1225,13 +1225,13 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTryFree.
   ///
   /// In tr, this message translates to:
-  /// **'{days} GÜN ÜCRETSİZ DENE'**
+  /// **'{days} gün ücretsiz dene'**
   String premiumTryFree(int days);
 
   /// No description provided for @premiumGoPremium.
   ///
   /// In tr, this message translates to:
-  /// **'PREMIUM\'A GEÇ'**
+  /// **'Premium\'a geç'**
   String get premiumGoPremium;
 
   /// No description provided for @premiumTermsTrial.
@@ -1363,14 +1363,26 @@ abstract class AppLocalizations {
   /// No description provided for @summaryOneMoreRound.
   ///
   /// In tr, this message translates to:
-  /// **'BİR TUR DAHA'**
+  /// **'Bir tur daha'**
   String get summaryOneMoreRound;
 
-  /// No description provided for @summaryPractice.
+  /// Oyun özetinde pratik turunu açan kartın başlığı (deste ya da tekrar bitince). Kartın tamamı düğme.
   ///
   /// In tr, this message translates to:
-  /// **'PRATİK YAP'**
-  String get summaryPractice;
+  /// **'Pratik turu'**
+  String get summaryPracticeTitle;
+
+  /// Oyun özetindeki tur kartının ikinci satırı: turun soru sayısı ve bilet istemediği.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru · Bilet harcanmaz'**
+  String summaryRoundDetail(int count);
+
+  /// Günün tekrarı özetindeki yeni tur kartının ikinci satırı: turdaki kelime sayısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kelime · Bilet harcanmaz'**
+  String summaryReviewRoundDetail(int count);
 
   /// No description provided for @summaryPracticedWords.
   ///
@@ -1711,7 +1723,7 @@ abstract class AppLocalizations {
   /// No description provided for @commonGotIt.
   ///
   /// In tr, this message translates to:
-  /// **'ANLADIM'**
+  /// **'Anladım'**
   String get commonGotIt;
 
   /// No description provided for @leagueInfoButton.
@@ -1882,12 +1894,6 @@ abstract class AppLocalizations {
   /// **'Henüz bir kelimeyle tanışmadın.'**
   String get wordsEmptyAll;
 
-  /// No description provided for @commonTryAgainCaps.
-  ///
-  /// In tr, this message translates to:
-  /// **'TEKRAR DENE'**
-  String get commonTryAgainCaps;
-
   /// No description provided for @wordStatusPracticeArticle.
   ///
   /// In tr, this message translates to:
@@ -2011,7 +2017,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountConfirm.
   ///
   /// In tr, this message translates to:
-  /// **'HESABIMI SİL'**
+  /// **'Hesabımı sil'**
   String get deleteAccountConfirm;
 
   /// No description provided for @commonCancel.
@@ -2227,13 +2233,13 @@ abstract class AppLocalizations {
   /// No description provided for @streakUseFreeze.
   ///
   /// In tr, this message translates to:
-  /// **'KORUMAYI KULLAN'**
+  /// **'Korumayı kullan'**
   String get streakUseFreeze;
 
   /// No description provided for @streakDeclineFreeze.
   ///
   /// In tr, this message translates to:
-  /// **'GEREK YOK, SERİ SIFIRLANSIN'**
+  /// **'Gerek yok, seri sıfırlansın'**
   String get streakDeclineFreeze;
 
   /// No description provided for @articlePickSpoken.
@@ -2269,14 +2275,14 @@ abstract class AppLocalizations {
   /// No description provided for @actionMainMenu.
   ///
   /// In tr, this message translates to:
-  /// **'ANA MENÜYE DÖN'**
+  /// **'Ana sayfaya dön'**
   String get actionMainMenu;
 
-  /// No description provided for @commonGoBackCaps.
+  /// No description provided for @commonGoBack.
   ///
   /// In tr, this message translates to:
-  /// **'GERİ DÖN'**
-  String get commonGoBackCaps;
+  /// **'Geri dön'**
+  String get commonGoBack;
 
   /// No description provided for @articleLockedTitle.
   ///
@@ -2293,7 +2299,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionPlayKarty.
   ///
   /// In tr, this message translates to:
-  /// **'KARTY OYNA'**
+  /// **'Karty oyna'**
   String get actionPlayKarty;
 
   /// No description provided for @reviewDoneTitle.
@@ -2557,7 +2563,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileWordsLink.
   ///
   /// In tr, this message translates to:
-  /// **'KELİMELERİM  ›'**
+  /// **'Kelimelerim  ›'**
   String get profileWordsLink;
 
   /// No description provided for @profileWordsLinkSpoken.
@@ -2839,7 +2845,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileNameSave.
   ///
   /// In tr, this message translates to:
-  /// **'KAYDET'**
+  /// **'Kaydet'**
   String get profileNameSave;
 
   /// No description provided for @profileNameSaveFailed.

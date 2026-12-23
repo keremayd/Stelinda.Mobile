@@ -332,7 +332,7 @@ void main() {
     await tester.pump();
     expect(scores.points, isEmpty);
 
-    await tester.tap(find.text('TEKRAR DENE'));
+    await tester.tap(find.text('Tekrar dene'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Süre doldu'), findsNothing);

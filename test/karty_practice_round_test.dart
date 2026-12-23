@@ -139,10 +139,10 @@ void main() {
     }
     expect(user.answers, 10);
     expect(find.text('Pratik tamam!'), findsOneWidget);
-    expect(find.text('BİR TUR DAHA'), findsOneWidget);
+    expect(find.text('Bir tur daha'), findsOneWidget);
 
     // Bir tur daha: oyun sürer, sayaç yeni turdan başlar.
-    await tester.tap(find.text('BİR TUR DAHA'));
+    await tester.tap(find.text('Bir tur daha'));
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

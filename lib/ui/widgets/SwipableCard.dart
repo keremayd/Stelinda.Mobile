@@ -608,8 +608,8 @@ class _SwipableCardState extends State<SwipableCard>
                                               // cevap" demek ve zaman
                                               // aşımı bir başarı değil.
                                               DepthPressableButton(
-                                                text: context
-                                                    .l10n.commonTryAgainCaps,
+                                                text:
+                                                    context.l10n.commonTryAgain,
                                                 width: 260 * scale,
                                                 height: 86 * scale,
                                                 radius: 24 * scale,
@@ -627,8 +627,8 @@ class _SwipableCardState extends State<SwipableCard>
                                           ],
                                         )
                                       : Image(
-                                          image: localImage(
-                                              widget.karty.kartyUrl),
+                                          image:
+                                              localImage(widget.karty.kartyUrl),
                                           // Anahtar **sabit**: bu
                                           // switcher'ın işi kart↔kart
                                           // değil, görsel ↔ "süre

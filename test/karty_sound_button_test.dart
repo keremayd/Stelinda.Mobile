@@ -110,7 +110,7 @@ void main() {
     ]))));
     final sound = tester.getRect(find.byType(KartySoundButton));
     final action = tester.getRect(find.ancestor(
-        of: find.text('ANLADIM'), matching: find.byType(DepthPressableButton)));
+        of: find.text('Anladım'), matching: find.byType(DepthPressableButton)));
     expect(sound.overlaps(action), isFalse);
     expect(sound.bottom, lessThan(700));
     expect(tester.takeException(), isNull);

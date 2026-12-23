@@ -146,7 +146,7 @@ class _LabelVariants extends StatelessWidget {
         SizedBox(
           width: 420 * scale,
           child: DepthPressableButton(
-            text: 'ANLADIM',
+            text: 'Anladım',
             width: 420 * scale,
             height: 116 * scale,
             radius: 30 * scale,

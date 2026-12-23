@@ -489,7 +489,7 @@ Finder _navItem(String label) => find.byWidgetPredicate(
 
 Finder _currentNode() => find.byWidgetPredicate((widget) =>
     widget is Semantics &&
-    (widget.properties.label?.endsWith('DEVAM ET') ?? false));
+    (widget.properties.label?.endsWith('Devam et') ?? false));
 
 /// Profil resminin köşesindeki kalem (adın yanındaki kalem değil).
 Finder _photoButton() => find.descendant(
@@ -518,11 +518,11 @@ void main() {
     film.caption('Alt menüde Premium');
     await film.tap(_navItem('Premium'));
     await film.roll(const Duration(milliseconds: 1500));
-    film.caption('DEVAM ET');
-    await film.tap(find.text('DEVAM ET'));
+    film.caption('Devam et');
+    await film.tap(find.text('Devam et'));
     await film.roll(const Duration(milliseconds: 1200));
     film.caption('Satın al');
-    await film.tap(find.text('7 GÜN ÜCRETSİZ DENE'));
+    await film.tap(find.text('7 gün ücretsiz dene'));
     film.caption('Burada App Store onay penceresi açılır (videoda yok)');
     await film.roll(_Store.appStoreSheet);
     expect(app.store.purchases, 1);
@@ -559,9 +559,9 @@ void main() {
     await film.tap(find.byKey(ValueKey('avatar-${_key('tiger')}')));
     await film.roll(const Duration(milliseconds: 1400));
     film.caption('Satın al');
-    await film.tap(find.text('DEVAM ET'));
+    await film.tap(find.text('Devam et'));
     await film.roll(const Duration(milliseconds: 900));
-    await film.tap(find.text('7 GÜN ÜCRETSİZ DENE'));
+    await film.tap(find.text('7 gün ücretsiz dene'));
     film.caption('Burada App Store onay penceresi açılır (videoda yok)');
     await film.roll(_Store.appStoreSheet);
     expect(app.store.purchases, 1);
@@ -590,11 +590,11 @@ void main() {
     await film.tap(_currentNode());
     await film.roll(const Duration(milliseconds: 1200));
     film.caption('Bilet penceresinden Premium');
-    await film.tap(find.text('BİLETİN HİÇ BİTMESİN'));
+    await film.tap(find.text('Biletin hiç bitmesin'));
     await film.roll(const Duration(milliseconds: 1400));
-    await film.tap(find.text('DEVAM ET'));
+    await film.tap(find.text('Devam et'));
     await film.roll(const Duration(milliseconds: 900));
-    await film.tap(find.text('7 GÜN ÜCRETSİZ DENE'));
+    await film.tap(find.text('7 gün ücretsiz dene'));
     film.caption('Burada App Store onay penceresi açılır (videoda yok)');
     await film.roll(_Store.appStoreSheet);
     expect(app.store.purchases, 1);

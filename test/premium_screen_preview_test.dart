@@ -56,7 +56,7 @@ void main() {
     // Tablo adımı: öğrenme içeriği iki tarafta da var, fiyat henüz yok.
     expect(find.text('Tüm öğrenme içeriği'), findsOneWidget);
     expect(find.textContaining('899,99'), findsNothing);
-    await tester.tap(find.text('DEVAM ET'));
+    await tester.tap(find.text('Devam et'));
     await _settle(tester);
 
     expect(find.text('Tüm öğrenme içeriği'), findsNothing);
@@ -64,7 +64,7 @@ void main() {
         findsOneWidget);
     expect(
         find.textContaining('ardından yıllık 899,99\u00A0TL'), findsOneWidget);
-    await tester.tap(find.text('7 GÜN ÜCRETSİZ DENE'));
+    await tester.tap(find.text('7 gün ücretsiz dene'));
     await tester.pump(const Duration(milliseconds: 100));
 
     await tester.ensureVisible(find.text('Aylık'));
@@ -72,7 +72,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(
         find.textContaining('ardından aylık 149,99\u00A0TL'), findsOneWidget);
-    await tester.tap(find.text('7 GÜN ÜCRETSİZ DENE'));
+    await tester.tap(find.text('7 gün ücretsiz dene'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(bought, [PremiumPlan.yearly, PremiumPlan.monthly]);
 
@@ -87,10 +87,10 @@ void main() {
     // Sistem geri hareketi rotayı kapatmaz, tabloya döner.
     await tester.binding.handlePopRoute();
     await _settle(tester);
-    expect(find.text('DEVAM ET'), findsOneWidget);
+    expect(find.text('Devam et'), findsOneWidget);
 
     // Ekrandaki geri düğmesi de aynı yere döner.
-    await tester.tap(find.text('DEVAM ET'));
+    await tester.tap(find.text('Devam et'));
     await _settle(tester);
     await tester.tap(find.bySemanticsLabel('Geri'));
     await _settle(tester);
