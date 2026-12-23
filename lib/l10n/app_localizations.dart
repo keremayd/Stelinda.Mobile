@@ -520,12 +520,6 @@ abstract class AppLocalizations {
   /// **'Uygunsuz ad'**
   String get leagueReportReasonName;
 
-  /// No description provided for @leagueReportReasonPhoto.
-  ///
-  /// In tr, this message translates to:
-  /// **'Uygunsuz fotoğraf'**
-  String get leagueReportReasonPhoto;
-
   /// No description provided for @leagueReportReasonOther.
   ///
   /// In tr, this message translates to:
@@ -567,6 +561,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{name} için seçenekler'**
   String leagueMemberOptions(String name);
+
+  /// Ligde başka birinin penceresi: sıralamadaki yeri ve bu sezonki lig puanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rank}. sıra · {points} puan'**
+  String leagueMemberStanding(int rank, int points);
 
   /// Premium ürünleri App Store'dan alınamayınca.
   ///

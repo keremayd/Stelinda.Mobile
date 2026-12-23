@@ -203,7 +203,7 @@ class _LeagueScreenState extends State<LeagueScreen>
   /// Sıralamada başka birine dokununca: bildir ya da engelle (App Store 1.2).
   Future<void> _openMember(LeagueLeaderboardEntry entry) async {
     final action = await _openPopup(
-        () => showLeagueMemberSheet(context, name: entry.displayName));
+        () => showLeagueMemberSheet(context, entry: entry));
     if (action == null || !mounted) return;
     final users = context.read<UserService>();
     final l10n = context.l10n;
@@ -1155,10 +1155,15 @@ class _RowAvatar extends StatelessWidget {
     return parts.map((part) => part[0].toUpperCase()).join();
   }
 
+  /// Satırın yüzü ~120 birim; resim satırı uzatmadan büyük dursun
+  /// (23 Ara 2026, kullanıcı: "premium profil fotoğrafının anlamı kalmıyor,
+  /// ligde fotoğraflar küçük"). Önceden 84.
+  static const double side = 104;
+
   @override
   Widget build(BuildContext context) {
-    final size = 84 * scale;
-    final radius = 20 * scale;
+    final size = side * scale;
+    final radius = side * 20 / 84 * scale;
 
     // Kendi satırında fotoğraf, ana ekrandaki gibi provider üzerinden gelir.
     // Fotoğraf yoksa öbür satırlardaki gibi baş harfler: varsayılan profil
@@ -1176,40 +1181,40 @@ class _RowAvatar extends StatelessWidget {
     }
 
     final photoUrl = entry.profilePhotoUrl;
+    final hasPhoto = photoUrl != null && photoUrl.isNotEmpty;
+    final initials = Text(
+      _initials(entry.displayName),
+      style: TextStyle(
+        color: const Color(0xFF35424E),
+        fontSize: 28 * scale,
+        fontWeight: AppTypography.label,
+        fontFamily: AppTypography.family,
+      ),
+    );
 
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: const Color(0xFFE3EAF1),
+        // Avatarın zemini saydam (22 Ara 2026): satırın lacivertinde durur.
+        // Baş harfler (resmi olmayan eski sunucu yanıtı) açık zeminde kalır.
+        color: hasPhoto ? const Color(0xFF0B2143) : const Color(0xFFE3EAF1),
         borderRadius: BorderRadius.circular(radius),
       ),
       clipBehavior: Clip.antiAlias,
       alignment: Alignment.center,
-      child: photoUrl == null || photoUrl.isEmpty
-          ? Text(
-              _initials(entry.displayName),
-              style: TextStyle(
-                color: const Color(0xFF35424E),
-                fontSize: 28 * scale,
-                fontWeight: AppTypography.label,
-                fontFamily: AppTypography.family,
-              ),
-            )
+      child: !hasPhoto
+          ? initials
           // İmzalı S3 adresi her yanıtta değişiyor; `Image.network` adresi
           // anahtar aldığı için her tazelemede fotoğrafı silip yeniden
           // indiriyordu. Önbellek anahtarı imzasız nesne adı (§4.4).
           : Image(
               image: CachedSignedImage(photoUrl),
               fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Text(
-                _initials(entry.displayName),
-                style: TextStyle(
-                  color: const Color(0xFF35424E),
-                  fontSize: 28 * scale,
-                  fontWeight: AppTypography.label,
-                  fontFamily: AppTypography.family,
-                ),
+              errorBuilder: (context, error, stackTrace) => Container(
+                color: const Color(0xFFE3EAF1),
+                alignment: Alignment.center,
+                child: initials,
               ),
             ),
     );

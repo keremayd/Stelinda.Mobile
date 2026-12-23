@@ -256,9 +256,6 @@ class AppLocalizationsSq extends AppLocalizations {
   String get leagueReportReasonName => 'Emër i papërshtatshëm';
 
   @override
-  String get leagueReportReasonPhoto => 'Foto e papërshtatshme';
-
-  @override
   String get leagueReportReasonOther => 'Arsye tjetër';
 
   @override
@@ -285,6 +282,11 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String leagueMemberOptions(String name) {
     return 'Opsione për $name';
+  }
+
+  @override
+  String leagueMemberStanding(int rank, int points) {
+    return 'Vendi $rank · $points pikë';
   }
 
   @override

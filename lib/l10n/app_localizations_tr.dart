@@ -250,9 +250,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get leagueReportReasonName => 'Uygunsuz ad';
 
   @override
-  String get leagueReportReasonPhoto => 'Uygunsuz fotoğraf';
-
-  @override
   String get leagueReportReasonOther => 'Başka bir sebep';
 
   @override
@@ -278,6 +275,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String leagueMemberOptions(String name) {
     return '$name için seçenekler';
+  }
+
+  @override
+  String leagueMemberStanding(int rank, int points) {
+    return '$rank. sıra · $points puan';
   }
 
   @override

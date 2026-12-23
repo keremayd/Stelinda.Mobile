@@ -262,9 +262,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leagueReportReasonName => 'Inappropriate name';
 
   @override
-  String get leagueReportReasonPhoto => 'Inappropriate photo';
-
-  @override
   String get leagueReportReasonOther => 'Something else';
 
   @override
@@ -291,6 +288,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String leagueMemberOptions(String name) {
     return 'Options for $name';
+  }
+
+  @override
+  String leagueMemberStanding(int rank, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return 'Rank $rank · $_temp0';
   }
 
   @override
