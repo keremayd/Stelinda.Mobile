@@ -625,4 +625,5 @@
   "profileNameSaveFailed": "Ad kaydedilemedi. Tekrar dene.",
   "leagueStreakDays": "{count} gün",
   "@leagueStreakDays": {"placeholders": {"count": {"type": "int"}}}
+
 }

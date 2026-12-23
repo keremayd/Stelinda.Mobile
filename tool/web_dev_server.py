@@ -10,6 +10,11 @@ Kullanım (Stelinda.Mobile klasöründen, API 5214'te açıkken):
     /__reload       -> hot reload
     /__restart      -> hot restart
 Telefonda hiçbir şey değişmez: aracı yalnız web derlemesine dart-define ile verilir.
+
+Ek argümanlar `flutter run`'a geçer. Hata ayıklama betiği (dwds client.js)
+tarayıcıda çöküp uygulama açılmazsa (16 Ara 2026, "_JsonMap is not a subtype
+of List") `--release` ile açılır; o zaman reload/restart çalışmaz:
+    python -X utf8 tool/web_dev_server.py --release
 """
 
 import json
@@ -43,7 +48,8 @@ class Flutter:
             [exe, "run", "-d", "web-server", "--web-port", str(APP_PORT),
              "--web-hostname", "localhost", "--machine",
              f"--dart-define=API_BASE_URL=http://localhost:{PROXY_PORT}/api/",
-             f"--dart-define=WEB_MEDIA_PROXY=http://localhost:{PROXY_PORT}/media?u="],
+             f"--dart-define=WEB_MEDIA_PROXY=http://localhost:{PROXY_PORT}/media?u=",
+             *sys.argv[1:]],
             cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         self.app_id = None

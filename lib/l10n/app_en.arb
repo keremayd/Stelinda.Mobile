@@ -453,4 +453,5 @@
   "profileNameSave": "SAVE",
   "profileNameSaveFailed": "Couldn't save your name. Try again.",
   "leagueStreakDays": "{count, plural, =1{1 day} other{{count} days}}"
+
 }

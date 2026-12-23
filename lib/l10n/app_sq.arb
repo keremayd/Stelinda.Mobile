@@ -453,4 +453,5 @@
   "profileNameSave": "RUAJ",
   "profileNameSaveFailed": "Emri nuk u ruajt. Provo përsëri.",
   "leagueStreakDays": "{count, plural, =1{1 ditë} other{{count} ditë}}"
+
 }
