@@ -17,6 +17,10 @@ class Karty {
   /// Telaffuz sesinin adresi. Ses üretilmemişse `null` — buton gizlenir.
   final String? audioUrl;
 
+  /// Kelimenin ana dildeki karşılığı; tanışma kartının arka yüzünde yazar.
+  /// Girilmemişse `null`: kart dönmez.
+  final String? meaning;
+
   /// Kartın nasıl sunulacağı — kararı sunucu veriyor
   /// (`KartyPresentationPolicy`), istemci yalnız uyguluyor.
   ///
@@ -34,6 +38,7 @@ class Karty {
     required this.correctText,
     required this.article,
     this.audioUrl,
+    this.meaning,
     this.mode = KartyCardMode.pickArticle,
     this.stage = KartyCardStage.practice,
     this.options = const [],

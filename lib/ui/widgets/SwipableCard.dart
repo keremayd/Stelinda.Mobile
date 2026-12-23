@@ -3,6 +3,7 @@ import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/app_shape_style.dart';
 import 'package:stelinda/ui/widgets/karty_card_material.dart';
 import 'package:stelinda/ui/widgets/surface_gloss.dart';
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show ValueListenable;
@@ -10,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:stelinda/models/Karty.dart';
 import 'package:stelinda/services/web_media.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
+import 'package:stelinda/ui/widgets/Buttons/press_haptic.dart';
+import 'package:stelinda/ui/widgets/karty_flip_card.dart';
 import 'package:stelinda/ui/widgets/hourglass_mark.dart';
 import 'package:stelinda/ui/widgets/karty_play_surface.dart';
 import 'package:stelinda/ui/widgets/karty_answer_feedback_effect.dart';
@@ -27,6 +30,11 @@ class SwipableCard extends StatefulWidget {
 
   /// Kelime satırının yerine geçen başlık (artikel boşluğu, harf yuvaları).
   final Widget? title;
+
+  /// Tanışma kartında kelimenin ana dildeki karşılığı. Verilirse kart
+  /// dokununca döner, arkasında yazar (`karty_flip_card.dart`); `null` ise
+  /// kart dönmez.
+  final String? meaning;
   final bool showRestartState;
   final bool isAdvancingDeck;
   final bool boostEnabled;
@@ -50,6 +58,7 @@ class SwipableCard extends StatefulWidget {
     this.showInlineRestartAction = true,
     this.onPronounce,
     this.title,
+    this.meaning,
     required this.showRestartState,
     required this.isAdvancingDeck,
     required this.boostEnabled,
@@ -78,11 +87,139 @@ class _SwipableCardState extends State<SwipableCard>
   late AnimationController _shakeController;
   late Animation<double> _shakeAnimation;
 
+  /// Kartın dönüş açısı (radyan): 0 ön yüz, pi arka yüz. Sınırsız, çünkü
+  /// ipucunun yerine oturuşu sıfırın biraz ötesine taşar.
+  late final AnimationController _turn =
+      AnimationController.unbounded(vsync: this);
+
+  /// Basılınca yüzün kalınlığına çökmesi (0–1).
+  late final AnimationController _sink = AnimationController(vsync: this);
+
+  bool _flipped = false;
+  bool _pressed = false;
+
+  /// Basılınca başlayan çökme; parmak kalkınca dönüş bunun bitmesini bekler.
+  TickerFuture? _pressing;
+  Timer? _peekTimer;
+
+  static const _pressHold = Duration(milliseconds: 80);
+  static const _flipDuration = Duration(milliseconds: 480);
+  static const _peekDelay = Duration(milliseconds: 900);
+  static const _peekAngle = 0.42;
+
+  bool get _flippable => widget.meaning != null;
+
   @override
   void initState() {
     super.initState();
     _initializeAnimations();
     _addBlurListeners();
+    _schedulePeek();
+  }
+
+  @override
+  void didUpdateWidget(covariant SwipableCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.karty.kartyId != widget.karty.kartyId ||
+        oldWidget.meaning != widget.meaning) {
+      // Sıradaki kart önüyle gelir.
+      _peekTimer?.cancel();
+      _turn.stop();
+      _sink.stop();
+      _turn.value = 0;
+      _sink.value = 0;
+      _flipped = false;
+      _pressed = false;
+      _pressing = null;
+      _schedulePeek();
+    }
+  }
+
+  /// İlk yeni kelimelerde kart yerine indikten sonra bir kez kenarından
+  /// kalkıp oturur: arkası olduğunu yazısız söyler (`KartyFlipHint`).
+  void _schedulePeek() {
+    _peekTimer?.cancel();
+    if (!_flippable) return;
+    final kartyId = widget.karty.kartyId;
+    KartyFlipHint.shouldPeek().then((peek) {
+      if (!peek || !mounted || widget.karty.kartyId != kartyId) return;
+      _peekTimer = Timer(_peekDelay, () => _peek(kartyId));
+    });
+  }
+
+  bool _peekStillWanted(int kartyId) =>
+      mounted &&
+      _flippable &&
+      widget.karty.kartyId == kartyId &&
+      !_flipped &&
+      !_pressed &&
+      !widget.isAdvancingDeck;
+
+  Future<void> _peek(int kartyId) async {
+    if (!_peekStillWanted(kartyId) || _turn.isAnimating) return;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return;
+    unawaited(KartyFlipHint.recordPeek());
+    try {
+      await _turn
+          .animateTo(_peekAngle,
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic)
+          .orCancel;
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      if (!_peekStillWanted(kartyId)) return;
+      await _turn
+          .animateTo(0,
+              duration: const Duration(milliseconds: 440),
+              curve: Curves.easeOutBack)
+          .orCancel;
+    } on TickerCanceled {
+      // Kullanıcı kartı bu sırada çevirdi.
+    }
+  }
+
+  void _onFlipTapDown(TapDownDetails _) {
+    _peekTimer?.cancel();
+    _pressed = true;
+    pressHaptic(context);
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return;
+    _pressing = _sink.animateTo(1, duration: _pressHold, curve: Curves.easeOut);
+  }
+
+  void _onFlipTapCancel() {
+    _pressed = false;
+    _pressing = null;
+    _sink.animateTo(0,
+        duration: const Duration(milliseconds: 120), curve: Curves.easeOut);
+  }
+
+  /// Basılı hâl en az [_pressHold] görünür, sonra kart döner; dönerken yüz
+  /// kalınlığından kalkar. Arkadayken dokunmak öne döndürür.
+  Future<void> _onFlipTapUp(TapUpDetails _) async {
+    final kartyId = widget.karty.kartyId;
+    final pressing = _pressing;
+    _pressing = null;
+    // Çökme bitmediyse bekle; bittiyse dönüş aynı karede başlar.
+    if (pressing != null && _sink.isAnimating) {
+      try {
+        await pressing.orCancel;
+      } on TickerCanceled {
+        // Kart bu sırada değişti.
+      }
+    }
+    if (!mounted || !_flippable || widget.karty.kartyId != kartyId) return;
+    _pressed = false;
+    _flipped = !_flipped;
+    if (_flipped) unawaited(KartyFlipHint.recordFlip());
+    final target = _flipped ? math.pi : 0.0;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _turn.value = target;
+      _sink.value = 0;
+      return;
+    }
+    _sink.animateTo(0,
+        duration: const Duration(milliseconds: 360), curve: Curves.easeOut);
+    _turn.animateTo(target,
+        duration: _flipDuration, curve: Curves.easeInOutCubic);
   }
 
   void _initializeAnimations() {
@@ -154,8 +291,11 @@ class _SwipableCardState extends State<SwipableCard>
   void dispose() {
     widget.isTrueAnswerBlurActive.removeListener(_handleTrueAnswerBlur);
     widget.isFalseAnswerBlurActive.removeListener(_handleFalseAnswerBlur);
+    _peekTimer?.cancel();
     _scaleController.dispose();
     _shakeController.dispose();
+    _turn.dispose();
+    _sink.dispose();
     super.dispose();
   }
 
@@ -297,6 +437,8 @@ class _SwipableCardState extends State<SwipableCard>
                     animation: Listenable.merge([
                       _scaleController,
                       _shakeController,
+                      _turn,
+                      _sink,
                     ]),
                     // ## `child` her karede yeniden kurulmaz — renk
                     // ## bu yüzden hiç animasyon olmuyordu
@@ -315,6 +457,20 @@ class _SwipableCardState extends State<SwipableCard>
                     // dışarıda kalıyor, yani eniyileme korunuyor —
                     // yalnızca dekorasyon her karede yeniden hesaplanıyor.
                     builder: (context, child) {
+                      // Tanışma kartı: dokununca döner (yalnız onda süre,
+                      // cevap ve boost yok).
+                      if (_flippable) {
+                        return _flipGesture(
+                          child: _flipSlab(
+                            scale: scale,
+                            cardWidth: cardWidth,
+                            cardHeight: cardHeight,
+                            borderWidth: borderWidth,
+                            depth: depth,
+                            child: child!,
+                          ),
+                        );
+                      }
                       return Transform.translate(
                         offset: Offset(_shakeAnimation.value, 0),
                         child: Transform.scale(
@@ -508,6 +664,70 @@ class _SwipableCardState extends State<SwipableCard>
           ),
         ],
       ),
+    );
+  }
+
+  /// Dönen kartın dokunuşu: öbür basılabilir yüzeyler gibi çöker ve titrer,
+  /// sonra döner (CLAUDE.md §2.4).
+  Widget _flipGesture({required Widget child}) => Semantics(
+        button: true,
+        label: context.l10n.kartyFlipSemantics,
+        onTap: () =>
+            _onFlipTapUp(TapUpDetails(kind: ui.PointerDeviceKind.touch)),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTapDown: _onFlipTapDown,
+          onTapUp: _onFlipTapUp,
+          onTapCancel: _onFlipTapCancel,
+          child: child,
+        ),
+      );
+
+  /// Dönen kart levha olarak çizilir; dururken de aynı levha, alt bant
+  /// kalınlığın görünen yüzü.
+  Widget _flipSlab({
+    required double scale,
+    required double cardWidth,
+    required double cardHeight,
+    required double borderWidth,
+    required double depth,
+    required Widget child,
+  }) {
+    final radius = 52.5 * scale;
+    Widget face(Widget content) => Container(
+          width: cardWidth,
+          height: cardHeight,
+          decoration: BoxDecoration(
+            color: KartyCardMaterial.face,
+            borderRadius: BorderRadius.circular(radius),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: CustomPaint(
+            painter: TopRimPainter(
+              color: KartyCardMaterial.rim,
+              radius: radius,
+              strokeWidth: AppShapeStyle.outline(3 * scale),
+            ),
+            child: content,
+          ),
+        );
+    return KartyFlipSlab(
+      size: Size(cardWidth, cardHeight),
+      depth: depth,
+      radius: radius,
+      angle: _turn.value,
+      sink: _sink.value,
+      front: face(child),
+      back: face(KartyMeaningFace(
+        scale: scale,
+        imagePath: widget.karty.kartyUrl,
+        label: context.l10n.kartyMeaningLabel,
+        meaning: widget.meaning!,
+        cardWidth: cardWidth,
+        cardHeight: cardHeight,
+        borderWidth: borderWidth,
+      )),
     );
   }
 }

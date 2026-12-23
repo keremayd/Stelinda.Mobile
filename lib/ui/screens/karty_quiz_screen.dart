@@ -1189,6 +1189,10 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
         layout: layout,
         showInlineRestartAction: false,
         title: title,
+        // Yalnız tanışmada kart döner, arkasında ana dildeki karşılık.
+        meaning: introducing && card.meaning?.trim().isNotEmpty == true
+            ? card.meaning!.trim()
+            : null,
         onPronounce: introducing && card.audioUrl?.isNotEmpty == true
             ? _speakCurrentKarty
             : null,

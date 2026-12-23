@@ -1395,6 +1395,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kartyPromptNewWord => 'Yeni kelime';
 
   @override
+  String get kartyMeaningLabel => 'Türkçesi';
+
+  @override
+  String get kartyFlipSemantics => 'Kartı çevir';
+
+  @override
   String get kartyPromptPickImage => 'Görseli bul';
 
   @override

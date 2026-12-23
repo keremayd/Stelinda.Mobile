@@ -1471,6 +1471,12 @@ class AppLocalizationsSq extends AppLocalizations {
   String get kartyPromptNewWord => 'Fjalë e re';
 
   @override
+  String get kartyMeaningLabel => 'Në shqip';
+
+  @override
+  String get kartyFlipSemantics => 'Ktheje kartën';
+
+  @override
   String get kartyPromptPickImage => 'Gjej figurën';
 
   @override

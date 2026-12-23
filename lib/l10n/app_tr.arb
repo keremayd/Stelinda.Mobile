@@ -544,6 +544,14 @@
   "kartyLoadError": "Karty yüklenirken bir hata oluştu.",
   "commonErrorRetry": "Bir hata oluştu. Tekrar deneyin.",
   "kartyPromptNewWord": "Yeni kelime",
+  "kartyMeaningLabel": "Türkçesi",
+  "@kartyMeaningLabel": {
+    "description": "Tanışma kartının arka yüzünde, kelimenin ana dildeki karşılığının üstündeki küçük etiket. Dilin kendi adıyla: Türkçesi / In English / Në shqip."
+  },
+  "kartyFlipSemantics": "Kartı çevir",
+  "@kartyFlipSemantics": {
+    "description": "Ekran okuyucu: tanışma kartı dokununca döner, arkasında kelimenin karşılığı yazar."
+  },
   "kartyPromptPickImage": "Görseli bul",
   "kartyPromptPickArticle": "Artikeli seç",
   "kartyPromptArrange": "Harfleri diz",

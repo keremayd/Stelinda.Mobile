@@ -1548,6 +1548,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kartyPromptNewWord => 'New word';
 
   @override
+  String get kartyMeaningLabel => 'In English';
+
+  @override
+  String get kartyFlipSemantics => 'Flip the card';
+
+  @override
   String get kartyPromptPickImage => 'Find the picture';
 
   @override

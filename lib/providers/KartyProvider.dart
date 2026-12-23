@@ -303,6 +303,7 @@ class KartyProvider with ChangeNotifier {
         correctText: apiResponse.data!.correctText,
         article: apiResponse.data!.article,
         audioUrl: apiResponse.data!.audioUrl,
+        meaning: apiResponse.data!.meaning,
         mode: apiResponse.data!.mode,
         stage: apiResponse.data!.stage,
         options: options,

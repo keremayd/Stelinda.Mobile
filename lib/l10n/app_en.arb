@@ -385,6 +385,8 @@
   "kartyLoadError": "Something went wrong while loading Karty.",
   "commonErrorRetry": "Something went wrong. Please try again.",
   "kartyPromptNewWord": "New word",
+  "kartyMeaningLabel": "In English",
+  "kartyFlipSemantics": "Flip the card",
   "kartyPromptPickImage": "Find the picture",
   "kartyPromptPickArticle": "Choose the article",
   "kartyPromptArrange": "Spell the word",

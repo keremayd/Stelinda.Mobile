@@ -2410,6 +2410,18 @@ abstract class AppLocalizations {
   /// **'Yeni kelime'**
   String get kartyPromptNewWord;
 
+  /// Tanışma kartının arka yüzünde, kelimenin ana dildeki karşılığının üstündeki küçük etiket. Dilin kendi adıyla: Türkçesi / In English / Në shqip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçesi'**
+  String get kartyMeaningLabel;
+
+  /// Ekran okuyucu: tanışma kartı dokununca döner, arkasında kelimenin karşılığı yazar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kartı çevir'**
+  String get kartyFlipSemantics;
+
   /// No description provided for @kartyPromptPickImage.
   ///
   /// In tr, this message translates to:

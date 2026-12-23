@@ -29,6 +29,7 @@ GetKartyByScoreResponse _$GetKartyByScoreResponseFromJson(
       (json['minScore'] as num).toInt(),
       (json['maxScore'] as num).toInt(),
       audioUrl: json['audioUrl'] as String?,
+      meaning: json['meaning'] as String?,
       mode: $enumDecodeNullable(_$KartyCardModeEnumMap, json['mode'],
               unknownValue: KartyCardMode.pickArticle) ??
           KartyCardMode.pickArticle,
@@ -52,6 +53,7 @@ Map<String, dynamic> _$GetKartyByScoreResponseToJson(
       'minScore': instance.minScore,
       'maxScore': instance.maxScore,
       'audioUrl': instance.audioUrl,
+      'meaning': instance.meaning,
       'mode': _$KartyCardModeEnumMap[instance.mode]!,
       'stage': _$KartyCardStageEnumMap[instance.stage]!,
       'options': instance.options,

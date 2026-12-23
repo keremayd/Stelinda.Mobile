@@ -74,6 +74,10 @@ class GetKartyByScoreResponse {
   /// `null` gelir ve telaffuz butonu gösterilmez.
   final String? audioUrl;
 
+  /// Kelimenin ana dildeki karşılığı (isteğin `Accept-Language`'ı);
+  /// girilmemişse `null`. Tanışma kartının arka yüzünde yazar.
+  final String? meaning;
+
   /// Bilinmeyen mod artikel sorusuna düşer: seçenek ya da ses istemeyen tek soru.
   @JsonKey(defaultValue: KartyCardMode.pickArticle, unknownEnumValue: KartyCardMode.pickArticle)
   final KartyCardMode mode;
@@ -94,6 +98,7 @@ class GetKartyByScoreResponse {
     this.minScore,
     this.maxScore, {
     this.audioUrl,
+    this.meaning,
     this.mode = KartyCardMode.pickArticle,
     this.stage = KartyCardStage.practice,
     this.options = const [],

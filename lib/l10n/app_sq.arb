@@ -385,6 +385,8 @@
   "kartyLoadError": "Ndodhi një gabim gjatë ngarkimit të Karty.",
   "commonErrorRetry": "Ndodhi një gabim. Provo sërish.",
   "kartyPromptNewWord": "Fjalë e re",
+  "kartyMeaningLabel": "Në shqip",
+  "kartyFlipSemantics": "Ktheje kartën",
   "kartyPromptPickImage": "Gjej figurën",
   "kartyPromptPickArticle": "Zgjidh artikullin",
   "kartyPromptArrange": "Rendit shkronjat",
