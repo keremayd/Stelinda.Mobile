@@ -139,7 +139,7 @@ void main() {
       child: const MaterialApp(home: WordCollectionScreen()),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Kelimeler yüklenemedi. Tekrar deneyebilirsin.'),
+    expect(find.text('Kelimeler yüklenemedi. Tekrar dene.'),
         findsOneWidget);
     service.fail = false;
     await tester.tap(find.text('TEKRAR DENE'));

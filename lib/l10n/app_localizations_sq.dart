@@ -277,7 +277,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get leagueModerationFailed =>
-      'Nuk u dërgua. Kontrollo lidhjen dhe provo sërish.';
+      'Nuk u dërgua. Kontrollo lidhjen me internetin dhe provo sërish.';
 
   @override
   String leagueMemberOptions(String name) {
@@ -546,11 +546,12 @@ class AppLocalizationsSq extends AppLocalizations {
   String get authWrongCredentials => 'Email-i ose fjalëkalimi është i gabuar.';
 
   @override
-  String get authNoConnection => 'Lidhja nuk u realizua. Kontrollo internetin.';
+  String get authNoConnection =>
+      'Lidhja nuk u realizua. Kontrollo lidhjen me internetin dhe provo sërish.';
 
   @override
   String get authLoginUnavailable =>
-      'Hyrja nuk është e mundur tani. Provo sërish.';
+      'Hyrja nuk është e mundur tani. Provo sërish pas pak.';
 
   @override
   String get authGoogleLoginCanceled => 'Hyrja me Google u anulua.';
@@ -608,7 +609,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get authSignUpUnavailable =>
-      'Llogaria nuk mund të krijohet tani. Provo sërish.';
+      'Llogaria nuk mund të krijohet tani. Provo sërish pas pak.';
 
   @override
   String get authCreatedLoginFailed =>
@@ -864,7 +865,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get questsTicketsFull =>
-      'Biletat e tua janë plot. Luaj pak, pastaj merre shpërblimin — detyra të pret.';
+      'Biletat janë plot. Shpërblimi i detyrës mund të merret pasi të përdoret një biletë.';
 
   @override
   String questsFreezeCap(int cap) {
@@ -1068,8 +1069,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get wordsLoadFailed =>
-      'Fjalët nuk u ngarkuan. Mund të provosh sërish.';
+  String get wordsLoadFailed => 'Fjalët nuk u ngarkuan. Provo sërish.';
 
   @override
   String get wordsMoreFailed => 'Fjalët e tjera nuk u ngarkuan.';
@@ -1079,7 +1079,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get wordsSoundOff =>
-      'Zëri është i fikur. Ndize për të dëgjuar shqiptimin.';
+      'Zëri është i fikur. Shqiptimi mund të dëgjohet kur ndizet zëri.';
 
   @override
   String get wordsTurnSoundOn => 'Ndiz zërin';
@@ -1182,7 +1182,7 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get settingsNoConnection =>
-      'Lidhja nuk u realizua. Kontrollo internetin dhe provo sërish.';
+      'Lidhja nuk u realizua. Kontrollo lidhjen me internetin dhe provo sërish.';
 
   @override
   String get settingsDeleteFailed => 'Llogaria nuk u fshi. Provo sërish.';
@@ -1376,7 +1376,7 @@ class AppLocalizationsSq extends AppLocalizations {
   }
 
   @override
-  String get articleAllDoneTitle => 'Punë e shkëlqyer!';
+  String get articleAllDoneTitle => 'Urime!';
 
   @override
   String get articleAllDoneBody =>
@@ -1436,11 +1436,11 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String reminderStreakTitle(int streak) {
-    return 'Seria jote $streak-ditore të pret';
+    return 'Vazhdo serinë tënde $streak-ditore';
   }
 
   @override
-  String get reminderStreakBody => 'Luaj një lojë sot që seria të vazhdojë.';
+  String get reminderStreakBody => 'Seria vazhdon kur luhet një lojë sot.';
 
   @override
   String get reminderMissedTitle => 'Na mungon';
@@ -1462,7 +1462,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Të kujton më së shumti një herë në ditë nëse nuk ke luajtur.';
 
   @override
-  String get kartyLoadError => 'Ndodhi një gabim gjatë ngarkimit të Karty.';
+  String get kartyLoadError => 'Kartat nuk u ngarkuan. Provo sërish.';
 
   @override
   String get commonErrorRetry => 'Ndodhi një gabim. Provo sërish.';

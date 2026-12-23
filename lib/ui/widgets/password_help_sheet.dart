@@ -5,7 +5,7 @@ import 'package:stelinda/services/support_contact.dart';
 import 'package:stelinda/ui/app_typography.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 
-/// Girişteki "Parolamı unuttum". Şifre sıfırlama e-postası henüz yok (giden
+/// Girişteki "Şifremi unuttum". Şifre sıfırlama e-postası henüz yok (giden
 /// e-posta hizmeti kurulmadı); o zamana kadar destek adresine yazılır.
 /// Bağlantı bir şey yapmadan duramaz: App Store incelemesi çalışmayan
 /// düğmeyi eksik sayar.

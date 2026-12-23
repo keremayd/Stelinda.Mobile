@@ -20,14 +20,14 @@ void main() {
 
     expect(daysOf(reminders), [9, 10, 11]);
     expect(reminders.first.at.hour, 20);
-    expect(reminders.first.title, '4 günlük serin bekliyor');
+    expect(reminders.first.title, '4 günlük serini sürdür');
   });
 
   test('oynandıysa bugün hatırlatmaz, yarın seri canlıdır', () {
     final reminders = plan(10, played: true, streak: 5);
 
     expect(daysOf(reminders), [10, 11, 12]);
-    expect(reminders.first.title, '5 günlük serin bekliyor');
+    expect(reminders.first.title, '5 günlük serini sürdür');
   });
 
   test('saat geçtiyse ve oynanmadıysa seri canlı sayılmaz', () {
@@ -68,7 +68,7 @@ void main() {
       l10n: lookupAppLocalizations(const Locale('en')),
     );
 
-    expect(reminders.first.title, 'Your 4-day streak is waiting');
+    expect(reminders.first.title, 'Keep your 4-day streak going');
     expect(reminders.last.title, "Today's words are ready");
   });
 }

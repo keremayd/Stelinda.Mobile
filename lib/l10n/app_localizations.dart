@@ -553,7 +553,7 @@ abstract class AppLocalizations {
   /// No description provided for @leagueModerationFailed.
   ///
   /// In tr, this message translates to:
-  /// **'Gönderilemedi. Bağlantını kontrol edip tekrar dene.'**
+  /// **'Gönderilemedi. İnternet bağlantısını kontrol edip tekrar dene.'**
   String get leagueModerationFailed;
 
   /// Ekran okuyucu: sıralamadaki satıra dokununca seçenekler açılır.
@@ -646,7 +646,7 @@ abstract class AppLocalizations {
   /// **'Aboneliği yönet'**
   String get accountDeletionManageSubscription;
 
-  /// Girişte "Parolamı unuttum"a dokununca açılan pencerenin başlığı.
+  /// Girişte "Şifremi unuttum"a dokununca açılan pencerenin başlığı.
   ///
   /// In tr, this message translates to:
   /// **'Şifreni mi unuttun?'**
@@ -967,13 +967,13 @@ abstract class AppLocalizations {
   /// No description provided for @authNoConnection.
   ///
   /// In tr, this message translates to:
-  /// **'Bağlantı kurulamadı. İnternetini ve sunucuyu kontrol et.'**
+  /// **'Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'**
   String get authNoConnection;
 
   /// No description provided for @authLoginUnavailable.
   ///
   /// In tr, this message translates to:
-  /// **'Şu anda giriş yapılamıyor. Lütfen tekrar dene.'**
+  /// **'Şu anda giriş yapılamıyor. Biraz sonra tekrar dene.'**
   String get authLoginUnavailable;
 
   /// No description provided for @authGoogleLoginCanceled.
@@ -1021,7 +1021,7 @@ abstract class AppLocalizations {
   /// No description provided for @authForgotPassword.
   ///
   /// In tr, this message translates to:
-  /// **'Parolamı unuttum'**
+  /// **'Şifremi unuttum'**
   String get authForgotPassword;
 
   /// No description provided for @authSignInApple.
@@ -1081,7 +1081,7 @@ abstract class AppLocalizations {
   /// No description provided for @authSignUpUnavailable.
   ///
   /// In tr, this message translates to:
-  /// **'Şu anda kayıt oluşturulamıyor. Lütfen tekrar dene.'**
+  /// **'Şu anda kayıt oluşturulamıyor. Biraz sonra tekrar dene.'**
   String get authSignUpUnavailable;
 
   /// No description provided for @authCreatedLoginFailed.
@@ -1471,7 +1471,7 @@ abstract class AppLocalizations {
   /// No description provided for @questsTicketsFull.
   ///
   /// In tr, this message translates to:
-  /// **'Biletlerin dolu. Biraz oyna, sonra ödülünü al — görev seni bekliyor.'**
+  /// **'Biletler dolu. Görev ödülü, bir bilet harcandıktan sonra alınabilir.'**
   String get questsTicketsFull;
 
   /// No description provided for @questsFreezeCap.
@@ -1777,7 +1777,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordsLoadFailed.
   ///
   /// In tr, this message translates to:
-  /// **'Kelimeler yüklenemedi. Tekrar deneyebilirsin.'**
+  /// **'Kelimeler yüklenemedi. Tekrar dene.'**
   String get wordsLoadFailed;
 
   /// No description provided for @wordsMoreFailed.
@@ -1795,7 +1795,7 @@ abstract class AppLocalizations {
   /// No description provided for @wordsSoundOff.
   ///
   /// In tr, this message translates to:
-  /// **'Ses kapalı. Telaffuzu dinlemek için açabilirsin.'**
+  /// **'Ses kapalı. Telaffuz, ses açıldığında dinlenebilir.'**
   String get wordsSoundOff;
 
   /// No description provided for @wordsTurnSoundOn.
@@ -1987,7 +1987,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNoConnection.
   ///
   /// In tr, this message translates to:
-  /// **'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.'**
+  /// **'Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'**
   String get settingsNoConnection;
 
   /// No description provided for @settingsDeleteFailed.
@@ -2161,7 +2161,7 @@ abstract class AppLocalizations {
   /// No description provided for @streakCatchWind.
   ///
   /// In tr, this message translates to:
-  /// **'Rüzgarı yakala!'**
+  /// **'Rüzgârı yakala!'**
   String get streakCatchWind;
 
   /// No description provided for @streakProtected.
@@ -2257,7 +2257,7 @@ abstract class AppLocalizations {
   /// No description provided for @articleAllDoneTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Harika iş!'**
+  /// **'Tebrikler!'**
   String get articleAllDoneTitle;
 
   /// No description provided for @articleAllDoneBody.
@@ -2347,13 +2347,13 @@ abstract class AppLocalizations {
   /// No description provided for @reminderStreakTitle.
   ///
   /// In tr, this message translates to:
-  /// **'{streak} günlük serin bekliyor'**
+  /// **'{streak} günlük serini sürdür'**
   String reminderStreakTitle(int streak);
 
   /// No description provided for @reminderStreakBody.
   ///
   /// In tr, this message translates to:
-  /// **'Bugün bir oyun oyna, serin devam etsin.'**
+  /// **'Seri, bugün bir oyun oynandığında devam eder.'**
   String get reminderStreakBody;
 
   /// No description provided for @reminderMissedTitle.
@@ -2395,13 +2395,13 @@ abstract class AppLocalizations {
   /// No description provided for @kartyLoadError.
   ///
   /// In tr, this message translates to:
-  /// **'Karty yüklenirken bir hata oluştu.'**
+  /// **'Kartlar yüklenemedi. Tekrar dene.'**
   String get kartyLoadError;
 
   /// No description provided for @commonErrorRetry.
   ///
   /// In tr, this message translates to:
-  /// **'Bir hata oluştu. Tekrar deneyin.'**
+  /// **'Bir hata oluştu. Tekrar dene.'**
   String get commonErrorRetry;
 
   /// No description provided for @kartyPromptNewWord.
@@ -2719,7 +2719,7 @@ abstract class AppLocalizations {
   /// No description provided for @networkTimeout.
   ///
   /// In tr, this message translates to:
-  /// **'Bağlantı zaman aşımına uğradı. Daha sonra tekrar deneyin.'**
+  /// **'Bağlantı zaman aşımına uğradı. Biraz sonra tekrar dene.'**
   String get networkTimeout;
 
   /// No description provided for @signedOut.
@@ -2803,7 +2803,7 @@ abstract class AppLocalizations {
   /// No description provided for @authNameRequired.
   ///
   /// In tr, this message translates to:
-  /// **'Adını yazmalısın.'**
+  /// **'Adını gir.'**
   String get authNameRequired;
 
   /// No description provided for @nameTooShort.

@@ -60,12 +60,12 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('Parolamı unuttum destek adresini gösteren pencereyi açar',
+  testWidgets('Şifremi unuttum destek adresini gösteren pencereyi açar',
       (tester) async {
     final auth = _FakeAuthService();
     await showLogin(tester, auth);
 
-    await tester.tap(find.text('Parolamı unuttum'));
+    await tester.tap(find.text('Şifremi unuttum'));
     await tester.pumpAndSettle();
     expect(find.text('Şifreni mi unuttun?'), findsOneWidget);
     expect(find.text(SupportContact.email), findsOneWidget);
@@ -170,7 +170,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(
-      find.text('Bağlantı kurulamadı. İnternetini ve sunucuyu kontrol et.'),
+      find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
       findsOneWidget,
     );
     expect(auth.requests, hasLength(2));

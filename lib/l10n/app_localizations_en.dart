@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leagueModerationFailed =>
-      'Couldn\'t send. Check your connection and try again.';
+      'Couldn\'t send. Check your internet connection and try again.';
 
   @override
   String leagueMemberOptions(String name) {
@@ -573,11 +573,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authNoConnection =>
-      'Couldn\'t connect. Check your internet connection.';
+      'Couldn\'t connect. Check your internet connection and try again.';
 
   @override
   String get authLoginUnavailable =>
-      'Can\'t sign in right now. Please try again.';
+      'Can\'t sign in right now. Try again in a moment.';
 
   @override
   String get authGoogleLoginCanceled => 'Google sign-in was canceled.';
@@ -634,7 +634,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSignUpUnavailable =>
-      'Can\'t create an account right now. Please try again.';
+      'Can\'t create an account right now. Try again in a moment.';
 
   @override
   String get authCreatedLoginFailed =>
@@ -920,7 +920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questsTicketsFull =>
-      'Your tickets are full. Play a bit, then claim your reward — the quest will wait.';
+      'Tickets are full. The quest reward can be claimed after a ticket is used.';
 
   @override
   String questsFreezeCap(int cap) {
@@ -1136,7 +1136,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get wordsLoadFailed => 'Couldn\'t load your words. You can try again.';
+  String get wordsLoadFailed => 'Couldn\'t load your words. Try again.';
 
   @override
   String get wordsMoreFailed => 'Couldn\'t load more words.';
@@ -1146,7 +1146,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordsSoundOff =>
-      'Sound is off. Turn it on to hear the pronunciation.';
+      'Sound is off. The pronunciation can be heard once sound is on.';
 
   @override
   String get wordsTurnSoundOn => 'Turn sound on';
@@ -1257,7 +1257,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsNoConnection =>
-      'Couldn\'t connect. Check your internet and try again.';
+      'Couldn\'t connect. Check your internet connection and try again.';
 
   @override
   String get settingsDeleteFailed =>
@@ -1511,12 +1511,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reminderStreakTitle(int streak) {
-    return 'Your $streak-day streak is waiting';
+    return 'Keep your $streak-day streak going';
   }
 
   @override
   String get reminderStreakBody =>
-      'Play one game today to keep your streak going.';
+      'The streak continues when a game is played today.';
 
   @override
   String get reminderMissedTitle => 'We miss you';
@@ -1539,7 +1539,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminds you at most once a day if you haven\'t played.';
 
   @override
-  String get kartyLoadError => 'Something went wrong while loading Karty.';
+  String get kartyLoadError => 'Couldn\'t load the cards. Try again.';
 
   @override
   String get commonErrorRetry => 'Something went wrong. Please try again.';

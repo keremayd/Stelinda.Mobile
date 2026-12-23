@@ -500,7 +500,7 @@ class _SignUpScreenState extends State<SignUpScreen>
                           children: [
                             TextSpan(
                               // Altı çizili gri yerine accent mavi: cümlenin
-                              // tıklanabilir kısmı renkle ayrılıyor, "Parolamı
+                              // tıklanabilir kısmı renkle ayrılıyor, "Şifremi
                               // unuttum" ile aynı dil.
                               text: context.l10n.authSignIn,
                               style: TextStyle(

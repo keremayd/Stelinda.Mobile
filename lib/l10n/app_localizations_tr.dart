@@ -270,7 +270,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get leagueModerationFailed =>
-      'Gönderilemedi. Bağlantını kontrol edip tekrar dene.';
+      'Gönderilemedi. İnternet bağlantısını kontrol edip tekrar dene.';
 
   @override
   String leagueMemberOptions(String name) {
@@ -521,11 +521,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authNoConnection =>
-      'Bağlantı kurulamadı. İnternetini ve sunucuyu kontrol et.';
+      'Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.';
 
   @override
   String get authLoginUnavailable =>
-      'Şu anda giriş yapılamıyor. Lütfen tekrar dene.';
+      'Şu anda giriş yapılamıyor. Biraz sonra tekrar dene.';
 
   @override
   String get authGoogleLoginCanceled => 'Google ile giriş iptal edildi.';
@@ -549,7 +549,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get authSigningIn => 'Giriş yapılıyor...';
 
   @override
-  String get authForgotPassword => 'Parolamı unuttum';
+  String get authForgotPassword => 'Şifremi unuttum';
 
   @override
   String get authSignInApple => 'Apple ile giriş yap';
@@ -582,7 +582,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authSignUpUnavailable =>
-      'Şu anda kayıt oluşturulamıyor. Lütfen tekrar dene.';
+      'Şu anda kayıt oluşturulamıyor. Biraz sonra tekrar dene.';
 
   @override
   String get authCreatedLoginFailed =>
@@ -826,7 +826,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get questsTicketsFull =>
-      'Biletlerin dolu. Biraz oyna, sonra ödülünü al — görev seni bekliyor.';
+      'Biletler dolu. Görev ödülü, bir bilet harcandıktan sonra alınabilir.';
 
   @override
   String questsFreezeCap(int cap) {
@@ -1023,7 +1023,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get wordsLoadFailed => 'Kelimeler yüklenemedi. Tekrar deneyebilirsin.';
+  String get wordsLoadFailed => 'Kelimeler yüklenemedi. Tekrar dene.';
 
   @override
   String get wordsMoreFailed => 'Diğer kelimeler yüklenemedi.';
@@ -1033,7 +1033,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wordsSoundOff =>
-      'Ses kapalı. Telaffuzu dinlemek için açabilirsin.';
+      'Ses kapalı. Telaffuz, ses açıldığında dinlenebilir.';
 
   @override
   String get wordsTurnSoundOn => 'Sesi aç';
@@ -1136,7 +1136,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsNoConnection =>
-      'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.';
+      'Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.';
 
   @override
   String get settingsDeleteFailed => 'Hesap silinemedi. Tekrar dene.';
@@ -1234,7 +1234,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get streakMissedYou => 'Seni özledik!';
 
   @override
-  String get streakCatchWind => 'Rüzgarı yakala!';
+  String get streakCatchWind => 'Rüzgârı yakala!';
 
   @override
   String get streakProtected => 'Serin korundu!';
@@ -1306,7 +1306,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get articleAllDoneTitle => 'Harika iş!';
+  String get articleAllDoneTitle => 'Tebrikler!';
 
   @override
   String get articleAllDoneBody =>
@@ -1360,11 +1360,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String reminderStreakTitle(int streak) {
-    return '$streak günlük serin bekliyor';
+    return '$streak günlük serini sürdür';
   }
 
   @override
-  String get reminderStreakBody => 'Bugün bir oyun oyna, serin devam etsin.';
+  String get reminderStreakBody =>
+      'Seri, bugün bir oyun oynandığında devam eder.';
 
   @override
   String get reminderMissedTitle => 'Seni özledik';
@@ -1386,10 +1387,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bugün oynamadıysan günde en çok bir kez hatırlatır.';
 
   @override
-  String get kartyLoadError => 'Karty yüklenirken bir hata oluştu.';
+  String get kartyLoadError => 'Kartlar yüklenemedi. Tekrar dene.';
 
   @override
-  String get commonErrorRetry => 'Bir hata oluştu. Tekrar deneyin.';
+  String get commonErrorRetry => 'Bir hata oluştu. Tekrar dene.';
 
   @override
   String get kartyPromptNewWord => 'Yeni kelime';
@@ -1579,7 +1580,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get networkTimeout =>
-      'Bağlantı zaman aşımına uğradı. Daha sonra tekrar deneyin.';
+      'Bağlantı zaman aşımına uğradı. Biraz sonra tekrar dene.';
 
   @override
   String get signedOut => 'Çıkış yapıldı. Tekrar görüşmek üzere!';
@@ -1627,7 +1628,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ad, ligde yazıldığı şekliyle görünür.\nProfilden değiştirilebilir.';
 
   @override
-  String get authNameRequired => 'Adını yazmalısın.';
+  String get authNameRequired => 'Adını gir.';
 
   @override
   String get nameTooShort => 'Adın en az 2 karakter olmalı.';

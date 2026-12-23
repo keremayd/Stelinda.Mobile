@@ -114,7 +114,7 @@ void main() {
     await tester.tap(find.text('HESABIMI SİL'));
     await tester.pump(const Duration(milliseconds: 100));
     expect(
-      find.text('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.'),
+      find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
       findsOneWidget,
     );
     expect(result, isNull);

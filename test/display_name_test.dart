@@ -39,7 +39,7 @@ void main() {
     expect(problem('Ayşe K.'), isNull);
     expect(problem('kuzgun_42'), isNull);
     expect(problem('Arbën'), isNull);
-    expect(problem('   '), 'Adını yazmalısın.');
+    expect(problem('   '), 'Adını gir.');
     expect(problem('D'), 'Adın en az 2 karakter olmalı.');
     expect(problem('Ali😀'), 'Adında yalnız harf, rakam ve boşluk olabilir.');
     expect(problem('--'), 'Adında yalnız harf, rakam ve boşluk olabilir.');

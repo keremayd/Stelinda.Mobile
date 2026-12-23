@@ -268,7 +268,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
         return;
       }
 
-      debugPrint("Karty yüklenirken bir hata oluştu.");
+      debugPrint("Kartlar yüklenemedi.");
     });
   }
 

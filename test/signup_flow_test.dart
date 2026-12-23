@@ -103,7 +103,7 @@ void main() {
 
     await tester.tap(find.text('Kayıt ol'));
     await tester.pump();
-    expect(find.text('Adını yazmalısın.'), findsOneWidget);
+    expect(find.text('Adını gir.'), findsOneWidget);
     expect(find.text('Ad, ligde yazıldığı şekliyle görünür.\nProfilden değiştirilebilir.'),
         findsOneWidget);
     expect(auth.registrations, isEmpty);
@@ -179,7 +179,7 @@ void main() {
     expect(auth.registrations.last.email, 'yeni@ornek.com');
     auth.registration.complete(ApiResponse(errorCode: 'Rejected'));
     await tester.pumpAndSettle();
-    expect(find.text('Şu anda kayıt oluşturulamıyor. Lütfen tekrar dene.'),
+    expect(find.text('Şu anda kayıt oluşturulamıyor. Biraz sonra tekrar dene.'),
         findsOneWidget);
   });
 
@@ -224,7 +224,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(
-      find.text('Bağlantı kurulamadı. İnternetini ve sunucuyu kontrol et.'),
+      find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
       findsOneWidget,
     );
 
@@ -275,7 +275,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(
-      find.text('Bağlantı kurulamadı. İnternetini ve sunucuyu kontrol et.'),
+      find.text('Bağlantı kurulamadı. İnternet bağlantısını kontrol edip tekrar dene.'),
       findsOneWidget,
     );
 

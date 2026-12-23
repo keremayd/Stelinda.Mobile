@@ -363,7 +363,7 @@ class StreakScene {
       animateOnEnter: true,
       asset: 'assets/scenes/ruzgari_yakala.png',
       aspect: 1672 / 941,
-      message: 'Rüzgarı yakala!',
+      message: 'Rüzgârı yakala!',
       // Referans kartın sol yüzü `#2289F2`; mavi kanal doygunluk tavanına
       // yakın, %95 opaklıkta tam o çıkıyor.
       cardColor: Color(0xFF248FFD),
