@@ -38,6 +38,8 @@ class KartyPathScreen extends StatefulWidget {
     required this.stations,
     required this.onContinue,
     this.currentNodeKey,
+    this.onReinforceUnit,
+    this.gateKeyFor,
     this.hopCurrent = false,
     this.onRefresh,
     this.controller,
@@ -60,6 +62,15 @@ class KartyPathScreen extends StatefulWidget {
 
   /// Şu anki düğüm: harcanan bilet buraya iner (`ticket_spend_scene.dart`).
   final GlobalKey<TicketTargetState>? currentNodeKey;
+
+  /// Geçmiş ünitenin kapısı (20 Ara 2026, kullanıcı): ünite hedefe ulaştı,
+  /// patika sonraki üniteye geçti ama kelimelerin hepsi pekişmedi. Kapıya
+  /// dokununca o ünitenin pekiştirme turu açılır. Null ise kapı dokunuşa
+  /// kapalı.
+  final void Function(KartyUnit unit)? onReinforceUnit;
+
+  /// [onReinforceUnit] ile açılan turda biletin indiği kapı (ünite numarası).
+  final GlobalKey<TicketTargetState> Function(int unit)? gateKeyFor;
 
   /// Şu anki düğüm zıplasın: bugün henüz oynanmadıysa, çağrı o an anlamlı.
   final bool hopCurrent;
@@ -525,6 +536,8 @@ class _KartyPathScreenState extends State<KartyPathScreen>
                           scale: scale,
                           onContinue: widget.onContinue,
                           currentNodeKey: widget.currentNodeKey,
+                          onReinforceUnit: widget.onReinforceUnit,
+                          gateKeyFor: widget.gateKeyFor,
                           hopCurrent: widget.hopCurrent,
                           onStepTap: _openStep,
                           arrival: _arrivalState(),
@@ -845,6 +858,8 @@ class _KartyPathBody extends StatelessWidget {
     required this.hopCurrent,
     required this.onStepTap,
     required this.stations,
+    this.onReinforceUnit,
+    this.gateKeyFor,
     this.arrival,
   });
 
@@ -853,6 +868,10 @@ class _KartyPathBody extends StatelessWidget {
   final double scale;
   final VoidCallback onContinue;
   final GlobalKey<TicketTargetState>? currentNodeKey;
+
+  /// Geçmiş ünitenin kapısı ([KartyPathScreen.onReinforceUnit]).
+  final void Function(KartyUnit unit)? onReinforceUnit;
+  final GlobalKey<TicketTargetState> Function(int unit)? gateKeyFor;
   final bool hopCurrent;
   final void Function(KartyUnit unit, KartyStep step) onStepTap;
 
@@ -1129,16 +1148,38 @@ class _KartyPathBody extends StatelessWidget {
         a == null &&
         focus != null &&
         focus.unit.number == unit.number;
+    // Geçmiş ünitenin kapısı (20 Ara 2026, kullanıcı): ünite hedefe ulaştı,
+    // patika sonraki üniteye geçti ama kelimelerin hepsi pekişmedi; kalanlar
+    // ancak pekiştirme turunda pekişir. Dokununca o ünitenin turu açılır
+    // (şu anki kapınınkiyle aynı: bir bilet, sekiz soru) ve bilet bu kapıya
+    // iner. Bütün kelimeler pekişince, desteler bitmeden ve kilitliyken kapı
+    // dokunuşa kapalı: bir şey yapmayan yüzey çökmez.
+    final reinforce = onReinforceUnit;
+    final replay = !current &&
+        !locked &&
+        a == null &&
+        reinforce != null &&
+        _decksDone(unit) &&
+        unit.consolidatedCount < unit.wordCount;
     final tile = _GateNode(
       ready: ready,
       dimmed: locked,
       waiting: waiting,
       current: current,
       scale: s,
-      onTap: current ? onContinue : () {},
+      onTap: current
+          ? onContinue
+          : replay
+              ? () => reinforce(unit)
+              : null,
     );
     final moving =
         current && hopCurrent ? _NodeHop(scale: s, child: tile) : tile;
+    final ticketKey = current
+        ? currentNodeKey
+        : replay
+            ? gateKeyFor?.call(unit.number)
+            : null;
     final captionTop = gate.bottom + 14;
 
     return [
@@ -1150,8 +1191,8 @@ class _KartyPathBody extends StatelessWidget {
         top: top * s,
         child: _bump(
           bump,
-          current && currentNodeKey != null
-              ? TicketTarget(key: currentNodeKey, child: moving)
+          ticketKey != null
+              ? TicketTarget(key: ticketKey, child: moving)
               : moving,
         ),
       ),
@@ -2572,7 +2613,9 @@ class _GateNode extends StatelessWidget {
   /// Şu anki deste gibi accent mavi.
   final bool current;
   final double scale;
-  final VoidCallback onTap;
+
+  /// Null ise kapı dokunuşa kapalı ([_NodeTile.onTap]).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -2634,7 +2677,10 @@ class _NodeTile extends StatelessWidget {
   final Color face;
   final Color depth;
   final String label;
-  final VoidCallback onTap;
+
+  /// Null ise karo aynı çizilir ama dokunuşa kapalıdır: çökmez, titremez
+  /// (dokununca bir şey yapmayan yüzey çökmez).
+  final VoidCallback? onTap;
   final Widget child;
 
   /// Sol üstteki çizgi parlaması; yan duraklarda kapalı.
@@ -2644,9 +2690,18 @@ class _NodeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final geo = _NodeGeometry(width);
     final s = scale;
+    final tap = onTap;
     return Semantics(
       label: label,
-      child: DepthPressableButton(
+      child: IgnorePointer(
+        ignoring: tap == null,
+        child: _button(geo, s, tap ?? () {}),
+      ),
+    );
+  }
+
+  Widget _button(_NodeGeometry geo, double s, VoidCallback tap) =>
+      DepthPressableButton(
         width: width * s,
         height: (geo.total - geo.depth) * s,
         radius: width * 0.29 * s,
@@ -2654,7 +2709,7 @@ class _NodeTile extends StatelessWidget {
         backgroundColor: face,
         shadowColor: depth,
         fontSize: 0,
-        onPressed: onTap,
+        onPressed: tap,
         child: SizedBox.expand(
           child: Stack(
             alignment: Alignment.center,
@@ -2671,9 +2726,7 @@ class _NodeTile extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 enum _IconTone { lit, muted, locked }

@@ -63,6 +63,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _ticketIconKey = GlobalKey();
   final _currentNodeKey = GlobalKey<TicketTargetState>();
 
+  /// Geçmiş ünitelerin kapıları (ünite numarasıyla): pekiştirme turunda
+  /// bilet dokunulan kapıya iner.
+  final _gateKeys = <int, GlobalKey<TicketTargetState>>{};
+
+  GlobalKey<TicketTargetState> _gateKey(int unit) =>
+      _gateKeys.putIfAbsent(unit, () => GlobalKey<TicketTargetState>());
+
   /// Gelişi süren ünite; patika onu açılmamış gibi çizer.
   int? _arrivalUnit;
   bool _playArrival = false;
@@ -576,6 +583,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// Geçmiş ünitenin kapısına dokunuş (20 Ara 2026, kullanıcı): ünite
+  /// hedefe ulaştı, patika sonraki üniteye geçti ama kelimelerin hepsi
+  /// pekişmedi. Şu anki kapının turuyla aynı: bir bilet, sekiz soru, yalnız
+  /// o ünitenin pekişmemiş kelimeleri. Patikadaki yer değişmez.
+  Future<void> _reinforceUnit(KartyUnit unit) async {
+    if (_starting || _gameOpen) return;
+    final go = await showStepIntroIfFirst(
+      context,
+      StepIntroKind.reinforce,
+      scale: stepIntroScale(context),
+      unlockPercent: (unit.unlockGoal * 100).round(),
+    );
+    if (!go || !mounted) return;
+    await _startTicketed(
+      '/kartyquiz',
+      arguments: KartySessionArgs(unit: unit, reinforce: true),
+      tile: _gateKey(unit.number),
+    );
+  }
+
   /// Şu anki adım ve ünitesi.
   (KartyUnit, KartyStep)? _currentStep() {
     final data = _data;
@@ -644,6 +671,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       stations: _stations(stats, data, hopDaily: hopDaily && !_starting),
       onContinue: () => unawaited(_continueCurrent()),
       currentNodeKey: _currentNodeKey,
+      onReinforceUnit: (unit) => unawaited(_reinforceUnit(unit)),
+      gateKeyFor: _gateKey,
       hopCurrent: notPlayedToday && !hopDaily && !_starting,
       onRefresh: () async {
         await _refresh();

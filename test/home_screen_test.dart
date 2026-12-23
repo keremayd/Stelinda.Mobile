@@ -188,6 +188,7 @@ class _Cards extends KartyProvider {
   int prepared = 0;
   int? unit;
   int? deck;
+  bool? reinforce;
   int resets = 0;
 
   @override
@@ -196,6 +197,7 @@ class _Cards extends KartyProvider {
     prepared += 1;
     this.unit = unit;
     this.deck = deck;
+    this.reinforce = reinforce;
   }
 
   @override
@@ -269,6 +271,81 @@ Finder _currentNode() => find.byWidgetPredicate(
           widget is Semantics &&
           (widget.properties.label?.endsWith('Devam et') ?? false),
     );
+
+/// Ünite 1 hedefe ulaştı (desteleri ve Artikel adımı bitti, 16 kelimenin
+/// [consolidated] kadarı pekişti); patika Ünite 2'nin ilk destesinde.
+KartyPathResponse _pastUnitPath({required int consolidated}) {
+  Map<String, dynamic> step(String state, {int? deck, bool article = false}) =>
+      {
+        'state': state,
+        if (deck != null) 'deck': deck,
+        if (article) 'article': true,
+        'newCount': state == 'current' ? 3 : 8,
+        'learnedCount': state == 'current' ? 2 : 8,
+        'newGoal': 8,
+        'reviewCount': 0,
+        'dueCount': 0,
+        'words': <dynamic>[],
+        'upcomingImageUrls': <String>[],
+      };
+  return KartyPathResponse.fromJson({
+    'deckSize': 8,
+    'dueReviewCount': 0,
+    'reviewedToday': false,
+    'units': [
+      {
+        'sequence': 1,
+        'title': 'Evde',
+        'state': 'done',
+        'wordCount': 16,
+        'consolidatedCount': consolidated,
+        'unlockGoal': 0.8,
+        'steps': [
+          step('done', deck: 1),
+          step('done', article: true),
+          step('done', deck: 2),
+        ],
+      },
+      {
+        'sequence': 2,
+        'title': 'Yolculuk',
+        'state': 'current',
+        'wordCount': 8,
+        'consolidatedCount': 0,
+        'unlockGoal': 0.8,
+        'steps': [step('current', deck: 1)],
+      },
+    ],
+  });
+}
+
+/// Kapıların erişilebilirlik etiketleri (`pathGateDone`, `pathGateLocked`).
+const _gateDone = 'Ünite sonu, hedefe ulaşıldı';
+const _gateLocked = 'Ünite sonu, pekiştirme';
+
+Finder _gate(String label) => find.byWidgetPredicate(
+      (widget) => widget is Semantics && widget.properties.label == label,
+    );
+
+/// Karonun dokunuşa açık olup olmadığı ([IgnorePointer]).
+bool _gateIgnored(WidgetTester tester, String label) => tester
+    .widget<IgnorePointer>(find
+        .descendant(
+          of: _gate(label),
+          matching: find.byType(IgnorePointer),
+        )
+        .first)
+    .ignoring;
+
+/// Patikayı başa kaydırır: Ünite 1 baştan sona, kapısı ekranda.
+Future<void> _showFirstGate(WidgetTester tester) async {
+  final scrollable = find.descendant(
+    of: find.byType(SingleChildScrollView),
+    matching: find.byType(Scrollable),
+  );
+  tester.state<ScrollableState>(scrollable.first).position.jumpTo(0);
+  await _settle(tester);
+}
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 24; i++) {
@@ -496,6 +573,61 @@ void main() {
     expect(session.unit.number, 1);
     expect(session.deck, 2);
     expect(session.reviewCount, 5);
+  });
+
+  // Geçmiş ünitenin kapısı (20 Ara 2026, kullanıcı): ünite hedefe ulaşıp
+  // patika sonraki üniteye geçince kalan kelimeler yalnız pekiştirme
+  // turunda pekişir; kapı o ünitenin turunu şu anki kapı gibi açar.
+  group('geçmiş ünitenin kapısı', () {
+    testWidgets('kalan kelime varsa o ünitenin turunu bir biletle açar',
+        (tester) async {
+      final home = await _pump(tester, path: _pastUnitPath(consolidated: 13));
+      await _showFirstGate(tester);
+      expect(find.text('13/16 kelime'), findsOneWidget);
+      expect(_gateIgnored(tester, _gateDone), isFalse);
+
+      await tester.tap(_gate(_gateDone));
+      await tester.pump();
+      // Kartlar sahne sürerken o ünitenin pekiştirmesinden inmeye başlar.
+      expect(home.cards.prepared, 1);
+      expect(home.cards.unit, 1);
+      expect(home.cards.deck, isNull);
+      expect(home.cards.reinforce, isTrue);
+      await _settle(tester);
+
+      expect(home.user.spent, 1);
+      expect(home.openedRoute, '/kartyquiz');
+      expect(home.openedThroughPortal, isTrue);
+      final session = home.openedArguments! as KartySessionArgs;
+      expect(session.unit.number, 1);
+      expect(session.reinforce, isTrue);
+      expect(session.deck, isNull);
+    });
+
+    testWidgets('bütün kelimeler pekişince basılmaz, bilet gitmez',
+        (tester) async {
+      final home = await _pump(tester, path: _pastUnitPath(consolidated: 16));
+      await _showFirstGate(tester);
+      expect(find.text('16/16 kelime'), findsOneWidget);
+      expect(_gateIgnored(tester, _gateDone), isTrue);
+
+      await tester.tap(_gate(_gateDone), warnIfMissed: false);
+      await _settle(tester);
+      expect(home.cards.prepared, 0);
+      expect(home.user.spent, 0);
+      expect(home.openedRoute, isNull);
+    });
+
+    testWidgets('desteleri bitmemiş ünitenin kapısı basılmaz', (tester) async {
+      final home = await _pump(tester, path: _pastUnitPath(consolidated: 13));
+      // Ünite 2'nin kapısı: şu anki destenin altında, kilitli.
+      expect(_gateIgnored(tester, _gateLocked), isTrue);
+      await tester.tap(_gate(_gateLocked), warnIfMissed: false);
+      await _settle(tester);
+      expect(home.cards.prepared, 0);
+      expect(home.user.spent, 0);
+      expect(home.openedRoute, isNull);
+    });
   });
 
   testWidgets('dokununca sayaç düşer, oyun sahne bitmeden açılmaz',
