@@ -25,6 +25,16 @@ on:
         description: "App Store Connect'e yükle"
         type: boolean
         default: true
+      # Arm64 makineleri doluyken iş hiç başlamadan 15 dakikada düşüyor
+      # ("not acquired by Runner", 23 Ara 2026, iki kez). Intel havuzu ayrı;
+      # macos-26-intel'de de Xcode 26.6 var.
+      runner:
+        description: "macOS makinesi"
+        type: choice
+        options:
+          - macos-26
+          - macos-26-intel
+        default: macos-26
 
 permissions:
   contents: read
@@ -35,7 +45,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 60
     env:
       FLUTTER_VERSION: 3.44.2
