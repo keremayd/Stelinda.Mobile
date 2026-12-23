@@ -9,6 +9,7 @@ import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/loading_skeleton.dart';
 import 'package:stelinda/ui/widgets/word_collection_tile.dart';
 import 'package:provider/provider.dart';
+import 'package:stelinda/Utils/AppNotifier.dart';
 
 class WordCollectionScreen extends StatefulWidget {
   const WordCollectionScreen({super.key});
@@ -113,13 +114,11 @@ class _WordCollectionScreenState extends State<WordCollectionScreen> {
     } catch (_) {
       if (!mounted || generation != _generation) return;
       setState(() => _loadingMore = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.l10n.wordsMoreFailed),
-        action: SnackBarAction(
-          label: context.l10n.commonTryAgain,
-          onPressed: _loadMore,
-        ),
-      ));
+      AppNotifier.error(
+        context.l10n.wordsMoreFailed,
+        actionLabel: context.l10n.commonTryAgain,
+        onAction: _loadMore,
+      );
     }
   }
 
@@ -129,17 +128,15 @@ class _WordCollectionScreenState extends State<WordCollectionScreen> {
     await service.ready;
     if (!mounted) return;
     if (service.isMuted.value) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.l10n.wordsSoundOff),
-        action: SnackBarAction(
-          label: context.l10n.wordsTurnSoundOn,
-          onPressed: () async {
-            await service.setMuted(false);
-            if (mounted) await _playAudible(item, service);
-          },
-        ),
-      ));
+      AppNotifier.info(
+        context.l10n.wordsSoundOff,
+        icon: NoticeIcon.sound,
+        actionLabel: context.l10n.wordsTurnSoundOn,
+        onAction: () async {
+          await service.setMuted(false);
+          if (mounted) await _playAudible(item, service);
+        },
+      );
       return;
     }
     await _playAudible(item, service);

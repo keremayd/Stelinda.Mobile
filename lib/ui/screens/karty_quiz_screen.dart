@@ -944,7 +944,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
     }
 
     if (!mounted) return;
-    AppNotifier.showMessage(context.l10n.kartyLoadError);
+    AppNotifier.error(context.l10n.kartyLoadError);
   }
 
   void _restartCurrentKarty() {
@@ -1046,7 +1046,7 @@ class _KartyQuizScreenState extends State<KartyQuizScreen> {
       duration.value = _secondsFor(kartyProvider.cards.first);
       isFinished.value = false;
       timeBarResetNotifier.value += 1;
-      AppNotifier.showMessage(context.l10n.commonErrorRetry);
+      AppNotifier.error(context.l10n.commonErrorRetry);
     }
   }
 

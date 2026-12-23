@@ -211,19 +211,22 @@ class _LeagueScreenState extends State<LeagueScreen>
       switch (action) {
         case LeagueMemberReport(:final reason):
           final sent = await users.reportUser(entry.userId, reason);
-          AppNotifier.showMessage(
-              sent ? l10n.leagueReportSent : l10n.leagueModerationFailed);
+          if (sent) {
+            AppNotifier.success(l10n.leagueReportSent);
+          } else {
+            AppNotifier.error(l10n.leagueModerationFailed);
+          }
         case LeagueMemberBlock():
           final blocked = await users.blockUser(entry.userId);
           if (!blocked) {
-            AppNotifier.showMessage(l10n.leagueModerationFailed);
+            AppNotifier.error(l10n.leagueModerationFailed);
             return;
           }
-          AppNotifier.showMessage(l10n.leagueBlockDone(entry.displayName));
+          AppNotifier.success(l10n.leagueBlockDone(entry.displayName));
           if (mounted) await _refreshLeague();
       }
     } catch (_) {
-      AppNotifier.showMessage(l10n.leagueModerationFailed);
+      AppNotifier.error(l10n.leagueModerationFailed);
     }
   }
 

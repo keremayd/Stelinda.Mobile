@@ -187,7 +187,7 @@ class ProfileCard extends StatelessWidget {
       case SettingsAction.rateApp:
         if (!await AppReview.openStorePage()) {
           if (!context.mounted) return;
-          AppNotifier.showMessage(context.l10n.settingsRateOpenFailed);
+          AppNotifier.error(context.l10n.settingsRateOpenFailed);
         }
       case SettingsAction.terms:
         await LegalDocumentScreen.open(context, LegalDocument.terms);
@@ -196,7 +196,7 @@ class ProfileCard extends StatelessWidget {
       case SettingsAction.manageSubscription:
         if (!await SubscriptionManagement.open()) {
           if (!context.mounted) return;
-          AppNotifier.showMessage(context.l10n.subscriptionOpenFailed);
+          AppNotifier.error(context.l10n.subscriptionOpenFailed);
         }
       case SettingsAction.signOut:
         await AuthService(Dio()).signOut(context);

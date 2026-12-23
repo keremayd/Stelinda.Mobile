@@ -136,7 +136,7 @@ class _ProfilePhotoWidgetState extends State<ProfilePhotoWidget>
       if (!closed) list.value = value;
     }, onError: (Object _) {
       if (closed) return;
-      AppNotifier.showMessage(l10n.avatarLoadFailed);
+      AppNotifier.error(l10n.avatarLoadFailed);
       final open = sheetContext;
       if (open != null && open.mounted) Navigator.of(open).pop();
     }));
@@ -187,7 +187,7 @@ class _ProfilePhotoWidgetState extends State<ProfilePhotoWidget>
 
     if (!mounted) return;
     if (saved) {
-      AppNotifier.showMessage(l10n.avatarUpdated);
+      AppNotifier.success(l10n.avatarUpdated);
     } else if (wantsPremium != null) {
       await PremiumScreen.open(
         context,

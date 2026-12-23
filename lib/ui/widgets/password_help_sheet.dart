@@ -22,7 +22,7 @@ Future<void> showPasswordHelpSheet(BuildContext context) =>
           final copied = l10n.passwordHelpCopied;
           Navigator.of(sheetContext).pop();
           if (!await SupportContact.compose(subject: subject)) {
-            AppNotifier.showMessage(copied);
+            AppNotifier.success(copied);
           }
         },
         onClose: () => Navigator.of(sheetContext).pop(),

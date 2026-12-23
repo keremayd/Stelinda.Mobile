@@ -37,7 +37,6 @@ class _QuestsScreenState extends State<QuestsScreen>
     with WidgetsBindingObserver, RouteAware, TickerProviderStateMixin {
   static const _backgroundColor = Color(0xFF041227);
   static const _cardBorderColor = Color(0xFF0B2143);
-  static const _iconTileColor = Color(0xFF0C2244);
   static const _progressColor = Color(0xFFFFC93A);
 
   /// Kuponun tonları (§2.2): yüz iç panel `0C2244`, kalınlık ve boş adım
@@ -223,8 +222,9 @@ class _QuestsScreenState extends State<QuestsScreen>
     // alınabilir kalıyor. Kutlama çalıştırmak yanlış olurdu — kullanıcı
     // "0 bilet" görüp ödülü kaybettiğini sanıyordu.
     if (result.blockedByCap) {
-      AppNotifier.showMessage(
+      AppNotifier.info(
         context.l10n.questsTicketsFull,
+        icon: NoticeIcon.ticket,
       );
       return;
     }
@@ -264,17 +264,17 @@ class _QuestsScreenState extends State<QuestsScreen>
 
     if (result.blockedByCap) {
       // Talep tüketilmedi: koruma harcanınca aynı gün yine alınabilir.
-      AppNotifier.showMessage(
+      AppNotifier.info(
         context.l10n.questsFreezeCap(result.freezeCap),
-        color: _iconTileColor,
+        icon: NoticeIcon.freeze,
       );
       return;
     }
     if (!result.claimed) return;
 
-    AppNotifier.showMessage(
+    AppNotifier.success(
       context.l10n.questsFreezeClaimed,
-      color: _iconTileColor,
+      icon: NoticeIcon.freeze,
     );
     // Koruma sayısı ana ekranın üst şeridiyle senkron kalsın.
     try {
@@ -1745,16 +1745,16 @@ class _FreezeRewardState extends State<_FreezeReward>
   void _onTap() {
     if (widget.isClaiming) return;
     if (widget.claimed) {
-      AppNotifier.showMessage(
+      AppNotifier.info(
         context.l10n.questsFreezeTodayClaimed,
-        color: _QuestsScreenState._iconTileColor,
+        icon: NoticeIcon.freeze,
       );
       return;
     }
     if (!widget.ready) {
-      AppNotifier.showMessage(
+      AppNotifier.info(
         context.l10n.questsFreezeAfterAll,
-        color: _QuestsScreenState._iconTileColor,
+        icon: NoticeIcon.freeze,
       );
       return;
     }

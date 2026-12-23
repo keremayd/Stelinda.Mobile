@@ -9,6 +9,7 @@ import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/karty_unit_marks.dart';
 import 'package:stelinda/ui/widgets/quest_icons.dart';
 import 'package:stelinda/ui/widgets/quest_reward_celebration.dart';
+import 'package:stelinda/Utils/AppNotifier.dart';
 
 /// Karty Yolu'nda yeni bir ünitenin açıldığı an.
 ///
@@ -93,9 +94,7 @@ class _KartyUnitUnlockScreenState extends State<KartyUnitUnlockScreen>
     }
 
     setState(() => _submitting = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.l10n.unitSaveFailed)),
-    );
+    AppNotifier.error(context.l10n.unitSaveFailed);
   }
 
   @override

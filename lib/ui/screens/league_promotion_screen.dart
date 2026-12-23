@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:stelinda/models/responses/LeagueProgressResponse.dart';
 import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/league_badge_mark.dart';
+import 'package:stelinda/Utils/AppNotifier.dart';
 
 class LeaguePromotionScreen extends StatefulWidget {
   const LeaguePromotionScreen({
@@ -80,11 +81,7 @@ class _LeaguePromotionScreenState extends State<LeaguePromotionScreen>
     }
 
     setState(() => _isSubmitting = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(context.l10n.leagueSaveFailed),
-      ),
-    );
+    AppNotifier.error(context.l10n.leagueSaveFailed);
   }
 
   /// Lig adı kullanıcının dilinde; anahtar tanınmazsa gelen ad.

@@ -112,7 +112,7 @@ class PremiumScreen extends StatefulWidget {
     final offer = await store.loadOffer();
     if (!context.mounted) return;
     if (offer == null) {
-      AppNotifier.showMessage(l10n.premiumStoreUnavailable);
+      AppNotifier.error(l10n.premiumStoreUnavailable);
       return;
     }
 
@@ -128,16 +128,16 @@ class PremiumScreen extends StatefulWidget {
           } else if (route.isActive) {
             navigator.removeRoute(route);
           }
-          AppNotifier.showMessage(l10n.premiumWelcome);
+          AppNotifier.success(l10n.premiumWelcome, icon: NoticeIcon.premium);
           if (guideAfterGame) {
             PremiumAvatarGuide.deferUntilAfterGame(avatarKey: avatarKey);
           } else {
             PremiumAvatarGuide.start(avatarKey: avatarKey);
           }
         case PremiumPurchaseResult.failed:
-          AppNotifier.showMessage(l10n.premiumPurchaseFailed);
+          AppNotifier.error(l10n.premiumPurchaseFailed);
         case PremiumPurchaseResult.pending:
-          AppNotifier.showMessage(l10n.premiumPurchasePending);
+          AppNotifier.info(l10n.premiumPurchasePending, icon: NoticeIcon.clock);
         case PremiumPurchaseResult.canceled:
           break;
       }
@@ -149,7 +149,7 @@ class PremiumScreen extends StatefulWidget {
         entry: entry,
         onPurchase: (plan) async {
           if (!await store.buy(plan)) {
-            AppNotifier.showMessage(l10n.premiumPurchaseFailed);
+            AppNotifier.error(l10n.premiumPurchaseFailed);
           }
         },
         onRestore: () async {
@@ -157,7 +157,8 @@ class PremiumScreen extends StatefulWidget {
           // Etkin abonelik yoksa StoreKit hiçbir şey döndürmez.
           restoreWait?.cancel();
           restoreWait = Timer(const Duration(seconds: 8),
-              () => AppNotifier.showMessage(l10n.premiumNothingToRestore));
+              () => AppNotifier.info(l10n.premiumNothingToRestore,
+                  icon: NoticeIcon.premium));
         },
         onTerms: () => LegalDocumentScreen.open(context, LegalDocument.terms),
         onPrivacy: () =>

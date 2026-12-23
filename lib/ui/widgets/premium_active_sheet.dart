@@ -20,7 +20,7 @@ Future<void> showPremiumActiveSheet(BuildContext context) =>
           final failed = sheetContext.l10n.premiumManageFailed;
           Navigator.of(sheetContext).pop();
           if (!await SubscriptionManagement.open()) {
-            AppNotifier.showMessage(failed);
+            AppNotifier.error(failed);
           }
         },
         onClose: () => Navigator.of(sheetContext).pop(),

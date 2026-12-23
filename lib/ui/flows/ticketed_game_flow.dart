@@ -65,7 +65,7 @@ Future<bool> spendTicketForGame(
   // oynayabileceğini ve beklemek istemiyorsa ne olduğunu birlikte anlatır.
   if (apiResponse.errorCode != _noLivesErrorCode) {
     scoreProvider.setLives(before);
-    AppNotifier.showMessage(currentL10n.gameOpenFailed);
+    AppNotifier.error(currentL10n.gameOpenFailed);
     return false;
   }
 

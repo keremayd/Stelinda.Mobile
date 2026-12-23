@@ -197,7 +197,7 @@ class AuthService {
 
     userProvider.clearUser();
 
-    AppNotifier.showMessage(currentL10n.signedOut, color: Colors.green);
+    AppNotifier.success(currentL10n.signedOut);
   }
 
   /// Hesap sunucuda silindikten sonra: uygulama baştan (hoş geldin ekranı)
@@ -214,7 +214,7 @@ class AuthService {
 
     userProvider.clearUser();
 
-    AppNotifier.showMessage(currentL10n.accountDeleted, color: Colors.green);
+    AppNotifier.success(currentL10n.accountDeleted);
   }
   
   Future<ApiResponse<AuthenticateResponse>> signInWithGoogle(BuildContext context) async {

@@ -56,7 +56,7 @@ class TokenInterceptor extends Interceptor {
         err.type == DioErrorType.sendTimeout ||
         err.type == DioErrorType.receiveTimeout ||
         err.type == DioErrorType.other) {
-      AppNotifier.showMessage(currentL10n.networkTimeout);
+      AppNotifier.error(currentL10n.networkTimeout);
 
       return handler.next(err);
     }
