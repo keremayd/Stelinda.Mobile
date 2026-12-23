@@ -1,4 +1,4 @@
-Përditësimi i fundit: 4 dhjetor 2026
+Përditësimi i fundit: 23 dhjetor 2026
 
 Këto kushte rregullojnë përdorimin e aplikacionit Stelinda. Duke krijuar një llogari ose duke përdorur aplikacionin, këto kushte pranohen. Stelinda zhvillohet dhe ofrohet nga Kerem Aydın.
 
@@ -14,7 +14,7 @@ Stelinda është një aplikacion i lojëzuar për të mësuar fjalë dhe artikuj
 
 ## Rregullat e komunitetit
 
-- Nuk lejohen emra dhe foto që shqetësojnë, fyejnë të tjerët ose janë të paligjshme.
+- Nuk lejohen emra që shqetësojnë, fyejnë të tjerët ose janë të paligjshme.
 - Një përdorues në renditje mund të raportohet ose të bllokohet nga aplikacioni. Raportimet shqyrtohen; përmbajtja që shkel rregullat hiqet dhe, nëse duhet, llogaria pezullohet ose mbyllet.
 - Mashtrimi, përdorimi i mjeteve automatike ose shfrytëzimi i dobësive të aplikacionit është i ndaluar.
 

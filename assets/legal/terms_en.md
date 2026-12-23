@@ -1,4 +1,4 @@
-Last updated: 4 December 2026
+Last updated: 23 December 2026
 
 These terms govern the use of the Stelinda app. By creating an account or using the app, you accept these terms. Stelinda is developed and provided by Kerem Aydın.
 
@@ -14,7 +14,7 @@ Stelinda is a gamified app for learning German words and articles. Content, feat
 
 ## Community rules
 
-- Names and pictures that harass, insult or are unlawful may not be used.
+- Names that harass, insult or are unlawful may not be used.
 - A user in the rankings can be reported or blocked from within the app. Reports are reviewed; content that breaks the rules is removed and, if necessary, the account is suspended or closed.
 - Cheating, using automated tools or exploiting flaws in the app is prohibited.
 

@@ -1,3 +1,2 @@
 /* İngilizce telefonlarda izin pencerelerinin metni (Info.plist'teki Türkçenin karşılığı). */
-"NSCameraUsageDescription" = "Stelinda uses the camera so you can take your profile photo.";
-"NSPhotoLibraryUsageDescription" = "Stelinda accesses your photos so you can choose your profile photo from your library.";
+/* 23 Ara 2026: kamera ve galeri izinleri kalktı (profil resmi yalnız avatar). Dosya ve klasör dilin Ayarlar'da listelenmesi için kalıyor. */

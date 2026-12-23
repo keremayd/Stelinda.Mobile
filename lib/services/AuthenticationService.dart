@@ -369,9 +369,10 @@ class AuthService {
     return apiResponse;
   }
 
-  /// Kayıt fotoğrafsız: yeni kullanıcı profilde baş harfleriyle görünür,
-  /// fotoğrafını sonra profilden ekler. Önceden beş hazır memojiden biri
-  /// (her biri 3–5 MB) yükleniyordu (kaldırıldı, 24 Kas 2026, kullanıcı).
+  /// Kayıt fotoğrafsız: sunucu yeni hesaba rastgele bir avatar verir,
+  /// kullanıcı sonra profilden başka bir avatar seçebilir (fotoğraf yükleme
+  /// 23 Ara 2026'da kalktı). Önceden beş hazır memojiden biri (her biri
+  /// 3–5 MB) yükleniyordu (kaldırıldı, 24 Kas 2026, kullanıcı).
   Future<ApiResponse<Map<String, dynamic>>> signUp(SignUpRequest request, BuildContext context) async {
     FormData formData = FormData.fromMap({
       // Sunucunun alan adı eskiden kalma: görünen ad `firstName`'de gider.

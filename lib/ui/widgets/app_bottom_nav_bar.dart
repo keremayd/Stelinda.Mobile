@@ -20,10 +20,14 @@ class AppBottomNavBar extends StatelessWidget {
     super.key,
     required this.selectedIndex,
     required this.onTap,
+    this.pressDemos = const {},
   });
 
   final int selectedIndex;
   final ValueChanged<int> onTap;
+
+  /// Sekmeye kullanıcının yerine basma (rehberli geçiş); indekse göre.
+  final Map<int, Listenable> pressDemos;
 
   static const _backgroundColor = Color(0xFF041227);
   static const _curveColor = Color(0xFF0B2143);
@@ -106,6 +110,7 @@ class AppBottomNavBar extends StatelessWidget {
                 shadowColor: selected ? _curveColor : _backgroundColor,
                 fontSize: 21 * scale,
                 onPressed: () => onTap(index),
+                pressDemo: pressDemos[index],
                 child: AnimatedOpacity(
                   duration: const Duration(milliseconds: 180),
                   opacity: selected ? 1 : 0.72,

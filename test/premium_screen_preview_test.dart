@@ -124,6 +124,28 @@ void main() {
     expect(freeze.dy, lessThan(tickets.dy));
   });
 
+  testWidgets('Avatardan gelince tabloda özel avatarlar önde', (tester) async {
+    tester.view.physicalSize = _phone;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      home: PremiumScreen(
+        offer: _offer,
+        entry: PremiumEntry.avatars,
+        onPurchase: (_) {},
+        onRestore: () {},
+        onTerms: () {},
+        onPrivacy: () {},
+      ),
+    ));
+    await tester.pump(const Duration(milliseconds: 100));
+    final content = tester.getTopLeft(find.text('Tüm öğrenme içeriği'));
+    final avatars = tester.getTopLeft(find.text('Özel avatarlar'));
+    final tickets = tester.getTopLeft(find.text('Sınırsız bilet'));
+    expect(content.dy, lessThan(avatars.dy));
+    expect(avatars.dy, lessThan(tickets.dy));
+  });
+
   testWidgets('Önizleme: tablo ve plan adımı', (tester) async {
     const gap = 24.0;
     tester.view.physicalSize =

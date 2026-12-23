@@ -359,10 +359,20 @@ class AppLocalizationsSq extends AppLocalizations {
   String get profilePhotoChange => 'Ndrysho foton e profilit';
 
   @override
-  String get profilePhotoUpdated => 'Fotoja e profilit u përditësua.';
+  String get avatarSheetTitle => 'Fotoja e profilit';
 
   @override
-  String get profilePhotoFailed => 'Fotoja nuk u ngarkua. Provo përsëri.';
+  String get avatarSaveFailed =>
+      'Fotoja e profilit nuk u ruajt. Provo përsëri.';
+
+  @override
+  String get avatarLoadFailed => 'Avatarët nuk u ngarkuan. Provo përsëri.';
+
+  @override
+  String get avatarPremiumHeading => 'VETËM PËR PREMIUM';
+
+  @override
+  String get avatarUpdated => 'Fotoja e profilit u përditësua.';
 
   @override
   String get pathBackToCurrent => 'Kthehu te pakoja jote';
@@ -722,6 +732,9 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get premiumAllContent => 'Të gjitha mësimet';
+
+  @override
+  String get premiumAvatars => 'Avatarë ekskluzivë';
 
   @override
   String get premiumHeadlineStart => 'Ngrije gjermanishten\n';

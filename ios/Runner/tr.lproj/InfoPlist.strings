@@ -1,3 +1,2 @@
 /* İzin pencerelerinin Türkçe metni (Info.plist ile aynı). Klasörün varlığı iOS'a uygulamanın Türkçe olduğunu da söyler: Ayarlar → Stelinda → Dil listesinde görünür. */
-"NSCameraUsageDescription" = "Profil fotoğrafını kamerayla çekebilmen için kameraya erişilir.";
-"NSPhotoLibraryUsageDescription" = "Profil fotoğrafını galerinden seçebilmen için fotoğraflarına erişilir.";
+/* 23 Ara 2026: kamera ve galeri izinleri kalktı (profil resmi yalnız avatar). Dosya ve klasör dilin Ayarlar'da listelenmesi için kalıyor. */

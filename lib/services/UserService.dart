@@ -1,16 +1,17 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:stelinda/models/responses/ProfileLearningStatsResponse.dart';
+import 'package:stelinda/models/responses/avatar_list_response.dart';
 import 'package:stelinda/models/responses/word_collection_response.dart';
 import 'package:stelinda/models/responses/DailyActivityResponse.dart';
 import 'package:stelinda/models/responses/ScoreWithLivesResponse.dart';
 import 'package:stelinda/models/responses/UpdateLivesResponse.dart';
 import 'package:stelinda/models/responses/UpdateScoreResponse.dart';
 import 'package:stelinda/models/responses/AcknowledgeLeaguePromotionResponse.dart';
+import 'package:stelinda/services/FileService.dart';
 import 'package:stelinda/services/account_deletion.dart';
 import 'package:provider/provider.dart';
 
@@ -137,6 +138,26 @@ class UserService {
     if (displayName != null && context.mounted) {
       unawaited(Provider.of<UserProvider>(context, listen: false)
           .syncDisplayName(displayName));
+    }
+
+    // Profil resmi de (avatar ya da fotoğraf): anahtar değiştiyse iner.
+    final photoKey = apiResponse.data!.profilePhotoKey;
+    final photoUrl = apiResponse.data!.profilePhotoUrl;
+    if (photoKey != null && photoUrl != null && userId != null && context.mounted) {
+      try {
+        final files = Provider.of<LocalFileService>(context, listen: false);
+        final userProvider = Provider.of<UserProvider>(context, listen: false);
+        unawaited(files
+            .syncProfilePhoto(
+              key: photoKey,
+              url: photoUrl,
+              userId: userId,
+              userProvider: userProvider,
+            )
+            .catchError((_) {}));
+      } on ProviderNotFoundException {
+        // Önizleme ve testlerde dosya servisi yok; resim eşitlenmez.
+      }
     }
 
     return apiResponse;
@@ -342,24 +363,35 @@ class UserService {
     return apiResponse;
   }
 
-  Future<ApiResponse<UploadUserFileResponse>> updateProfilePhotoById(
-      File file) async {
+  /// Profil resmi penceresinin avatarları (22 Ara 2026).
+  Future<AvatarListResponse> avatars() async {
     final userId = await _storage.read(key: 'userId');
-    final formData = FormData.fromMap({
-      'file': await MultipartFile.fromFile(
-        file.path,
-        filename: file.path.split('/').last,
-      ),
-    });
-    final response =
-        await _dio.post('users/$userId/upload-profile-photo', data: formData);
+    final response = await _dio.get('users/$userId/avatars');
+    final apiResponse = ApiResponse<AvatarListResponse>.fromJson(
+      response.data,
+      (data) => AvatarListResponse.fromJson(data as Map<String, dynamic>),
+    );
+    final data = apiResponse.data;
+    if (apiResponse.errorCode != null || data == null) {
+      throw StateError('Avatarlar alınamadı.');
+    }
+    return data;
+  }
 
-    var apiResponse = ApiResponse<UploadUserFileResponse>.fromJson(
+  /// Avatarı profil resmi yapar; yanıtta resmin anahtarı ve imzalı adresi.
+  Future<UploadUserFileResponse> setAvatar(String key) async {
+    final userId = await _storage.read(key: 'userId');
+    final response =
+        await _dio.put('users/$userId/avatar', data: {'key': key});
+    final apiResponse = ApiResponse<UploadUserFileResponse>.fromJson(
       response.data,
       (data) => UploadUserFileResponse.fromJson(data as Map<String, dynamic>),
     );
-
-    return apiResponse;
+    final data = apiResponse.data;
+    if (apiResponse.errorCode != null || data == null) {
+      throw StateError('Avatar kaydedilemedi.');
+    }
+    return data;
   }
 }
 

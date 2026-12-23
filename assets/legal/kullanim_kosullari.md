@@ -1,4 +1,4 @@
-Son güncelleme: 4 Aralık 2026
+Son güncelleme: 23 Aralık 2026
 
 Bu koşullar Stelinda uygulamasının kullanımını düzenler. Hesap açılarak ya da uygulama kullanılarak bu koşullar kabul edilmiş olur. Stelinda, Kerem Aydın tarafından geliştirilir ve sunulur.
 
@@ -14,7 +14,7 @@ Stelinda, Almanca kelime ve artikel öğrenmek için oyunlaştırılmış bir uy
 
 ## Topluluk kuralları
 
-- Başkalarını rahatsız eden, aşağılayan ya da yasa dışı ad ve görsel kullanılamaz.
+- Başkalarını rahatsız eden, aşağılayan ya da yasa dışı ad kullanılamaz.
 - Sıralamadaki bir kullanıcı uygulamadan bildirilebilir ya da engellenebilir. Bildirimler incelenir; kurallara aykırı içerik kaldırılır, gerekirse hesap askıya alınır ya da kapatılır.
 - Hile yapmak, otomatik araç kullanmak ya da uygulamanın açıklarından yararlanmak yasaktır.
 

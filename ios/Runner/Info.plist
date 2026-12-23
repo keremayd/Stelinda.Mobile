@@ -34,10 +34,6 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>Profil fotoğrafını kamerayla çekebilmen için kameraya erişilir.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Profil fotoğrafını galerinden seçebilmen için fotoğraflarına erişilir.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

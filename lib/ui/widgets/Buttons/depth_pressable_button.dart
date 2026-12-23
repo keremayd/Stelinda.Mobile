@@ -5,6 +5,12 @@ import 'app_button_style.dart';
 import 'press_haptic.dart';
 import 'package:flutter/material.dart';
 
+/// [DepthPressableButton.pressDemo] için sinyal: [press] düğmeyi kullanıcının
+/// yerine basılmış gibi çökertir (rehberli geçiş, 23 Ara 2026).
+class PressDemoSignal extends ChangeNotifier {
+  void press() => notifyListeners();
+}
+
 class DepthPressableButton extends StatefulWidget {
   const DepthPressableButton({
     super.key,
@@ -22,6 +28,7 @@ class DepthPressableButton extends StatefulWidget {
     this.fontWeight = AppTypography.action,
     this.enabled = true,
     this.haptic = true,
+    this.pressDemo,
   }) : assert(
           (text == null) != (child == null),
           'Provide exactly one of text or child.',
@@ -48,6 +55,11 @@ class DepthPressableButton extends StatefulWidget {
   /// gibi hissediliyordu (4 Ara 2026, kullanıcı).
   final bool haptic;
 
+  /// Kullanıcının yerine basma (rehberli geçiş, 23 Ara 2026): her
+  /// bildirimde yüz dokunulmuş gibi çöker ve kalkar, titreşir. [onPressed]
+  /// çağrılmaz; basılınca olacak işi çağıran kendisi yapar.
+  final Listenable? pressDemo;
+
   @override
   State<DepthPressableButton> createState() => _DepthPressableButtonState();
 }
@@ -69,8 +81,24 @@ class _DepthPressableButtonState extends State<DepthPressableButton> {
   bool _releasePending = false;
 
   @override
+  void initState() {
+    super.initState();
+    widget.pressDemo?.addListener(_demoPress);
+  }
+
+  void _demoPress() {
+    if (!mounted || !widget.enabled) return;
+    _press();
+    _unpress();
+  }
+
+  @override
   void didUpdateWidget(covariant DepthPressableButton oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.pressDemo != widget.pressDemo) {
+      oldWidget.pressDemo?.removeListener(_demoPress);
+      widget.pressDemo?.addListener(_demoPress);
+    }
     if (!widget.enabled) {
       _hold?.cancel();
       _hold = null;
@@ -80,6 +108,7 @@ class _DepthPressableButtonState extends State<DepthPressableButton> {
 
   @override
   void dispose() {
+    widget.pressDemo?.removeListener(_demoPress);
     _hold?.cancel();
     super.dispose();
   }

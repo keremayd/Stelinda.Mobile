@@ -11,6 +11,7 @@ UploadUserFileResponse _$UploadUserFileResponseFromJson(
     UploadUserFileResponse(
       id: json['id'] as String,
       signedUrl: json['signedUrl'] as String,
+      profilePhoto: json['profilePhoto'] as String?,
     );
 
 Map<String, dynamic> _$UploadUserFileResponseToJson(
@@ -18,4 +19,5 @@ Map<String, dynamic> _$UploadUserFileResponseToJson(
     <String, dynamic>{
       'id': instance.id,
       'signedUrl': instance.signedUrl,
+      'profilePhoto': instance.profilePhoto,
     };

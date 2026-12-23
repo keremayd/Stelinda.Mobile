@@ -1,12 +1,14 @@
 import 'package:stelinda/l10n/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:stelinda/providers/ProfileLearningStatsProvider.dart';
+import 'package:stelinda/services/premium_avatar_guide.dart';
 import 'package:stelinda/services/UserService.dart';
 import 'package:stelinda/ui/screens/league_screen.dart';
 import 'package:stelinda/ui/screens/premium_screen.dart';
 import 'package:stelinda/ui/screens/profile_screen.dart';
 import 'package:stelinda/ui/screens/quests_screen.dart';
 import 'package:stelinda/ui/widgets/Popups/streak_at_risk_popup.dart';
+import 'package:stelinda/ui/widgets/Buttons/depth_pressable_button.dart';
 import 'package:stelinda/ui/widgets/app_bottom_nav_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -39,6 +41,14 @@ class _NavbarWidgetState extends State<NavbarWidget>
   int _selectedIndex = 0;
   static const _backgroundColor = Color(0xFF041227);
 
+  /// Rehberli geçişte Profil sekmesine kullanıcının yerine basmak için.
+  final _profilePressDemo = PressDemoSignal();
+
+  /// Rehberli geçişte alt menüde seçili görünen sekme; sayfa henüz
+  /// değişmedi. Seçilmemiş karo menüyle aynı renkte, basılınca yalnız
+  /// simgesi kıpırdıyordu: önce seçili renge döner, sonra basılır.
+  int? _litTab;
+
   static List<Widget> _pages = [
     HomeScreen(),
     QuestsScreen(),
@@ -51,6 +61,7 @@ class _NavbarWidgetState extends State<NavbarWidget>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     NavbarWidget.requestedTab.addListener(_applyRequestedTab);
+    PremiumAvatarGuide.requests.addListener(_onAvatarGuide);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _recordDailyActivity();
       _syncLanguage();
@@ -63,8 +74,33 @@ class _NavbarWidgetState extends State<NavbarWidget>
     setState(() => _selectedIndex = index);
   }
 
+  /// Premium alındı: Profil sekmesine basılmış gibi geçilir, profil kartı
+  /// pencereyi açar (`PremiumAvatarGuide`). Profildeyse sekme değişmez.
+  Future<void> _onAvatarGuide() async {
+    final request = PremiumAvatarGuide.requests.value;
+    if (request == null) return;
+    PremiumAvatarGuide.requests.value = null;
+    await Future<void>.delayed(PremiumAvatarGuide.settle);
+    if (!mounted) return;
+    if (_selectedIndex != NavbarWidget.profileTabIndex) {
+      setState(() => _litTab = NavbarWidget.profileTabIndex);
+      await Future<void>.delayed(PremiumAvatarGuide.tabLight);
+      if (!mounted) return;
+      _profilePressDemo.press();
+      await Future<void>.delayed(PremiumAvatarGuide.tabPress);
+      if (!mounted) return;
+      setState(() {
+        _selectedIndex = NavbarWidget.profileTabIndex;
+        _litTab = null;
+      });
+    }
+    PremiumAvatarGuide.sheetRequest.value = request;
+  }
+
   @override
   void dispose() {
+    PremiumAvatarGuide.requests.removeListener(_onAvatarGuide);
+    _profilePressDemo.dispose();
     NavbarWidget.requestedTab.removeListener(_applyRequestedTab);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -169,8 +205,9 @@ class _NavbarWidgetState extends State<NavbarWidget>
         child: _pages[_selectedIndex],
       ),
       bottomNavigationBar: AppBottomNavBar(
-        selectedIndex: _selectedIndex,
+        selectedIndex: _litTab ?? _selectedIndex,
         onTap: _onItemTapped,
+        pressDemos: {NavbarWidget.profileTabIndex: _profilePressDemo},
       ),
     );
   }

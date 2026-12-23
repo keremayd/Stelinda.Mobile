@@ -1,3 +1,4 @@
+import 'package:stelinda/services/premium_avatar_guide.dart';
 import 'package:stelinda/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:math' as math;
@@ -300,6 +301,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     await _maybeShowUnlock();
     if (firstGameToday && playedNow) await DailyReminders.askPermissionOnce();
+    if (!mounted) return;
+    // Bilet penceresinden premium alındıysa avatar seçimine geçiş en sonda
+    // (23 Ara 2026, kullanıcı: "oyundan çıktıktan sonra"). Ünite gelişi
+    // oynuyorsa sonraki dönüşe kalır; geçiş varsa puan bu sefer istenmez.
+    if (_arrivalUnit == null &&
+        ModalRoute.of(context)?.isCurrent == true &&
+        PremiumAvatarGuide.startDeferred()) {
+      return;
+    }
     if (deckMoment) await _askForReview();
   }
 

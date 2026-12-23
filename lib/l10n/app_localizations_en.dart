@@ -364,13 +364,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTitle => 'Settings';
 
   @override
-  String get profilePhotoChange => 'Change profile photo';
+  String get profilePhotoChange => 'Change profile picture';
 
   @override
-  String get profilePhotoUpdated => 'Profile photo updated.';
+  String get avatarSheetTitle => 'Profile picture';
 
   @override
-  String get profilePhotoFailed => 'Couldn\'t upload the photo. Try again.';
+  String get avatarSaveFailed =>
+      'Couldn\'t save the profile picture. Try again.';
+
+  @override
+  String get avatarLoadFailed => 'Couldn\'t load the avatars. Try again.';
+
+  @override
+  String get avatarPremiumHeading => 'PREMIUM ONLY';
+
+  @override
+  String get avatarUpdated => 'Profile picture updated.';
 
   @override
   String get pathBackToCurrent => 'Back to your deck';
@@ -743,6 +753,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumAllContent => 'All learning content';
+
+  @override
+  String get premiumAvatars => 'Exclusive avatars';
 
   @override
   String get premiumHeadlineStart => 'Take your German\n';

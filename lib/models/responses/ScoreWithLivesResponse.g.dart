@@ -34,6 +34,8 @@ ScoreWithLivesResponse _$ScoreWithLivesResponseFromJson(
           ? null
           : DateTime.parse(json['premiumUntil'] as String),
       displayName: json['displayName'] as String?,
+      profilePhotoKey: json['profilePhotoKey'] as String?,
+      profilePhotoUrl: json['profilePhotoUrl'] as String?,
     );
 
 Map<String, dynamic> _$ScoreWithLivesResponseToJson(
@@ -54,4 +56,6 @@ Map<String, dynamic> _$ScoreWithLivesResponseToJson(
       'isPremium': instance.isPremium,
       'premiumUntil': instance.premiumUntil?.toIso8601String(),
       'displayName': instance.displayName,
+      'profilePhotoKey': instance.profilePhotoKey,
+      'profilePhotoUrl': instance.profilePhotoUrl,
     };

@@ -66,6 +66,14 @@ class ScoreWithLivesResponse {
   /// Eski sunucu göndermez, null okunur ve kopya olduğu gibi kalır.
   String? displayName;
 
+  /// Profil resminin nesne anahtarı: yüklenen fotoğraf, seçilen ya da
+  /// varsayılan avatar (22 Ara 2026). Cihazdaki kopya anahtar değişince
+  /// tazelenir. Eski sunucu göndermez, null okunur.
+  String? profilePhotoKey;
+
+  /// Profil resminin imzalı adresi.
+  String? profilePhotoUrl;
+
   ScoreWithLivesResponse({
     required this.score,
     required this.experience,
@@ -82,6 +90,8 @@ class ScoreWithLivesResponse {
     this.isPremium = false,
     this.premiumUntil,
     this.displayName,
+    this.profilePhotoKey,
+    this.profilePhotoUrl,
   });
 
   factory ScoreWithLivesResponse.fromJson(Map<String, dynamic> json) =>

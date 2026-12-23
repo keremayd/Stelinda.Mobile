@@ -691,20 +691,38 @@ abstract class AppLocalizations {
   /// No description provided for @profilePhotoChange.
   ///
   /// In tr, this message translates to:
-  /// **'Profil fotoğrafını değiştir'**
+  /// **'Profil resmini değiştir'**
   String get profilePhotoChange;
 
-  /// No description provided for @profilePhotoUpdated.
+  /// No description provided for @avatarSheetTitle.
   ///
   /// In tr, this message translates to:
-  /// **'Profil fotoğrafı güncellendi.'**
-  String get profilePhotoUpdated;
+  /// **'Profil resmi'**
+  String get avatarSheetTitle;
 
-  /// No description provided for @profilePhotoFailed.
+  /// No description provided for @avatarSaveFailed.
   ///
   /// In tr, this message translates to:
-  /// **'Fotoğraf yüklenemedi. Tekrar dene.'**
-  String get profilePhotoFailed;
+  /// **'Profil resmi kaydedilemedi. Tekrar dene.'**
+  String get avatarSaveFailed;
+
+  /// No description provided for @avatarLoadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Avatarlar yüklenemedi. Tekrar dene.'**
+  String get avatarLoadFailed;
+
+  /// No description provided for @avatarPremiumHeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'PREMIUM\'A ÖZEL'**
+  String get avatarPremiumHeading;
+
+  /// No description provided for @avatarUpdated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil resmi güncellendi.'**
+  String get avatarUpdated;
 
   /// No description provided for @pathBackToCurrent.
   ///
@@ -1275,6 +1293,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tüm öğrenme içeriği'**
   String get premiumAllContent;
+
+  /// No description provided for @premiumAvatars.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel avatarlar'**
+  String get premiumAvatars;
 
   /// No description provided for @premiumHeadlineStart.
   ///

@@ -107,7 +107,11 @@ Future<bool> spendTicketForGame(
     onGoToQuests: onGoToQuests,
     onGoPremium: PremiumStore.entriesShown
         ? () {
-            if (context.mounted) PremiumScreen.open(context);
+            if (context.mounted) {
+              // Bilet için alan o an oynamak istiyor: avatar seçimine
+              // geçiş oyundan dönüşte (23 Ara 2026, kullanıcı).
+              PremiumScreen.open(context, guideAfterGame: true);
+            }
           }
         : null,
   );
@@ -164,7 +168,15 @@ Future<void> showTicketStatus(
     onGoToQuests: onGoToQuests,
     onGoPremium: PremiumStore.entriesShown
         ? () {
-            if (context.mounted) PremiumScreen.open(context);
+            if (context.mounted) {
+              // Bileti bitmişse o an oynamak istiyor: avatar seçimine geçiş
+              // oyundan dönüşte; bileti varsa hemen (23 Ara 2026, kullanıcı).
+              PremiumScreen.open(
+                context,
+                guideAfterGame:
+                    (scoreProvider.scoreWithLives?.lives ?? 0) <= 0,
+              );
+            }
           }
         : null,
   );

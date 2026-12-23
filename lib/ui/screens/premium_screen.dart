@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:stelinda/services/premium_avatar_guide.dart';
 import 'package:stelinda/Utils/AppNotifier.dart';
 import 'package:stelinda/l10n/l10n.dart';
 import 'package:stelinda/providers/ScoreWithLivesProvider.dart';
@@ -18,7 +19,10 @@ import 'package:stelinda/ui/widgets/premium_ticket_mark.dart';
 /// Kullanıcı premium ekranına nereden geldi. Tablodaki ilk premium satırı
 /// ona göre sıralanır: bileti biten önce sınırsız bileti, serisi tehlikede
 /// olan önce korumayı görür.
-enum PremiumEntry { tickets, streak }
+/// Premium ekranının nereden açıldığı; tablonun sırası buna göre (ilgili
+/// ayrıcalık öne gelir). `avatars`: profil resmi penceresindeki kilitli
+/// premium avatar (22 Ara 2026).
+enum PremiumEntry { tickets, streak, avatars }
 
 enum PremiumPlan { yearly, monthly }
 
@@ -87,10 +91,16 @@ class PremiumScreen extends StatefulWidget {
   /// ekrana döndürür. Seri koruması girişi (`PremiumEntry.streak`) sonra.
   /// Fiyatlar App Store'dan gelir (`PremiumStore`); mağazaya ulaşılamazsa
   /// ekran açılmaz. Premium üyeye satış ekranı yerine üyelik penceresi açılır.
-  /// Satın alma ya da geri yükleme sunucuda doğrulanınca ekran kapanır.
+  /// Satın alma ya da geri yükleme sunucuda doğrulanınca ekran kapanır ve
+  /// kullanıcı rehberli geçişle avatar seçimine götürülür
+  /// (`PremiumAvatarGuide`, 23 Ara 2026): [avatarKey] (dokunulan premium
+  /// avatar) seçili gelir. [guideAfterGame]: bilet penceresinden gelen o an
+  /// oynamak istiyordu; geçiş oyundan dönüşte yapılır.
   static Future<void> open(
     BuildContext context, {
     PremiumEntry entry = PremiumEntry.tickets,
+    String? avatarKey,
+    bool guideAfterGame = false,
   }) async {
     if (context.read<ScoreWithLivesProvider>().scoreWithLives?.isPremium ??
         false) {
@@ -119,6 +129,11 @@ class PremiumScreen extends StatefulWidget {
             navigator.removeRoute(route);
           }
           AppNotifier.showMessage(l10n.premiumWelcome);
+          if (guideAfterGame) {
+            PremiumAvatarGuide.deferUntilAfterGame(avatarKey: avatarKey);
+          } else {
+            PremiumAvatarGuide.start(avatarKey: avatarKey);
+          }
         case PremiumPurchaseResult.failed:
           AppNotifier.showMessage(l10n.premiumPurchaseFailed);
         case PremiumPurchaseResult.pending:
@@ -474,17 +489,16 @@ class PremiumBenefitsView extends StatelessWidget {
     final l10n = context.l10n;
     final tickets = (label: l10n.premiumUnlimitedTickets, free: false);
     final freeze = (label: l10n.premiumWeeklyFreezes, free: false);
+    final avatars = (label: l10n.premiumAvatars, free: false);
     final rows = [
       // Duolingo da tabloyu öğrenme içeriğiyle açıyor: ücretsiz kullanıcı
       // dersi kaybetmediğini ilk satırda görür.
       (label: l10n.premiumAllContent, free: true),
-      if (entry == PremiumEntry.streak) ...[
-        freeze,
-        tickets
-      ] else ...[
-        tickets,
-        freeze,
-      ],
+      ...switch (entry) {
+        PremiumEntry.streak => [freeze, tickets, avatars],
+        PremiumEntry.avatars => [avatars, tickets, freeze],
+        PremiumEntry.tickets => [tickets, freeze, avatars],
+      },
     ];
 
     final width = MediaQuery.sizeOf(context).width;
@@ -591,7 +605,10 @@ class PremiumBenefitsView extends StatelessWidget {
   /// ve tablo onun üstünde.
   Widget _scene(BuildContext context, double s, double width) {
     final top = MediaQuery.paddingOf(context).top;
-    final height = top + 680 * s;
+    // 680'di; tabloya dördüncü satır (özel avatarlar, 22 Ara 2026) gelince
+    // tablo iPhone 17'de düğmenin altında kalıyordu. Kısalan maskotun
+    // üstündeki boş gökyüzü; maskot aynı boyda ve aynı yerde.
+    final height = top + 620 * s;
     final clouds = 320 * s;
     Widget layers(List<_CloudLayer> list) => Positioned(
           left: 0,
@@ -773,7 +790,7 @@ class _ComparisonTable extends StatelessWidget {
             ),
             for (final row in rows)
               ConstrainedBox(
-                constraints: BoxConstraints(minHeight: 92 * s),
+                constraints: BoxConstraints(minHeight: 84 * s),
                 child: Row(
                   children: [
                     Expanded(

@@ -349,13 +349,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTitle => 'Ayarlar';
 
   @override
-  String get profilePhotoChange => 'Profil fotoğrafını değiştir';
+  String get profilePhotoChange => 'Profil resmini değiştir';
 
   @override
-  String get profilePhotoUpdated => 'Profil fotoğrafı güncellendi.';
+  String get avatarSheetTitle => 'Profil resmi';
 
   @override
-  String get profilePhotoFailed => 'Fotoğraf yüklenemedi. Tekrar dene.';
+  String get avatarSaveFailed => 'Profil resmi kaydedilemedi. Tekrar dene.';
+
+  @override
+  String get avatarLoadFailed => 'Avatarlar yüklenemedi. Tekrar dene.';
+
+  @override
+  String get avatarPremiumHeading => 'PREMIUM\'A ÖZEL';
+
+  @override
+  String get avatarUpdated => 'Profil resmi güncellendi.';
 
   @override
   String get pathBackToCurrent => 'Bulunduğun desteye dön';
@@ -698,6 +707,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumAllContent => 'Tüm öğrenme içeriği';
+
+  @override
+  String get premiumAvatars => 'Özel avatarlar';
 
   @override
   String get premiumHeadlineStart => 'Almanca seviyeni\n';
