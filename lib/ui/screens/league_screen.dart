@@ -59,7 +59,10 @@ class _LeagueScreenState extends State<LeagueScreen>
   /// Rozet şeridi: sayfa başına bir lig; PageView mıknatıs gibi ortalar.
   PageController? _stripController;
   int _centeredIndex = 0;
-  bool _didCenterOnActiveLeague = false;
+
+  /// Şeridin en son ortaladığı **kendi** lig (1 tabanlı sıra); veri yokken
+  /// `null`. Değişince şerit yeniden kullanıcının ligine geçer.
+  int? _centeredForRank;
 
   /// Bu ekranın açtığı alttan pencere açık. Pencere kapanınca da
   /// `didPopNext` gelir (gözlemci her rotayı bildiriyor); lig verisi
@@ -106,21 +109,34 @@ class _LeagueScreenState extends State<LeagueScreen>
     super.dispose();
   }
 
-  /// Şerit ilk veri geldiğinde kullanıcının kendi ligine yerleşir.
-  void _ensureStripController(int activeIndex) {
-    if (_stripController != null) {
-      if (!_didCenterOnActiveLeague && _stripController!.hasClients) {
-        _didCenterOnActiveLeague = true;
-        _centeredIndex = activeIndex;
-        _stripController!.jumpToPage(activeIndex);
-      }
+  /// Şerit kullanıcının kendi liginde açılır.
+  ///
+  /// Veri ekran açıldıktan sonra gelirse (eldeki veri yokken) ya da kullanıcı
+  /// lig atlarsa şerit kendi ligine geçer. Eskiden ilk tazelemenin verisiz
+  /// karesinde "ortalandı" sayılıyordu: veri gelince şerit ilk ligde
+  /// kalıyordu (kullanıcı, 16 Ara 2026). Aynı ligle gelen tazeleme,
+  /// kullanıcının gezdiği ligi bozmaz.
+  void _ensureStripController(int? activeRank) {
+    final activeIndex =
+        ((activeRank ?? 1) - 1).clamp(0, _leagueKeys.length - 1).toInt();
+    final controller = _stripController;
+    if (controller == null) {
+      _centeredIndex = activeIndex;
+      _centeredForRank = activeRank;
+      _stripController = PageController(
+        initialPage: activeIndex,
+        viewportFraction: _LeagueBadgeCarousel.viewportFraction,
+      );
       return;
     }
-    _centeredIndex = activeIndex;
-    _stripController = PageController(
-      initialPage: activeIndex,
-      viewportFraction: _LeagueBadgeCarousel.viewportFraction,
-    );
+    if (activeRank == null || activeRank == _centeredForRank) return;
+    _centeredForRank = activeRank;
+    // Çizim sürerken kaydırılmaz: kare bitince.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !controller.hasClients) return;
+      controller.jumpToPage(activeIndex);
+      setState(() => _centeredIndex = activeIndex);
+    });
   }
 
   /// Üstteki route kapandı (örn. oyun ekranından dönüldü): skor değişmiş
@@ -288,10 +304,7 @@ class _LeagueScreenState extends State<LeagueScreen>
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final scale = constraints.maxWidth / 750;
-                  final activeIndex = ((league?.rank ?? 1) - 1)
-                      .clamp(0, _leagueKeys.length - 1)
-                      .toInt();
-                  _ensureStripController(activeIndex);
+                  _ensureStripController(league?.rank);
                   final nextLeagueKey =
                       league != null && league.rank < _leagueKeys.length
                           ? _leagueKeys[league.rank]
